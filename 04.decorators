@@ -1,0 +1,260 @@
+# Python Interview Questions – Decorators
+
+## 1. What is a decorator in Python?
+
+A decorator is a function that modifies or extends the behaviour of another function without changing its original source code.
+
+## 2. Why are decorators used in Python?
+
+Decorators are used to add reusable functionality to functions.
+
+Common applications include:
+- Logging
+- Authentication
+- Authorization
+- Caching
+- Execution-time measurement
+
+## 3. What is a wrapper function?
+
+A wrapper is an inner function inside a decorator that adds extra functionality before or after calling the original function.
+
+## 4. What does `func` represent in a decorator?
+
+`func` represents the original function passed as an argument to the decorator.
+
+## 5. What is the purpose of `return wrapper`?
+
+It returns the wrapper function, allowing it to replace the original function.
+
+## 6. What is the purpose of the `@` symbol?
+
+The `@` symbol is used to apply a decorator to a function.
+
+Example:
+
+```python
+@my_decorator
+def greet():
+    print("Hello")
+```
+
+It is equivalent to:
+
+```python
+def greet():
+    print("Hello")
+
+greet = my_decorator(greet)
+```
+
+## 7. What are higher-order functions?
+
+A higher-order function is a function that accepts another function as an argument or returns a function.
+
+Decorators use this concept.
+
+## 8. What are `*args` and `**kwargs` in decorators?
+
+- `*args` accepts any number of positional arguments.
+- `**kwargs` accepts any number of keyword arguments.
+
+They allow decorators to work with functions having different parameters.
+
+## 9. Why is `functools.wraps` used?
+
+`functools.wraps` preserves the original function's metadata, such as its name and docstring, when it is wrapped by a decorator.
+
+## 10. Can we apply multiple decorators to a single function?
+
+Yes. Python supports multiple decorators on a single function.
+
+Example:
+
+```python
+@decorator1
+@decorator2
+def greet():
+    print("Hello")
+```
+
+The decorators are applied from the bottom upwards:
+
+```python
+greet = decorator1(decorator2(greet))
+```
+
+## 11. Can a decorator modify the return value of a function?
+
+Yes. A decorator can modify, inspect or replace the return value of the original function.
+
+## 12. What happens if we forget to return the wrapper function?
+
+The decorator returns `None` by default, and the decorated function name becomes bound to `None`.
+
+## 13. What is the difference between a normal function and a decorator?
+
+A normal function performs a particular task, whereas a decorator takes another function or class and extends or modifies its behaviour.
+
+## 14. Can decorators accept arguments?
+
+Yes. Decorators can accept arguments, but this requires an additional outer function that creates and returns the actual decorator.
+
+## 15. Can we use decorators with classes?
+
+Yes. Python supports class decorators, which can modify or extend class behaviour.
+
+## 16. What are some built-in decorators in Python?
+
+Common built-in decorators include:
+
+- `@staticmethod`
+- `@classmethod`
+- `@property`
+
+The `@lru_cache` decorator is provided by the `functools` module.
+
+## 17. What is the difference between `@staticmethod` and `@classmethod`?
+
+- `@staticmethod` does not automatically receive the instance or class as its first argument.
+- `@classmethod` receives the class as its first argument, usually named `cls`.
+
+## 18. How are decorators used in FastAPI?
+
+FastAPI uses decorators to register functions as API endpoints.
+
+Example:
+
+```python
+@app.get("/documents")
+def get_documents():
+    return {"message": "Documents retrieved"}
+```
+
+Here, `@app.get()` registers the function as a GET endpoint.
+
+## 19. How can decorators be used in AI applications?
+
+Decorators can be used in AI applications for:
+
+- Measuring model inference time.
+- Logging prediction requests.
+- Caching repeated model predictions.
+- Checking API authentication.
+- Handling retries for temporary failures.
+
+## 20. What are the advantages of decorators?
+
+1. Code reusability.
+2. Reduced code duplication.
+3. Separation of concerns.
+4. Cleaner function implementations.
+5. Easier maintenance.
+
+---
+
+## Important Coding Questions
+
+### 1. Write a simple decorator.
+
+```python
+def my_decorator(func):
+
+    def wrapper():
+        print("Before execution")
+        func()
+        print("After execution")
+
+    return wrapper
+
+
+@my_decorator
+def greet():
+    print("Hello!")
+
+greet()
+```
+
+### 2. Write a decorator that accepts function arguments.
+
+```python
+def my_decorator(func):
+
+    def wrapper(*args, **kwargs):
+        print("Function started")
+
+        result = func(*args, **kwargs)
+
+        print("Function completed")
+
+        return result
+
+    return wrapper
+```
+
+### 3. Write a decorator to measure execution time.
+
+```python
+import time
+from functools import wraps
+
+def calculate_time(func):
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        start = time.perf_counter()
+
+        result = func(*args, **kwargs)
+
+        end = time.perf_counter()
+
+        print(f"Execution time: {end - start:.4f} seconds")
+
+        return result
+
+    return wrapper
+```
+
+### 4. Write a decorator to log the function name.
+
+```python
+from functools import wraps
+
+def log_function(func):
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        print(f"Executing: {func.__name__}")
+
+        return func(*args, **kwargs)
+
+    return wrapper
+```
+
+---
+
+## Quick Revision
+
+| Concept | Explanation |
+|---|---|
+| Decorator | Extends function behaviour |
+| `func` | Original function |
+| `wrapper` | Inner function adding functionality |
+| `return wrapper` | Returns the wrapped function |
+| `@` | Applies a decorator |
+| `*args` | Positional arguments |
+| `**kwargs` | Keyword arguments |
+| `@wraps` | Preserves function metadata |
+| Higher-order function | Accepts or returns another function |
+
+## Interview Preparation Tip
+
+Be prepared to:
+1. Define decorators.
+2. Explain how decorators work internally.
+3. Write a simple decorator.
+4. Explain `func`, `wrapper` and `return wrapper`.
+5. Explain `*args`, `**kwargs` and `functools.wraps`.
+6. Describe practical decorator applications in FastAPI and AI systems.
