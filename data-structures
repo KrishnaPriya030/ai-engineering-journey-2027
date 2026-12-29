@@ -1,0 +1,372 @@
+# Python Data Structures – Interview Preparation
+
+## 1. What are Python data structures?
+
+**Answer:**
+
+Data structures are ways of organizing and storing data so that it can be accessed, modified and processed efficiently.
+
+Python provides four commonly used built-in collection types:
+
+- List
+- Tuple
+- Dictionary
+- Set
+
+## 2. What is a list in Python?
+
+**Answer:**
+
+A list is an ordered and mutable collection that allows duplicate elements and supports different data types.
+
+Example:
+
+```python
+numbers = [10, 20, 30, 20]
+numbers.append(40)
+
+print(numbers)
+```
+
+Output:
+
+```text
+[10, 20, 30, 20, 40]
+```
+
+## 3. How are Python lists implemented internally?
+
+**Answer:**
+
+In CPython, lists are implemented as dynamic arrays of object references.
+
+They store references to Python objects rather than storing the objects directly inside the array.
+
+When a list grows beyond its allocated capacity, Python dynamically allocates additional space.
+
+This allows lists to grow and shrink during program execution.
+
+## 4. Why are Python lists called dynamic arrays?
+
+**Answer:**
+
+Python lists are called dynamic arrays because their size can change during runtime.
+
+Unlike fixed-size arrays, Python lists automatically allocate additional memory when more elements are added.
+
+## 5. What is the difference between append() and extend()?
+
+**Answer:**
+
+Both methods add elements to a list, but they behave differently.
+
+- `append()` adds one object as a single element.
+- `extend()` adds each element from an iterable individually.
+
+Example:
+
+```python
+a = [1, 2]
+
+a.append([3, 4])
+print(a)
+
+b = [1, 2]
+
+b.extend([3, 4])
+print(b)
+```
+
+Output:
+
+```text
+[1, 2, [3, 4]]
+[1, 2, 3, 4]
+```
+
+## 6. What is the time complexity of Python list operations?
+
+**Answer:**
+
+| Operation | Time complexity |
+|---|---|
+| Access by index | O(1) |
+| Update by index | O(1) |
+| Append | O(1) amortized |
+| Pop from end | O(1) |
+| Insert at beginning | O(n) |
+| Search | O(n) |
+| Remove by value | O(n) |
+
+## 7. Why is inserting an element at the beginning of a list O(n)?
+
+**Answer:**
+
+When an element is inserted at the beginning, existing elements must be shifted to make room for the new element.
+
+Therefore, the operation takes O(n) time.
+
+## 8. What is list comprehension?
+
+**Answer:**
+
+List comprehension is a concise way to create a new list from an iterable, optionally applying conditions.
+
+Example:
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+squares = [x ** 2 for x in numbers]
+
+print(squares)
+```
+
+Output:
+
+```text
+[1, 4, 9, 16, 25]
+```
+
+## 9. What is a tuple in Python?
+
+**Answer:**
+
+A tuple is an ordered and immutable collection that allows duplicate elements.
+
+Example:
+
+```python
+coordinates = (10, 20, 30)
+```
+
+Once created, the tuple's elements cannot be reassigned or removed.
+
+## 10. What is the difference between a list and a tuple?
+
+**Answer:**
+
+| List | Tuple |
+|---|---|
+| Mutable | Immutable |
+| Uses `[]` | Uses `()` |
+| Can be modified | Cannot be structurally modified |
+| Supports duplicates | Supports duplicates |
+| Suitable for changing collections | Suitable for fixed collections |
+
+## 11. Why are tuples immutable?
+
+**Answer:**
+
+Tuples are designed as fixed collections whose element references cannot be changed after creation.
+
+Their immutability makes them useful for representing fixed records and allows tuples containing only hashable elements to be used as dictionary keys or set elements.
+
+## 12. Can a tuple contain a mutable object?
+
+**Answer:**
+
+Yes. A tuple can contain mutable objects such as lists.
+
+Example:
+
+```python
+data = ([1, 2], [3, 4])
+
+data[0].append(5)
+
+print(data)
+```
+
+Output:
+
+```text
+([1, 2, 5], [3, 4])
+```
+
+The tuple structure is immutable, but the nested list can be modified.
+
+## 13. What is tuple unpacking?
+
+**Answer:**
+
+Tuple unpacking is the process of assigning tuple elements to multiple variables in a single statement.
+
+Example:
+
+```python
+student = ("Priya", 22, "MCA")
+
+name, age, course = student
+
+print(name)
+print(age)
+print(course)
+```
+
+## 14. What is a dictionary in Python?
+
+**Answer:**
+
+A dictionary is a mutable collection that stores data as key-value pairs.
+
+Keys must be unique and hashable.
+
+Example:
+
+```python
+student = {
+    "name": "Priya",
+    "age": 22
+}
+```
+
+## 15. How does a Python dictionary work internally?
+
+**Answer:**
+
+In CPython, dictionaries use a hash-table-based implementation.
+
+When a key is inserted:
+
+1. Python calculates the key's hash.
+2. The hash helps locate a position in the hash table.
+3. The key-value entry is stored.
+
+During lookup, Python uses the hash to locate a candidate entry and checks key equality to identify the correct key.
+
+Dictionary lookup is O(1) on average.
+
+## 16. What is hashing in Python?
+
+**Answer:**
+
+Hashing is the process of converting an object into an integer hash value using the `hash()` function.
+
+The hash value helps dictionaries and sets locate elements efficiently.
+
+Example:
+
+```python
+print(hash("Python"))
+```
+
+The exact hash value may vary between Python processes.
+
+## 17. Why must dictionary keys be hashable?
+
+**Answer:**
+
+Dictionary keys must be hashable because dictionaries use hash values to locate keys efficiently.
+
+A hashable object must have a hash value that remains stable during its lifetime and equality behaviour consistent with that hash.
+
+Immutable types such as strings and integers are commonly used as dictionary keys.
+
+Lists and dictionaries cannot be used as dictionary keys because they are unhashable.
+
+## 18. What is the difference between get() and direct dictionary access?
+
+**Answer:**
+
+Direct access using square brackets raises a `KeyError` when the key does not exist.
+
+The `get()` method returns `None` or a specified default value when the key is missing.
+
+Example:
+
+```python
+user = {"name": "Priya"}
+
+print(user.get("age", 0))
+```
+
+Output:
+
+```text
+0
+```
+
+## 19. What is a set in Python?
+
+**Answer:**
+
+A set is a mutable collection of unique, hashable elements.
+
+It does not support duplicate elements and does not guarantee a particular iteration order.
+
+Example:
+
+```python
+numbers = {1, 2, 3, 2}
+
+print(numbers)
+```
+
+Output contains:
+
+```text
+{1, 2, 3}
+```
+
+## 20. What is the difference between a list and a set?
+
+**Answer:**
+
+| List | Set |
+|---|---|
+| Ordered | Unordered |
+| Allows duplicates | Contains unique elements |
+| Supports indexing | Does not support indexing |
+| Search O(n) | Membership O(1) average |
+| Mutable | Mutable |
+
+## 21. What are union, intersection and difference in sets?
+
+**Answer:**
+
+These are common mathematical set operations.
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+print(a | b)  # Union
+print(a & b)  # Intersection
+print(a - b)  # Difference
+print(a ^ b)  # Symmetric difference
+```
+
+- Union: All unique elements from both sets.
+- Intersection: Common elements.
+- Difference: Elements in the first set but not the second.
+- Symmetric difference: Elements present in either set, but not both.
+
+## 22. What is the average time complexity of dictionary lookup and set membership?
+
+**Answer:**
+
+Both dictionary lookup and set membership have average-case time complexity of O(1), because they use hash tables.
+
+Their worst-case complexity can be O(n).
+
+## 23. When would you use a list, tuple, dictionary or set in a real-world application?
+
+**Answer:**
+
+- List: Storing OCR text lines or document records.
+- Tuple: Storing fixed bounding-box coordinates.
+- Dictionary: Storing extracted document fields as key-value pairs.
+- Set: Tracking unique document categories or identifiers.
+
+## 24. What is the difference between ordered and unordered collections?
+
+**Answer:**
+
+An ordered collection preserves a defined iteration order.
+
+An unordered collection does not guarantee a particular iteration order.
+
+Python lists and tuples are ordered. Dictionaries preserve insertion order. Sets do not guarantee a particular iteration order.
+
+## 25. Why is
