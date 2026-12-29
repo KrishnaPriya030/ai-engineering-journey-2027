@@ -1,0 +1,247 @@
+# Python Interview Questions – Context Managers
+
+## 1. What is a context manager in Python?
+
+A context manager is an object that manages resources and ensures proper setup and cleanup operations.
+
+Examples include file handling, database connections and locks.
+
+## 2. What is the purpose of the `with` statement?
+
+The `with` statement is used to work with context managers. It ensures that cleanup operations are performed when the block exits, even if an exception occurs.
+
+## 3. Why are context managers important?
+
+Context managers help to:
+- Manage resources safely.
+- Avoid resource leaks.
+- Handle cleanup automatically.
+- Improve code readability.
+- Reduce repetitive cleanup code.
+
+## 4. What are the two special methods used in a context manager?
+
+The two important methods are:
+
+- `__enter__()` – Executes when entering the context.
+- `__exit__()` – Executes when leaving the context.
+
+## 5. What is the purpose of `__enter__()`?
+
+The `__enter__()` method performs setup operations and returns an object that can be assigned to the variable after `as`.
+
+## 6. What is the purpose of `__exit__()`?
+
+The `__exit__()` method performs cleanup operations when the `with` block exits, whether normally or because of an exception.
+
+## 7. What happens if an exception occurs inside a `with` block?
+
+Python still calls `__exit__()` to perform cleanup.
+
+By default, the exception propagates after cleanup.
+
+## 8. What are `exc_type`, `exc_value` and `traceback`?
+
+These are the parameters received by `__exit__()` when an exception occurs.
+
+- `exc_type` – Type of exception.
+- `exc_value` – Exception instance.
+- `traceback` – Traceback information.
+
+If no exception occurs, all three values are `None`.
+
+## 9. What is the difference between `with` and `try-finally`?
+
+Both can ensure cleanup operations.
+
+- `try-finally` requires us to write cleanup logic explicitly.
+- `with` delegates setup and cleanup to a context manager.
+
+The `with` statement generally makes resource management cleaner.
+
+## 10. What is the purpose of `return self` in `__enter__()`?
+
+It returns the current object so that it can be accessed through the variable specified after `as`.
+
+Example:
+
+```python
+with MyManager() as obj:
+    print(obj)
+```
+
+## 11. Can we create our own context manager?
+
+Yes. We can create a custom context manager using a class that implements `__enter__()` and `__exit__()`.
+
+## 12. What is the `contextlib` module?
+
+`contextlib` is a Python standard library module that provides utilities for creating and working with context managers.
+
+## 13. What is `@contextmanager`?
+
+`@contextmanager` is a decorator from the `contextlib` module that allows us to create a context manager using a generator function.
+
+## 14. What is the role of `yield` in a context manager?
+
+The `yield` statement separates the setup and cleanup sections.
+
+- Code before `yield` executes when entering the context.
+- The yielded value is assigned to the variable after `as`.
+- Code after `yield` executes when leaving the context.
+
+## 15. What is the difference between a class-based and generator-based context manager?
+
+**Class-based:**
+- Uses `__enter__()` and `__exit__()`.
+- Provides more control over context management.
+
+**Generator-based:**
+- Uses `@contextmanager`.
+- Uses `yield` to separate setup and cleanup.
+- Often requires less code for simple use cases.
+
+## 16. Does `__exit__()` suppress exceptions?
+
+It can suppress an exception by returning `True`.
+
+If it returns `False` or `None`, the exception propagates normally.
+
+## 17. What happens if `__enter__()` raises an exception?
+
+The `with` block is not entered, and `__exit__()` is not called for that context manager.
+
+## 18. What are some real-world applications of context managers?
+
+- Opening and closing files.
+- Managing database connections.
+- Acquiring and releasing locks.
+- Managing network resources.
+- Handling temporary resources.
+
+## 19. How are context managers useful in AI applications?
+
+In AI applications, context managers can help manage:
+
+- File resources during document processing.
+- Database connections.
+- Model resources and inference sessions.
+- Temporary files.
+- Locks during concurrent processing.
+
+## 20. What is the difference between an iterable and a context manager?
+
+An iterable provides an iterator to access its elements.
+
+A context manager manages setup and cleanup operations around a block of code.
+
+They solve different problems.
+
+---
+
+# Important Coding Interview Questions
+
+## 1. Create a simple class-based context manager.
+
+```python
+class MyManager:
+
+    def __enter__(self):
+        print("Entering context")
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        print("Exiting context")
+
+
+with MyManager():
+    print("Inside context")
+```
+
+## 2. Create a database connection context manager.
+
+```python
+class DatabaseConnection:
+
+    def __enter__(self):
+        print("Database connected")
+        return self
+
+    def execute_query(self):
+        print("Executing SQL query")
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        print("Database disconnected")
+
+
+with DatabaseConnection() as db:
+    db.execute_query()
+```
+
+## 3. Create a context manager using `@contextmanager`.
+
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def my_context():
+
+    print("Resource opened")
+
+    try:
+        yield
+    finally:
+        print("Resource closed")
+
+
+with my_context():
+    print("Using resource")
+```
+
+## 4. Create a context manager that provides a value.
+
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def document_context(filename):
+
+    print("Opening document")
+
+    try:
+        yield filename
+    finally:
+        print("Closing document")
+
+
+with document_context("document.txt") as file:
+    print(f"Processing {file}")
+```
+
+---
+
+# Quick Revision
+
+| Concept | Explanation |
+|---|---|
+| Context manager | Manages resource setup and cleanup |
+| `with` | Enters and exits a managed context |
+| `__enter__()` | Setup operation |
+| `__exit__()` | Cleanup operation |
+| `return self` | Returns current object |
+| `exc_type` | Exception type |
+| `exc_value` | Exception instance |
+| `traceback` | Exception traceback |
+| `contextlib` | Context manager utility module |
+| `@contextmanager` | Creates generator-based context managers |
+| `yield` | Separates setup and cleanup |
+
+# Interview Preparation Tips
+
+Be prepared to:
+
+1. Define context managers.
+2. Explain why the `with` statement is used.
+3. Explain `__enter__()` and `__exit__()`.
+4. Write a custom context manager.
+5. Explain
