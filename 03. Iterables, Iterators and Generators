@@ -1,0 +1,408 @@
+# Python Interview Preparation
+## Topic: Iterables, Iterators and Generators
+
+### 1. What is an iterable in Python?
+
+**Answer:**
+
+An iterable is an object that can return an iterator. It allows us to access its elements one at a time using a loop.
+
+Examples include lists, tuples, strings, dictionaries and sets.
+
+```python
+numbers = [10, 20, 30]
+
+for number in numbers:
+    print(number)
+```
+
+### 2. What is an iterator in Python?
+
+**Answer:**
+
+An iterator is an object that produces elements one at a time.
+
+It implements two methods:
+
+- `__iter__()` – Returns the iterator itself.
+- `__next__()` – Returns the next element.
+
+When there are no more elements, it raises `StopIteration`.
+
+### 3. What is the difference between an iterable and an iterator?
+
+**Answer:**
+
+An iterable is an object that can provide an iterator, whereas an iterator is an object that produces values one at a time while maintaining its iteration state.
+
+Example:
+
+```python
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator))
+```
+
+Here, `numbers` is an iterable and `iterator` is an iterator.
+
+### 4. What is the purpose of the iter() function?
+
+**Answer:**
+
+The `iter()` function obtains an iterator from an iterable object.
+
+Example:
+
+```python
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator))
+```
+
+Output:
+
+```text
+10
+```
+
+### 5. What is the purpose of the next() function?
+
+**Answer:**
+
+The `next()` function retrieves the next element from an iterator.
+
+When the iterator is exhausted, it raises `StopIteration`, unless a default value is provided.
+
+Example:
+
+```python
+numbers = iter([10, 20, 30])
+
+print(next(numbers))
+print(next(numbers))
+print(next(numbers))
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+### 6. What is the Python iteration protocol?
+
+**Answer:**
+
+The iteration protocol defines how Python objects support iteration.
+
+It involves two methods:
+
+1. `__iter__()` returns an iterator.
+2. `__next__()` returns the next element and raises `StopIteration` when no elements remain.
+
+### 7. How does a for loop work internally in Python?
+
+**Answer:**
+
+A Python `for` loop obtains an iterator from an iterable and repeatedly requests the next element using the iteration protocol.
+
+When the iterator raises `StopIteration`, the loop terminates.
+
+Conceptual equivalent:
+
+```python
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+while True:
+    try:
+        number = next(iterator)
+        print(number)
+    except StopIteration:
+        break
+```
+
+### 8. What is StopIteration?
+
+**Answer:**
+
+`StopIteration` is a built-in exception raised by an iterator when there are no more elements to return.
+
+It signals the end of iteration and allows loops to terminate normally.
+
+### 9. What is a generator in Python?
+
+**Answer:**
+
+A generator is a special type of iterator that produces values one at a time.
+
+Generators can be created using generator functions with the `yield` keyword or generator expressions.
+
+Example:
+
+```python
+def generate_numbers():
+    yield 10
+    yield 20
+    yield 30
+
+for number in generate_numbers():
+    print(number)
+```
+
+### 10. What is the difference between return and yield?
+
+**Answer:**
+
+- `return` terminates a function and returns a result.
+- `yield` produces a value and pauses a generator's execution, preserving its state.
+
+When resumed, the generator continues from where it paused.
+
+### 11. How does yield work internally?
+
+**Answer:**
+
+When a generator reaches a `yield` statement, it produces the specified value and suspends execution.
+
+Its local variables and execution position are preserved.
+
+When the next value is requested, execution resumes from the suspended position.
+
+### 12. What is lazy evaluation?
+
+**Answer:**
+
+Lazy evaluation means that values are computed only when they are requested, rather than computing everything immediately.
+
+Generators use lazy evaluation because they produce values on demand.
+
+### 13. What is the difference between a generator and a normal function?
+
+**Answer:**
+
+A normal function executes and returns a result using `return`.
+
+A generator function uses `yield` to produce values incrementally and can resume execution when requested.
+
+### 14. What is the difference between a list comprehension and a generator expression?
+
+**Answer:**
+
+A list comprehension creates a complete list immediately, whereas a generator expression produces values lazily, one at a time.
+
+Example:
+
+```python
+# List comprehension
+numbers = [x * 2 for x in range(5)]
+
+# Generator expression
+numbers_gen = (x * 2 for x in range(5))
+```
+
+### 15. Why are generators memory-efficient?
+
+**Answer:**
+
+Generators produce values one at a time instead of storing the entire result sequence in memory.
+
+They maintain their execution state and generate subsequent values only when requested.
+
+This makes them useful for processing large datasets.
+
+### 16. Can a generator be iterated multiple times?
+
+**Answer:**
+
+A generator object is generally a one-time iterator.
+
+Once exhausted, it cannot be restarted. A new generator object must be created by calling the generator function again.
+
+Example:
+
+```python
+def numbers():
+    yield 1
+    yield 2
+    yield 3
+
+gen = numbers()
+
+print(list(gen))
+print(list(gen))
+```
+
+Output:
+
+```text
+[1, 2, 3]
+[]
+```
+
+### 17. What happens when a generator is exhausted?
+
+**Answer:**
+
+When a generator has no more values to produce, it terminates and raises `StopIteration` when another value is requested.
+
+### 18. Can we use return inside a generator?
+
+**Answer:**
+
+Yes. A generator can use `return` to terminate its execution.
+
+A return value becomes the value carried by the resulting `StopIteration` exception. It does not produce another yielded element.
+
+### 19. What is the difference between a generator function and a generator expression?
+
+**Answer:**
+
+A generator function uses `yield` inside a function definition.
+
+A generator expression uses a compact expression syntax with parentheses.
+
+Example:
+
+```python
+# Generator function
+def generate():
+    for x in range(5):
+        yield x
+
+# Generator expression
+numbers = (x for x in range(5))
+```
+
+### 20. Can dictionaries and sets be iterated in Python?
+
+**Answer:**
+
+Yes. Dictionaries and sets are iterable.
+
+By default, iterating over a dictionary produces its keys. Iterating over a set produces its elements.
+
+Example:
+
+```python
+student = {"name": "Priya", "age": 22}
+
+for key in student:
+    print(key)
+```
+
+### 21. What is the difference between an iterator and a generator?
+
+**Answer:**
+
+An iterator is any object implementing the iterator protocol.
+
+A generator is a convenient type of iterator created using `yield` or a generator expression.
+
+Generators automatically implement the iterator protocol, so we do not need to manually define `__iter__()` and `__next__()`.
+
+### 22. What is the difference between eager and lazy evaluation?
+
+**Answer:**
+
+Eager evaluation computes values immediately.
+
+Lazy evaluation delays computation until values are requested.
+
+Lists generally use eager evaluation, whereas generators use lazy evaluation.
+
+### 23. Where are generators used in real-world applications?
+
+**Answer:**
+
+Generators are useful in:
+
+- Processing large CSV files.
+- Reading large text files line by line.
+- Data-processing pipelines.
+- Streaming data.
+- Processing large datasets.
+- Producing values incrementally in AI applications.
+
+### 24. How would you process a large file efficiently using a generator?
+
+**Answer:**
+
+A generator can read and yield one line at a time instead of loading the complete file into memory.
+
+Example:
+
+```python
+def read_file(filename):
+
+    with open(filename, "r", encoding="utf-8") as file:
+
+        for line in file:
+            yield line.strip()
+
+
+for line in read_file("documents.txt"):
+    print(line)
+```
+
+This allows incremental file processing.
+
+### 25. What are the advantages and limitations of generators?
+
+**Answer:**
+
+**Advantages:**
+
+- Memory-efficient for large sequences.
+- Support lazy evaluation.
+- Produce values incrementally.
+- Useful for data pipelines.
+
+**Limitations:**
+
+- Generally cannot be restarted once exhausted.
+- Cannot directly access elements using indexing.
+- Values are consumed as iteration progresses.
+- Debugging complex generator pipelines can be challenging.
+
+---
+
+## Quick Interview Revision
+
+| Concept | Key point |
+|---|---|
+| Iterable | Object that can provide an iterator |
+| Iterator | Produces values one at a time |
+| `iter()` | Obtains an iterator |
+| `next()` | Retrieves the next value |
+| `__iter__()` | Returns an iterator |
+| `__next__()` | Produces the next value |
+| StopIteration | Signals iteration completion |
+| Generator | Special type of iterator |
+| `yield` | Produces a value and suspends execution |
+| Lazy evaluation | Computes values on demand |
+| Generator expression | Lazy alternative to list comprehension |
+
+## Important Interview Coding Questions
+
+1. Create a custom iterator that generates numbers from 1 to 10.
+2. Write a generator that produces squares of numbers.
+3. Write a generator to filter even numbers from a list.
+4. Read a large text file line by line using a generator.
+5. Find the difference in memory behaviour between a list and generator.
+6. Write a generator that produces Fibonacci numbers.
+7. Create a generator that filters OCR confidence scores above a threshold.
+
+## Official References
+
+- Python Iterator Protocol: https://docs.python.org/3/library/stdtypes.html#iterator-types
+- Python Generators: https://docs.python.org/3/howto/functional.html#generators
+- Python Yield Expressions: https://docs.python.org/3/reference/expressions.html#yield-expressions
+- Python Glossary: https://docs.python.org/3/glossary.html
