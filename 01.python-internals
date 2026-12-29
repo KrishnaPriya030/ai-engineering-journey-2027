@@ -1,0 +1,185 @@
+# Python Interview Questions: Object References, Mutability and Copying
+
+## 1. What is the difference between shallow copy and deep copy?
+
+**Answer:**
+
+Shallow copy creates a new outer object but maintains references to the nested objects of the original object.
+
+Deep copy creates a new outer object and recursively copies nested objects, making them independent of the original.
+
+**Example:**
+
+```python
+import copy
+
+original = {
+    "name": "Priya",
+    "details": {
+        "status": "pending"
+    }
+}
+
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)
+```
+
+## 2. What happens when we modify a nested object in a shallow copy?
+
+**Answer:**
+
+Since shallow copies share references to nested objects, modifying a shared nested object affects both the original and copied objects.
+
+```python
+import copy
+
+original = {"details": {"status": "pending"}}
+
+shallow = copy.copy(original)
+
+shallow["details"]["status"] = "processed"
+
+print(original["details"]["status"])
+```
+
+**Output:**
+```text
+processed
+```
+
+## 3. Why does deep copy not affect the original object?
+
+**Answer:**
+
+Deep copy recursively creates copies of nested objects. Therefore, modifying a nested object in the copied structure does not modify the corresponding object in the original structure.
+
+```python
+import copy
+
+original = {"details": {"status": "pending"}}
+
+deep = copy.deepcopy(original)
+
+deep["details"]["status"] = "processed"
+
+print(original["details"]["status"])
+print(deep["details"]["status"])
+```
+
+**Output:**
+```text
+pending
+processed
+```
+
+## 4. What is the difference between assignment and copying in Python?
+
+**Answer:**
+
+Assignment does not create a new object. It creates another reference to the existing object.
+
+Copying creates a new outer object.
+
+```python
+a = [10, 20, 30]
+b = a
+
+b.append(40)
+
+print(a)
+```
+
+**Output:**
+```text
+[10, 20, 30, 40]
+```
+
+Both variables reference the same list.
+
+## 5. What is the difference between `copy.copy()` and `copy.deepcopy()`?
+
+**Answer:**
+
+- `copy.copy()` creates a shallow copy.
+- `copy.deepcopy()` recursively creates copies of nested objects.
+
+Both functions are available in Python's built-in `copy` module.
+
+## 6. Does shallow copy always affect the original object?
+
+**Answer:**
+
+No. Changes to the top-level contents of the copied object do not affect the original. However, modifications to shared nested mutable objects can affect both.
+
+## 7. What is the difference between mutable and immutable objects?
+
+**Answer:**
+
+Mutable objects can be modified after creation. Immutable objects cannot be modified after creation.
+
+Examples:
+
+- Mutable: Lists, dictionaries and sets.
+- Immutable: Integers, strings, floats and booleans.
+
+## 8. What is object identity in Python?
+
+**Answer:**
+
+Object identity indicates whether two variables refer to the same object.
+
+Python uses the `is` operator to check identity.
+
+```python
+a = [1, 2, 3]
+b = a
+
+print(a is b)
+```
+
+**Output:**
+```text
+True
+```
+
+## 9. What is the difference between `is` and `==`?
+
+**Answer:**
+
+- `==` checks whether two objects have equal values.
+- `is` checks whether two variables refer to the same object.
+
+```python
+a = [1, 2, 3]
+b = [1, 2, 3]
+
+print(a == b)  # True
+print(a is b)  # False
+```
+
+## 10. When would you use deep copy in a real-world application?
+
+**Answer:**
+
+Deep copy is useful when working with nested data structures where modifications to a copied object must not affect the original.
+
+For example, in an AI document-processing application, I may need to preserve the original document metadata while modifying a separate copy during processing.
+
+---
+
+## Important Interview Summary
+
+| Concept | Key point |
+|---|---|
+| Assignment | Creates another reference |
+| Shallow copy | New outer object, shared nested references |
+| Deep copy | Recursively copies nested objects |
+| Mutable | Can be modified |
+| Immutable | Cannot be modified |
+| `is` | Checks object identity |
+| `==` | Checks value equality |
+
+## Official References
+
+- https://docs.python.org/3/library/copy.html
+- https://docs.python.org/3/reference/datamodel.html
