@@ -1,0 +1,761 @@
+# Day 10 – Python Testing and Pytest Interview Questions
+
+## Section 1: Software Testing Fundamentals
+
+### 1. What is software testing?
+
+Software testing is the process of verifying whether an application behaves as expected and meets its requirements. It helps identify bugs, improve reliability and ensure software quality.
+
+### 2. Why is software testing important?
+
+- Identifies bugs early.
+- Improves application reliability.
+- Prevents regression issues.
+- Reduces maintenance costs.
+- Ensures expected functionality.
+- Increases confidence before deployment.
+
+### 3. What is manual testing?
+
+Manual testing is the process in which a human tester executes application features and verifies their behaviour without using automated test scripts.
+
+### 4. What is automated testing?
+
+Automated testing uses scripts and testing frameworks to execute test cases and verify application behaviour automatically.
+
+### 5. What is the difference between manual and automated testing?
+
+Manual testing requires human execution, whereas automated testing uses scripts to execute predefined test cases. Automated testing is particularly useful for repetitive testing.
+
+### 6. What are the different types of software testing?
+
+Important types include:
+
+- Unit testing.
+- Integration testing.
+- Functional testing.
+- System testing.
+- End-to-end testing.
+- Regression testing.
+- Performance testing.
+- Acceptance testing.
+
+### 7. What is unit testing?
+
+Unit testing verifies individual units of code, such as functions or methods, independently.
+
+Example:
+
+```python
+def add(a, b):
+    return a + b
+
+def test_add():
+    assert add(2, 3) == 5
+```
+
+### 8. What is integration testing?
+
+Integration testing verifies whether different components or modules work correctly together.
+
+Example: Testing communication between a FastAPI backend and PostgreSQL database.
+
+### 9. What is functional testing?
+
+Functional testing verifies whether an application feature behaves according to its specified requirements.
+
+### 10. What is end-to-end testing?
+
+End-to-end testing verifies the complete application workflow from the user's perspective.
+
+Example: Uploading a document, processing it and displaying extracted information.
+
+### 11. What is regression testing?
+
+Regression testing checks whether new code changes have accidentally broken previously working functionality.
+
+### 12. What is the difference between unit testing and integration testing?
+
+Unit testing checks individual components independently, whereas integration testing checks interactions between multiple components.
+
+### 13. What is a test case?
+
+A test case is a set of inputs, execution steps and expected results used to verify a particular functionality.
+
+### 14. What is a test suite?
+
+A test suite is a collection of related test cases executed together.
+
+### 15. What is a test scenario?
+
+A test scenario describes a particular functionality or situation that needs to be tested.
+
+---
+
+## Section 2: Introduction to Pytest
+
+### 16. What is Pytest?
+
+Pytest is a Python testing framework used to write and execute automated tests. It supports assertions, fixtures, parametrization and plugins.
+
+### 17. Why is Pytest popular?
+
+- Simple syntax.
+- Automatic test discovery.
+- Powerful assertion reporting.
+- Fixture support.
+- Parametrized testing.
+- Plugin ecosystem.
+- Supports different types of Python tests.
+
+### 18. How do you install Pytest?
+
+```bash
+python -m pip install pytest
+```
+
+### 19. How do you check the installed Pytest version?
+
+```bash
+pytest --version
+```
+
+### 20. What is the naming convention for Pytest files?
+
+By default, Pytest discovers files named:
+
+- `test_*.py`
+- `*_test.py`
+
+### 21. What is the naming convention for test functions?
+
+Test functions should begin with `test_`.
+
+Example:
+
+```python
+def test_addition():
+    assert 2 + 3 == 5
+```
+
+### 22. How do you execute Pytest?
+
+```bash
+python -m pytest
+```
+
+### 23. How do you execute a specific test file?
+
+```bash
+python -m pytest tests/test_calculator.py
+```
+
+### 24. How do you execute tests with detailed output?
+
+```bash
+python -m pytest -v
+```
+
+### 25. What is automatic test discovery?
+
+Automatic test discovery is Pytest's ability to identify test files and test functions based on naming conventions without manually registering each test.
+
+### 26. How do you execute a particular test using Pytest?
+
+```bash
+python -m pytest -k test_add
+```
+
+The `-k` option selects tests matching an expression.
+
+### 27. What is the difference between `pytest -v` and `pytest -q`?
+
+- `-v`: Displays detailed test execution information.
+- `-q`: Displays shorter output.
+
+---
+
+## Section 3: Assertions and Exception Testing
+
+### 28. What is an assertion?
+
+An assertion checks whether a condition is true. In Pytest, Python's built-in `assert` statement is commonly used to verify expected results.
+
+### 29. How do you write an assertion in Pytest?
+
+```python
+def test_add():
+    result = 10 + 20
+    assert result == 30
+```
+
+### 30. What happens when an assertion fails?
+
+Pytest marks the test as failed and displays information about the expected and actual values.
+
+### 31. Can we use normal Python assert statements in Pytest?
+
+Yes. Pytest provides detailed assertion failure information for normal Python `assert` statements.
+
+### 32. How do you test whether a function raises an exception?
+
+Use `pytest.raises()`.
+
+```python
+import pytest
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Division by zero")
+
+    return a / b
+
+def test_divide():
+    with pytest.raises(ValueError):
+        divide(10, 0)
+```
+
+### 33. What is `pytest.raises()`?
+
+It is a Pytest context manager used to verify that a particular exception is raised during test execution.
+
+### 34. How do you test an exception message?
+
+```python
+with pytest.raises(
+    ValueError,
+    match="Division by zero"
+):
+    divide(10, 0)
+```
+
+### 35. What is the difference between a passing and failing test?
+
+A passing test satisfies all its assertions. A failing test contains at least one assertion or expected behaviour that does not hold.
+
+---
+
+## Section 4: Fixtures
+
+### 36. What is a fixture in Pytest?
+
+A fixture is a reusable function that provides test data, resources or setup required by test functions.
+
+### 37. How do you create a fixture?
+
+Use the `@pytest.fixture` decorator.
+
+```python
+import pytest
+
+@pytest.fixture
+def sample_data():
+    return [10, 20, 30]
+
+def test_total(sample_data):
+    assert sum(sample_data) == 60
+```
+
+### 38. Why are fixtures used?
+
+Fixtures reduce code duplication and provide reusable setup and resource management for tests.
+
+### 39. How does Pytest inject fixtures into test functions?
+
+Pytest identifies fixture names in test function parameters and automatically executes the corresponding fixture to provide its result.
+
+### 40. What are fixture scopes?
+
+Fixture scopes determine how long a fixture instance is reused.
+
+Available scopes:
+
+- function
+- class
+- module
+- package
+- session
+
+### 41. What is the default fixture scope?
+
+The default scope is `function`. The fixture is executed separately for each test function that requests it.
+
+### 42. What is the difference between function scope and session scope?
+
+Function scope creates a fixture instance for each test function. Session scope generally creates one instance for the entire test session.
+
+### 43. Can fixtures depend on other fixtures?
+
+Yes. A fixture can request another fixture through its function parameters.
+
+```python
+@pytest.fixture
+def numbers():
+    return [10, 20, 30]
+
+@pytest.fixture
+def total(numbers):
+    return sum(numbers)
+
+def test_total(total):
+    assert total == 60
+```
+
+### 44. What is `conftest.py`?
+
+`conftest.py` is a special Pytest configuration file used to define shared fixtures and hooks for tests in a directory and its subdirectories.
+
+Fixtures defined there can be discovered by applicable test modules without explicitly importing them.
+
+### 45. What is an autouse fixture?
+
+An autouse fixture is automatically executed for applicable tests without being explicitly requested as a test parameter.
+
+```python
+@pytest.fixture(autouse=True)
+def setup():
+    print("Running setup")
+```
+
+---
+
+## Section 5: Parametrization
+
+### 46. What is parametrized testing?
+
+Parametrized testing allows a single test function to execute multiple times with different input values.
+
+### 47. Which decorator is used for parametrization?
+
+`@pytest.mark.parametrize()`.
+
+### 48. Give an example of parametrized testing.
+
+```python
+import pytest
+
+@pytest.mark.parametrize(
+    "a, b, expected",
+    [
+        (2, 3, 5),
+        (5, 5, 10),
+        (10, 20, 30)
+    ]
+)
+def test_add(a, b, expected):
+    assert a + b == expected
+```
+
+### 49. What are the advantages of parametrization?
+
+- Reduces duplicate test code.
+- Tests multiple inputs.
+- Improves test readability.
+- Makes edge-case testing easier.
+
+### 50. What is the difference between fixtures and parametrization?
+
+Fixtures provide reusable setup or resources, whereas parametrization runs the same test with multiple sets of input values.
+
+---
+
+## Section 6: Setup and Teardown
+
+### 51. What is setup in testing?
+
+Setup is the process of preparing the resources and environment required before executing a test.
+
+### 52. What is teardown?
+
+Teardown is the process of cleaning up resources after a test finishes.
+
+### 53. How does Pytest support setup and teardown?
+
+Pytest supports setup and teardown through fixtures, particularly fixtures using `yield`.
+
+### 54. Explain setup and teardown using yield.
+
+```python
+@pytest.fixture
+def resource():
+    print("Setup")
+
+    yield "Test resource"
+
+    print("Teardown")
+```
+
+Code before `yield` executes during setup. Code after `yield` executes during teardown.
+
+### 55. What is `tmp_path` in Pytest?
+
+`tmp_path` is a built-in Pytest fixture that provides a unique temporary directory for a test.
+
+It is useful for testing file operations without modifying actual project files.
+
+---
+
+## Section 7: Mocking
+
+### 56. What is mocking?
+
+Mocking replaces a real dependency with a controlled test double during testing.
+
+### 57. Why is mocking used?
+
+- Avoids unnecessary external API calls.
+- Reduces test execution time.
+- Prevents dependency on network availability.
+- Allows controlled test responses.
+- Helps isolate business logic.
+
+### 58. Which Python module supports mocking?
+
+The built-in `unittest.mock` module.
+
+### 59. What is a Mock object?
+
+A Mock object is a simulated object that can imitate methods, record calls and return predefined values.
+
+### 60. What is `return_value` in Mock?
+
+`return_value` specifies the value returned when a mocked callable is executed.
+
+Example:
+
+```python
+from unittest.mock import Mock
+
+client = Mock()
+
+client.get_user.return_value = {
+    "name": "Anu"
+}
+
+result = client.get_user()
+
+assert result["name"] == "Anu"
+```
+
+### 61. What is the difference between mocking and actual API testing?
+
+Mocking uses simulated dependencies, whereas actual API integration testing communicates with real components or services.
+
+### 62. What is `patch()` in unittest.mock?
+
+`patch()` temporarily replaces an object or dependency with another object, commonly a mock, during testing.
+
+---
+
+## Section 8: FastAPI Testing
+
+### 63. How do you test a FastAPI application?
+
+Use FastAPI's `TestClient` together with Pytest.
+
+```python
+from fastapi.testclient import TestClient
+from main import app
+
+client = TestClient(app)
+
+def test_home():
+    response = client.get("/")
+
+    assert response.status_code == 200
+```
+
+### 64. What is TestClient?
+
+TestClient is a utility provided by FastAPI for sending HTTP requests to an application during testing.
+
+### 65. How do you check an HTTP status code?
+
+```python
+assert response.status_code == 200
+```
+
+### 66. How do you access JSON response data?
+
+```python
+data = response.json()
+
+assert data["message"] == "Welcome"
+```
+
+### 67. What is the difference between status code 401 and 403?
+
+- 401 Unauthorized: Valid authentication credentials are missing or not accepted.
+- 403 Forbidden: The request is understood, but access is not permitted.
+
+### 68. What is a 404 error?
+
+HTTP 404 indicates that the requested resource or endpoint was not found.
+
+### 69. What is a 422 response in FastAPI?
+
+HTTP 422 indicates that request data failed validation under FastAPI's request validation rules.
+
+### 70. Why is API testing important?
+
+API testing verifies endpoint functionality, input validation, response structures, status codes and error handling.
+
+---
+
+## Section 9: Code Coverage
+
+### 71. What is code coverage?
+
+Code coverage measures how much of the source code is executed when automated tests run.
+
+### 72. Which plugin is commonly used for coverage in Pytest?
+
+`pytest-cov`.
+
+### 73. How do you install pytest-cov?
+
+```bash
+python -m pip install pytest-cov
+```
+
+### 74. How do you generate a coverage report?
+
+```bash
+python -m pytest --cov=.
+```
+
+### 75. What does 100% code coverage mean?
+
+It means all code statements measured by statement coverage were executed during the test run. It does not guarantee that all possible behaviours or bugs have been tested.
+
+### 76. What is the difference between statement coverage and branch coverage?
+
+Statement coverage measures whether executable statements were executed. Branch coverage measures whether possible branches of conditional logic were exercised.
+
+### 77. How do you generate an HTML coverage report?
+
+```bash
+python -m pytest --cov=. --cov-report=html
+```
+
+---
+
+## Section 10: Advanced and Practical Questions
+
+### 78. What is test isolation?
+
+Test isolation means tests execute independently without relying on the results or state of other tests.
+
+### 79. What is AAA in testing?
+
+AAA stands for:
+
+- Arrange: Prepare test data.
+- Act: Execute the functionality.
+- Assert: Verify the expected result.
+
+### 80. What is a flaky test?
+
+A flaky test sometimes passes and sometimes fails without relevant code changes, often due to timing, shared state or external dependencies.
+
+### 81. What is test-driven development (TDD)?
+
+TDD is a development approach in which tests are written before the implementation.
+
+Its typical cycle is:
+
+1. Write a failing test.
+2. Implement the minimum code to pass it.
+3. Refactor the code.
+4. Repeat.
+
+### 82. What is the difference between a test fixture and a test case?
+
+A fixture prepares and provides resources for testing. A test case verifies a particular expected behaviour.
+
+### 83. What is the difference between `pytest -x` and `pytest --maxfail=2`?
+
+- `-x`: Stops after the first failure.
+- `--maxfail=2`: Stops after two failures.
+
+### 84. How do you skip a test in Pytest?
+
+Use `pytest.mark.skip`.
+
+```python
+import pytest
+
+@pytest.mark.skip(reason="Feature not implemented")
+def test_feature():
+    assert True
+```
+
+### 85. How do you conditionally skip a test?
+
+Use `pytest.mark.skipif`.
+
+```python
+import pytest
+
+@pytest.mark.skipif(
+    condition=True,
+    reason="Condition not satisfied"
+)
+def test_feature():
+    assert True
+```
+
+### 86. What is `pytest.mark.xfail`?
+
+It marks a test as expected to fail. Pytest reports the expected failure separately instead of treating it as an ordinary unexpected failure.
+
+### 87. What is a test marker?
+
+A marker adds metadata to a test, allowing tests to be categorized or selectively executed.
+
+Example:
+
+```python
+@pytest.mark.slow
+def test_large_operation():
+    assert True
+```
+
+### 88. How do you run only tests marked as slow?
+
+```bash
+pytest -m slow
+```
+
+### 89. What is the purpose of pytest.ini?
+
+It stores project-level Pytest configuration, such as test discovery rules, test paths and default command-line options.
+
+### 90. What are the common best practices for Pytest?
+
+- Use meaningful test names.
+- Keep tests independent.
+- Test normal and edge cases.
+- Use fixtures for reusable setup.
+- Use mocks for isolated unit tests.
+- Avoid unnecessary external dependencies.
+- Maintain readable test code.
+- Run tests regularly.
+- Use coverage as a guide, not as the only quality measure.
+
+---
+
+## Section 11: Practical Coding Interview Questions
+
+### 91. Write a test for an addition function.
+
+```python
+def add(a, b):
+    return a + b
+
+def test_add():
+    assert add(5, 5) == 10
+```
+
+### 92. Write a test for division by zero.
+
+```python
+import pytest
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+
+    return a / b
+
+def test_divide_zero():
+    with pytest.raises(ValueError):
+        divide(10, 0)
+```
+
+### 93. Write a parametrized test for checking even numbers.
+
+```python
+import pytest
+
+def is_even(number):
+    return number % 2 == 0
+
+@pytest.mark.parametrize(
+    "number, expected",
+    [
+        (2, True),
+        (4, True),
+        (5, False),
+        (0, True),
+        (-2, True)
+    ]
+)
+def test_is_even(number, expected):
+    assert is_even(number) == expected
+```
+
+### 94. Write a fixture that returns student marks.
+
+```python
+import pytest
+
+@pytest.fixture
+def marks():
+    return [70, 80, 90]
+
+def test_average(marks):
+    assert sum(marks) / len(marks) == 80
+```
+
+### 95. Write a mock API response test.
+
+```python
+from unittest.mock import Mock
+
+def get_name(client):
+    return client.get_user()["name"]
+
+def test_get_name():
+    client = Mock()
+
+    client.get_user.return_value = {
+        "name": "Anu"
+    }
+
+    assert get_name(client) == "Anu"
+```
+
+---
+
+## Section 12: Quick Revision
+
+| Concept | Important point |
+|---|---|
+| Pytest | Python testing framework |
+| assert | Checks a condition |
+| Fixture | Reusable test setup/resource |
+| Parametrize | Multiple inputs for one test |
+| Mock | Simulated dependency |
+| raises | Tests expected exceptions |
+| yield | Supports fixture setup and teardown |
+| TestClient | Tests FastAPI endpoints |
+| pytest-cov | Measures code coverage |
+| conftest.py | Shared fixtures and hooks |
+| AAA | Arrange, Act, Assert |
+| Regression testing | Detects broken existing functionality |
+| TDD | Test-driven development |
+
+## Final Interview Preparation Advice
+
+For a Python developer or AI Engineer fresher, prioritize understanding and implementing:
+
+1. Unit testing.
+2. Assertions and exception testing.
+3. Fixtures and parametrization.
+4. Mocking external APIs.
+5. FastAPI endpoint testing.
+6. Code coverage.
+7. Independent and maintainable test design.
+
+Be prepared to write a small test function during a technical interview rather than only defining testing terminology.
