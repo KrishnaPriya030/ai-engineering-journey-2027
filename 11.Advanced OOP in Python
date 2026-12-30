@@ -1,0 +1,523 @@
+# Phase 2 – Day 11: Advanced OOP in Python
+## Complete Interview Questions and Answers
+
+## Section 1: Classes and Objects
+
+**1. What is Object-Oriented Programming?**
+
+OOP is a programming paradigm that organises code using classes and objects. It helps create reusable, modular and maintainable applications.
+
+**2. What is a class in Python?**
+
+A class is a blueprint for creating objects. It defines attributes and methods that its objects can use.
+
+**3. What is an object?**
+
+An object is an instance of a class. It contains data and provides access to the methods defined by the class.
+
+**4. What is the difference between a class and an object?**
+
+A class is a blueprint, whereas an object is an actual instance created from that blueprint.
+
+**5. What is `self` in Python?**
+
+`self` refers to the current instance of a class. It is used to access instance attributes and methods.
+
+**6. Is `self` a Python keyword?**
+
+No. `self` is a naming convention. Python allows another parameter name, but `self` is the standard convention.
+
+**7. What is the `__init__()` method?**
+
+`__init__()` is an initialisation method automatically called after an object is created. It initialises the object's attributes.
+
+**8. Is `__init__()` a constructor?**
+
+It is commonly called a constructor in everyday Python discussions, but technically `__new__()` creates the object and `__init__()` initialises it.
+
+**9. What are instance attributes?**
+
+Instance attributes are variables associated with individual objects. They are usually defined using `self`.
+
+**10. What are class attributes?**
+
+Class attributes are variables defined inside a class but outside its instance methods. They are shared through the class unless shadowed by an instance attribute.
+
+## Section 2: Types of Methods
+
+**11. What are the three types of methods in Python?**
+
+Instance methods, class methods and static methods.
+
+**12. What is an instance method?**
+
+An instance method operates on an individual object and takes `self` as its first parameter.
+
+**13. What is a class method?**
+
+A class method operates on class-level data. It uses the `@classmethod` decorator and takes `cls` as its first parameter.
+
+**14. What is a static method?**
+
+A static method is a utility method defined inside a class. It does not automatically receive `self` or `cls`.
+
+**15. What is the difference between instance, class and static methods?**
+
+Instance methods access instance data through `self`. Class methods access class data through `cls`. Static methods do not automatically receive either parameter.
+
+**16. When should you use a class method?**
+
+Use a class method when the operation needs access to the class itself, such as an alternative constructor.
+
+**17. When should you use a static method?**
+
+Use it for a related utility operation that does not need instance or class state.
+
+**18. Can a class method modify class attributes?**
+
+Yes. A class method can modify class-level attributes through `cls`.
+
+## Section 3: Inheritance
+
+**19. What is inheritance?**
+
+Inheritance allows a child class to reuse and extend the attributes and methods of a parent class.
+
+**20. What are the advantages of inheritance?**
+
+It promotes code reuse, reduces duplication and supports specialised implementations.
+
+**21. What are the different types of inheritance in Python?**
+
+Single, multiple, multilevel, hierarchical and hybrid inheritance.
+
+**22. What is single inheritance?**
+
+One child class inherits from one parent class.
+
+**23. What is multiple inheritance?**
+
+One child class inherits from more than one parent class.
+
+**24. What is multilevel inheritance?**
+
+A class inherits from another class that itself inherits from a third class.
+
+**25. What is hierarchical inheritance?**
+
+Multiple child classes inherit from the same parent class.
+
+**26. What is hybrid inheritance?**
+
+Hybrid inheritance is a combination of two or more inheritance types.
+
+**27. What is method overriding?**
+
+Method overriding occurs when a child class provides its own implementation of an inherited method.
+
+**28. What is the purpose of `super()`?**
+
+`super()` provides access to methods in the next class in the method resolution order. It is commonly used to reuse parent initialisation and behaviour.
+
+**29. What is MRO in Python?**
+
+Method Resolution Order defines the order in which Python searches classes when looking for an inherited method or attribute.
+
+**30. What is C3 linearisation?**
+
+C3 linearisation is the algorithm Python uses to calculate a consistent method resolution order, including in multiple inheritance.
+
+**31. Can Python support multiple inheritance?**
+
+Yes. A class can inherit from multiple parent classes.
+
+**32. What is the diamond problem?**
+
+The diamond problem occurs when a class inherits from two classes that share a common ancestor, creating ambiguity about which inherited method should be used.
+
+**33. How does Python solve the diamond problem?**
+
+Python uses MRO and C3 linearisation to establish a consistent method lookup order.
+
+## Section 4: Polymorphism
+
+**34. What is polymorphism?**
+
+Polymorphism means one interface can represent different implementations. Different objects can respond differently to the same method call.
+
+**35. What are the types of polymorphism?**
+
+Commonly discussed forms include runtime polymorphism through method overriding and compile-time-style polymorphism through techniques such as operator overloading. Python is dynamically typed and does not implement traditional compile-time method overloading in the same way as Java.
+
+**36. What is runtime polymorphism?**
+
+Runtime polymorphism occurs when the method implementation used depends on the actual object at runtime.
+
+**37. What is duck typing?**
+
+Duck typing means an object can be used based on the behaviour it provides rather than its specific class or inheritance hierarchy.
+
+**38. What is operator overloading?**
+
+Operator overloading allows classes to define how operators behave using special methods such as `__add__()` and `__eq__()`.
+
+**39. Does Python support method overloading?**
+
+Python does not support traditional signature-based method overloading directly. Similar behaviour can be implemented using default arguments, `*args`, or dispatch mechanisms.
+
+**40. What is the difference between overriding and overloading?**
+
+Overriding replaces inherited method behaviour in a child class. Overloading provides different ways to use an operation with different arguments.
+
+## Section 5: Encapsulation
+
+**41. What is encapsulation?**
+
+Encapsulation means grouping data and related methods within a class and controlling how its internal state is accessed or modified.
+
+**42. What are access modifiers in Python?**
+
+Python uses naming conventions:
+- Public: `name`
+- Protected by convention: `_name`
+- Private-like name mangling: `__name`
+
+**43. Does Python support strict private variables?**
+
+No. Python does not enforce strict private access. Double underscores trigger name mangling.
+
+**44. What is name mangling?**
+
+Name mangling changes an attribute such as `__balance` to a name similar to `_ClassName__balance` to reduce accidental name conflicts.
+
+**45. What is a property in Python?**
+
+A property allows a method to be accessed like an attribute using the `@property` decorator.
+
+**46. What is the purpose of `@property`?**
+
+It provides controlled attribute access and allows validation or computed values without changing the attribute-style interface.
+
+**47. What is a setter?**
+
+A setter allows controlled modification of a property using the `@property_name.setter` decorator.
+
+**48. What is the difference between encapsulation and abstraction?**
+
+Encapsulation controls access to internal data. Abstraction hides implementation complexity and exposes essential behaviour.
+
+## Section 6: Abstraction
+
+**49. What is abstraction?**
+
+Abstraction exposes essential functionality while hiding unnecessary implementation details.
+
+**50. How is abstraction implemented in Python?**
+
+It can be implemented using abstract base classes from the `abc` module and abstract methods.
+
+**51. What is an abstract class?**
+
+An abstract class is a class that cannot be instantiated directly when it contains unresolved abstract methods.
+
+**52. What is an abstract method?**
+
+An abstract method defines a required method that concrete subclasses must implement.
+
+**53. What is the purpose of the `ABC` class?**
+
+`ABC` is a helper base class from Python's `abc` module for defining abstract base classes.
+
+**54. What does `@abstractmethod` do?**
+
+It marks a method as abstract, requiring concrete subclasses to provide an implementation before they can be instantiated.
+
+**55. Can an abstract class contain normal methods?**
+
+Yes. An abstract class can contain both abstract methods and fully implemented methods.
+
+**56. What happens if a child class does not implement all inherited abstract methods?**
+
+The child remains abstract and cannot be instantiated until all required abstract methods are implemented.
+
+## Section 7: Composition and Dependency Injection
+
+**57. What is composition?**
+
+Composition is an OOP design technique where one class contains or uses an object of another class. It represents a HAS-A relationship.
+
+**58. Give an example of composition.**
+
+A DocumentService has an OCRProcessor. The service uses the processor to extract text from documents.
+
+**59. What is dependency injection?**
+
+Dependency Injection is a technique where an object receives its dependencies from outside instead of creating them internally.
+
+**60. What is a dependency?**
+
+A dependency is an object or component required by another class to perform its work.
+
+**61. What is the difference between composition and dependency injection?**
+
+Composition describes how objects are connected. Dependency injection describes how an object receives its required dependency.
+
+**62. Are composition and dependency injection the same?**
+
+No. Dependency injection is one technique that can be used to implement composition.
+
+**63. What is constructor injection?**
+
+Constructor injection means passing dependencies through the `__init__()` method of a class.
+
+**64. What is setter injection?**
+
+Setter injection means providing or changing a dependency through a setter method after object creation.
+
+**65. What is method injection?**
+
+Method injection means passing a dependency directly to a method when that method is called.
+
+**66. What is tight coupling?**
+
+Tight coupling occurs when a class strongly depends on a specific implementation of another class.
+
+**67. What is loose coupling?**
+
+Loose coupling means components depend less on specific implementations and can be replaced more easily.
+
+**68. Why is dependency injection useful for testing?**
+
+It allows us to inject mock or fake dependencies, enabling isolated unit testing without relying on real external services.
+
+**69. Can dependency injection work without inheritance?**
+
+Yes. Python supports duck typing, so different objects can be injected if they provide the required behaviour.
+
+**70. What is the difference between dependency injection and dependency inversion?**
+
+Dependency injection is a technique for providing dependencies. Dependency inversion is a SOLID principle that encourages depending on abstractions rather than concrete implementations.
+
+## Section 8: Dunder Methods
+
+**71. What are dunder methods?**
+
+Dunder methods are special Python methods whose names begin and end with double underscores. They define how objects behave with built-in operations.
+
+**72. What is `__str__()`?**
+
+It provides a human-readable string representation of an object.
+
+**73. What is `__repr__()`?**
+
+It provides a developer-oriented representation of an object, useful for debugging.
+
+**74. What is the difference between `__str__()` and `__repr__()`?**
+
+`__str__()` focuses on readability for users. `__repr__()` focuses on clarity for developers and debugging.
+
+**75. What is `__len__()`?**
+
+It defines the behaviour of the built-in `len()` function for an object.
+
+**76. What is `__eq__()`?**
+
+It defines how two objects are compared using the equality operator `==`.
+
+**77. What is `__call__()`?**
+
+It allows an instance of a class to be called like a function.
+
+**78. What is `__new__()`?**
+
+`__new__()` creates and returns a new instance before `__init__()` initialises it.
+
+## Section 9: SOLID Principles
+
+**79. What are SOLID principles?**
+
+SOLID is a collection of five object-oriented design principles intended to improve maintainability and extensibility.
+
+**80. What is the Single Responsibility Principle?**
+
+A class should have one primary responsibility and one main reason to change.
+
+**81. What is the Open/Closed Principle?**
+
+Software entities should be open for extension but closed for modification.
+
+**82. What is the Liskov Substitution Principle?**
+
+Objects of a child class should be usable wherever objects of the parent class are expected without breaking the expected behaviour.
+
+**83. What is the Interface Segregation Principle?**
+
+Classes should not be forced to depend on methods they do not need. Prefer smaller, focused interfaces.
+
+**84. What is the Dependency Inversion Principle?**
+
+High-level and low-level modules should depend on abstractions rather than concrete implementations.
+
+## Section 10: Practical and Coding Questions
+
+**85. How would you design a document-processing system using OOP?**
+
+I would define a common abstract DocumentProcessor class and implement separate PDFProcessor, ImageProcessor and CSVProcessor classes. A DocumentService would receive the required processor through dependency injection.
+
+**86. How would you implement polymorphism in a document-processing application?**
+
+I would define a common method such as `extract_text()` and implement it differently in each document processor. The service could call the same method on different processor objects.
+
+**87. How would you prevent direct modification of an object's balance?**
+
+I would store the balance using a private-like attribute and provide controlled methods or properties for reading and updating it.
+
+**88. How would you replace an OCR library without changing the main service?**
+
+I would define a common processor interface and implement different OCR adapters. The required implementation would be injected into the service.
+
+**89. How would you test a class that depends on an external API?**
+
+I would inject a mock API client and test the class without making actual network requests.
+
+**90. Why is composition useful in AI applications?**
+
+It allows components such as OCR processors, embedding models, vector databases and LLM clients to be combined and replaced independently.
+
+## Section 11: Output-Based Questions
+
+**91. What is the output?**
+
+```python
+class Parent:
+    def show(self):
+        print("Parent")
+
+class Child(Parent):
+    def show(self):
+        print("Child")
+
+obj = Child()
+obj.show()
+```
+
+Answer:
+
+```text
+Child
+```
+
+Explanation: The child overrides the parent's method.
+
+**92. What is the output?**
+
+```python
+class Parent:
+    def show(self):
+        print("Parent")
+
+class Child(Parent):
+    def show(self):
+        super().show()
+        print("Child")
+
+obj = Child()
+obj.show()
+```
+
+Answer:
+
+```text
+Parent
+Child
+```
+
+Explanation: `super()` calls the inherited implementation before executing the child's code.
+
+**93. What is the output?**
+
+```python
+class Student:
+    college = "ABC College"
+
+s1 = Student()
+s2 = Student()
+
+s1.college = "XYZ College"
+
+print(s1.college)
+print(s2.college)
+```
+
+Answer:
+
+```text
+XYZ College
+ABC College
+```
+
+Explanation: Assigning `s1.college` creates an instance attribute that shadows the class attribute for that object.
+
+**94. What happens here?**
+
+```python
+class Test:
+    def __init__(self):
+        self.__value = 10
+
+obj = Test()
+print(obj.__value)
+```
+
+Answer: It raises `AttributeError` because the attribute is name-mangled.
+
+**95. What is the output?**
+
+```python
+class PDF:
+    def extract(self):
+        return "PDF"
+
+class Image:
+    def extract(self):
+        return "Image"
+
+for obj in [PDF(), Image()]:
+    print(obj.extract())
+```
+
+Answer:
+
+```text
+PDF
+Image
+```
+
+Explanation: This demonstrates polymorphism through duck typing.
+
+## Section 12: Scenario-Based Questions
+
+**96. Your AI application supports multiple LLM providers. How would you design the classes?**
+
+I would define a common LLM interface with a method such as `generate()`. I would implement separate provider classes and inject the selected implementation into the application service.
+
+**97. Your document service is difficult to test because it directly creates a database connection. How would you improve it?**
+
+I would move database creation outside the service and inject a database client or repository into its constructor. I could then inject a mock database during testing.
+
+**98. Your application has one large class responsible for OCR, validation, database storage and Excel export. What is the design problem?**
+
+It violates the Single Responsibility Principle. I would split the responsibilities into smaller, focused classes.
+
+**99. You need to add support for a new document type without changing existing processing logic. Which concepts would help?**
+
+Abstraction, polymorphism, composition and the Open/Closed Principle. I would add a new processor implementation following the existing interface.
+
+**100. Explain the four main pillars of OOP using an AI application.**
+
+- Encapsulation: Protecting internal state and controlling access to data.
+- Abstraction: Exposing a common interface for document processing.
+- Inheritance: Reusing common functionality through parent and child classes.
+- Polymorphism: Allowing different processors to implement the same method differently.
+
+For example, a document-processing system can use these concepts to support different document formats with reusable and maintainable code.
