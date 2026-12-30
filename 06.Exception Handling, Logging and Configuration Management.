@@ -1,0 +1,134 @@
+# Day 6 – Production Python Interview Questions and Answers
+
+## 1. Exception Handling
+
+### Q1. What is exception handling in Python?
+Exception handling is a mechanism used to handle runtime errors so that an application can continue running or fail gracefully instead of terminating unexpectedly.
+
+### Q2. What is the difference between an error and an exception?
+An error is a general problem in a program. An exception is an event raised during execution that can be handled using Python's exception-handling mechanism.
+
+### Q3. What is the purpose of try and except?
+- `try`: Contains code that might raise an exception.
+- `except`: Handles the exception if it occurs.
+
+### Q4. What is the purpose of else in exception handling?
+The `else` block executes only when no exception occurs in the `try` block.
+
+### Q5. What is the purpose of finally?
+The `finally` block executes whether an exception occurs or not. It is commonly used for cleanup operations.
+
+### Q6. What is the difference between raise and assert?
+- `raise` explicitly raises an exception.
+- `assert` checks a condition during debugging and raises `AssertionError` if the condition is false. Assertions can be disabled with optimized Python execution.
+
+### Q7. What are custom exceptions?
+Custom exceptions are user-defined exception classes created by inheriting from the built-in `Exception` class.
+
+Example:
+
+```python
+class DocumentNotFoundError(Exception):
+    pass
+```
+
+### Q8. What is exception propagation?
+Exception propagation occurs when an exception is not handled in the current function and moves up through the calling functions until a matching handler is found.
+
+### Q9. Why should we avoid using a bare except block?
+A bare `except:` catches almost all exceptions, including exceptions used for program termination. It can hide unexpected problems. Catch specific exceptions whenever possible.
+
+### Q10. What is the difference between ValueError and TypeError?
+- `ValueError`: Correct type, but an inappropriate value.
+- `TypeError`: An operation or function receives an inappropriate type.
+
+---
+
+## 2. Logging
+
+### Q11. What is logging in Python?
+Logging is a mechanism used to record information about an application's execution, errors and important events.
+
+### Q12. Why is logging better than print statements?
+Logging supports severity levels, timestamps, configurable output destinations and structured messages. It is more suitable for production applications.
+
+### Q13. What are the five standard logging levels?
+
+| Level | Purpose |
+|---|---|
+| DEBUG | Detailed diagnostic information |
+| INFO | General application events |
+| WARNING | Unexpected situations that do not stop execution |
+| ERROR | An operation failed |
+| CRITICAL | A serious failure affecting the application |
+
+### Q14. What is a Logger?
+A Logger creates log records when the application reports events.
+
+### Q15. What is a Handler?
+A Handler determines where log records are sent, such as the terminal or a log file.
+
+### Q16. What is a Formatter?
+A Formatter defines the structure and appearance of log messages.
+
+### Q17. What is the difference between StreamHandler and FileHandler?
+- `StreamHandler`: Sends logs to a stream, commonly the terminal.
+- `FileHandler`: Writes logs to a file.
+
+### Q18. What is RotatingFileHandler?
+It writes logs to a file and rotates the file when it reaches a configured size, optionally retaining backup files.
+
+### Q19. What is the purpose of logging.exception()?
+It logs an error message along with the exception traceback. It is normally called inside an exception handler.
+
+### Q20. Why do we use logging.getLogger(__name__)?
+It creates or retrieves a named logger associated with the current module, helping organise logging across a Python application.
+
+---
+
+## 3. Configuration Management
+
+### Q21. What is configuration management?
+Configuration management is the process of managing application settings separately from application source code.
+
+### Q22. Why should we avoid hardcoding configuration values?
+Hardcoding makes configuration difficult to change, reduces flexibility across environments and can expose sensitive information such as API keys.
+
+### Q23. What are environment variables?
+Environment variables are values stored outside application source code that applications can access during execution.
+
+### Q24. What is a .env file?
+A `.env` file stores environment-variable definitions, commonly used to configure an application during local development.
+
+### Q25. What is python-dotenv?
+It is a Python package that loads environment variables from a `.env` file into the process environment.
+
+### Q26. What is the purpose of os.getenv()?
+`os.getenv()` retrieves the value of an environment variable. It can also return a default value if the variable is not defined.
+
+### Q27. What is Pydantic Settings?
+Pydantic Settings is a library used to load, validate and manage application configuration values.
+
+### Q28. What is BaseSettings?
+`BaseSettings` is the base class used to define settings models. It provides automatic configuration loading and validation.
+
+### Q29. What is the difference between os.getenv() and Pydantic Settings?
+
+| os.getenv() | Pydantic Settings |
+|---|---|
+| Retrieves individual environment variables | Manages configuration centrally |
+| Does not automatically validate a declared schema | Validates fields against declared types |
+| Returns strings or None | Can convert supported values to declared types |
+| Defaults must be handled manually | Supports defaults in the settings class |
+
+### Q30. What is SettingsConfigDict?
+It is used to configure Pydantic Settings behaviour, including the `.env` file location and handling of extra fields.
+
+### Q31. What is the purpose of env_file=".env"?
+It tells Pydantic Settings to load configuration values from the specified `.env` file.
+
+### Q32. What happens when a required setting is missing?
+Pydantic Settings raises a validation error when the settings object is created and a required field cannot be found in the configuration sources.
+
+### Q33. What is the difference between required and default settings?
+A required setting must be supplied. A default setting has a predefined value that is used when no higher-priority value
