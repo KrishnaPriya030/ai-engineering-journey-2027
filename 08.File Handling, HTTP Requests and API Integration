@@ -1,0 +1,329 @@
+# Day 8 – File Handling, HTTP Requests and API Integration
+## Complete Python Interview Questions and Answers
+
+---
+
+# Section 1: File Handling Fundamentals
+
+### 1. What is file handling in Python?
+
+File handling is the process of creating, reading, writing, updating and managing files using Python.
+
+### 2. Which function is used to open a file in Python?
+
+The built-in `open()` function.
+
+```python
+file = open("data.txt", "r")
+```
+
+### 3. What are the different file modes in Python?
+
+| Mode | Meaning |
+|---|---|
+| `r` | Read |
+| `w` | Write and overwrite |
+| `a` | Append |
+| `x` | Create a new file exclusively |
+| `b` | Binary mode |
+| `t` | Text mode |
+| `r+` | Read and write |
+
+### 4. What is the difference between `r` and `w` modes?
+
+- `r` opens an existing file for reading.
+- `w` opens a file for writing and overwrites existing content. It creates the file if it doesn't exist.
+
+### 5. What is the difference between `w` and `a` modes?
+
+`w` overwrites existing content, whereas `a` adds new content at the end of the file.
+
+### 6. What is the purpose of `x` mode?
+
+It creates a new file. If the file already exists, Python raises a `FileExistsError`.
+
+### 7. What is the difference between text mode and binary mode?
+
+Text mode handles data as strings. Binary mode handles data as bytes.
+
+Examples:
+- Text: `.txt`, `.csv`, `.json`
+- Binary: `.jpg`, `.png`, `.pdf`
+
+### 8. What is the purpose of the `encoding` parameter?
+
+It specifies the character encoding used to convert between text and bytes.
+
+UTF-8 is commonly used.
+
+```python
+with open("data.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+```
+
+### 9. What is the difference between `read()`, `readline()` and `readlines()`?
+
+- `read()` reads the entire remaining file content or a specified number of characters.
+- `readline()` reads one line.
+- `readlines()` reads the remaining lines into a list.
+
+### 10. What is the difference between `write()` and `writelines()`?
+
+- `write()` writes a string.
+- `writelines()` writes an iterable of strings.
+
+Note: `writelines()` does not automatically insert newline characters.
+
+### 11. Why should we close a file after using it?
+
+Closing a file releases operating-system resources and ensures pending buffered writes are flushed.
+
+### 12. What happens if we forget to close a file?
+
+The file may remain open longer than necessary, potentially causing resource leaks or incomplete writes.
+
+### 13. What is a context manager in file handling?
+
+A context manager manages resources automatically. The `with` statement ensures the file is closed when the block exits, including when an exception occurs.
+
+### 14. Why is `with open()` preferred over manually opening and closing files?
+
+It automatically manages file cleanup and makes the code safer and cleaner.
+
+### 15. What happens if a file does not exist and we open it in read mode?
+
+Python raises `FileNotFoundError`.
+
+### 16. How do you check whether a file exists?
+
+Using `Path.exists()` from the `pathlib` module or `os.path.exists()`.
+
+---
+
+# Section 2: JSON Handling
+
+### 17. What is JSON?
+
+JSON stands for JavaScript Object Notation. It is a lightweight format used to exchange structured data between applications.
+
+### 18. Why is JSON commonly used in APIs?
+
+It is lightweight, human-readable, language-independent and widely supported.
+
+### 19. What are the supported JSON data types?
+
+- String
+- Number
+- Boolean
+- Array
+- Object
+- Null
+
+### 20. What is serialization?
+
+Serialization converts a Python object into a format suitable for storage or transmission, such as a JSON string.
+
+### 21. What is deserialization?
+
+Deserialization converts serialized data back into a Python object.
+
+### 22. Which Python module is used for JSON handling?
+
+The built-in `json` module.
+
+```python
+import json
+```
+
+### 23. What is the difference between `json.dumps()` and `json.dump()`?
+
+- `json.dumps()` converts a Python object into a JSON string.
+- `json.dump()` writes a Python object as JSON into a file-like object.
+
+### 24. What is the difference between `json.loads()` and `json.load()`?
+
+- `json.loads()` parses a JSON string into a Python object.
+- `json.load()` reads JSON from a file-like object and converts it into a Python object.
+
+### 25. What is the output type of `json.dumps()`?
+
+A Python string (`str`).
+
+### 26. What is the output of `json.loads()`?
+
+A corresponding Python object, commonly a dictionary or list.
+
+### 27. How do you write a Python dictionary into a JSON file?
+
+```python
+import json
+
+student = {
+    "name": "Krishna",
+    "course": "MCA"
+}
+
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, indent=4)
+```
+
+### 28. What is the purpose of `indent=4`?
+
+It formats JSON data with four spaces of indentation, making the file easier to read.
+
+### 29. What happens when invalid JSON is parsed?
+
+Python raises `json.JSONDecodeError`.
+
+### 30. Can all Python objects be directly converted into JSON?
+
+No. JSON supports a limited set of data types. Custom objects and some Python types require custom serialization.
+
+---
+
+# Section 3: CSV Handling
+
+### 31. What is CSV?
+
+CSV stands for Comma-Separated Values. It is a format used to store tabular data.
+
+### 32. Which module is used to work with CSV files in Python?
+
+The built-in `csv` module.
+
+### 33. What is the difference between CSV and JSON?
+
+CSV is mainly used for tabular data, while JSON supports nested and hierarchical data structures.
+
+### 34. What is `csv.reader()`?
+
+It reads CSV data row by row and returns each row as a list of strings.
+
+### 35. What is `csv.DictReader()`?
+
+It reads CSV rows as dictionaries, using column headers as keys.
+
+### 36. What is the difference between `csv.reader()` and `csv.DictReader()`?
+
+`csv.reader()` returns rows as lists. `csv.DictReader()` returns rows as dictionaries.
+
+### 37. What is `csv.writer()`?
+
+It writes rows of data into a CSV file.
+
+### 38. What is `csv.DictWriter()`?
+
+It writes dictionary-based data into a CSV file using specified field names.
+
+### 39. What is the purpose of `writeheader()`?
+
+It writes the column names specified in the `fieldnames` argument of `DictWriter`.
+
+### 40. What is the purpose of `writerow()` and `writerows()`?
+
+- `writerow()` writes one row.
+- `writerows()` writes multiple rows.
+
+### 41. Why do we use `newline=""` when opening CSV files?
+
+It prevents unwanted newline handling and blank rows, particularly on Windows.
+
+### 42. Where is CSV commonly used in AI and machine learning?
+
+CSV is commonly used for datasets, data preprocessing, model evaluation results and exporting predictions.
+
+---
+
+# Section 4: Pathlib
+
+### 43. What is pathlib?
+
+`pathlib` is a Python module that provides an object-oriented approach to working with file and directory paths.
+
+### 44. Why is pathlib preferred over manually concatenating paths?
+
+It provides cleaner, more readable and cross-platform path handling.
+
+### 45. How do you import pathlib?
+
+```python
+from pathlib import Path
+```
+
+### 46. How do you create a path object?
+
+```python
+file_path = Path("data.txt")
+```
+
+### 47. How do you check whether a file exists?
+
+```python
+file_path.exists()
+```
+
+### 48. What is the difference between `is_file()` and `is_dir()`?
+
+- `is_file()` checks whether a path refers to a file.
+- `is_dir()` checks whether it refers to a directory.
+
+### 49. How do you create a directory using pathlib?
+
+```python
+from pathlib import Path
+
+Path("documents").mkdir(exist_ok=True)
+```
+
+### 50. How do you combine paths using pathlib?
+
+Using the `/` operator.
+
+```python
+folder = Path("data")
+file_path = folder / "students.csv"
+```
+
+### 51. What are `read_text()` and `write_text()`?
+
+They are pathlib methods used to read and write text files directly.
+
+---
+
+# Section 5: HTTP and API Fundamentals
+
+### 52. What is HTTP?
+
+HTTP stands for Hypertext Transfer Protocol. It is a communication protocol used by clients and servers to exchange information.
+
+### 53. What is an API?
+
+API stands for Application Programming Interface. It allows different software applications to communicate.
+
+### 54. What is a REST API?
+
+A REST API is an API designed around REST architectural principles. It commonly uses HTTP methods to operate on resources.
+
+### 55. What is a client-server architecture?
+
+It is an architecture in which a client sends requests to a server, and the server processes them and returns responses.
+
+### 56. What is an HTTP request?
+
+An HTTP request is a message sent by a client to a server to retrieve information or perform an operation.
+
+### 57. What is an HTTP response?
+
+An HTTP response is a message returned by the server. It contains a status code, headers and potentially a response body.
+
+### 58. What is an API endpoint?
+
+An API endpoint is a specific URL through which a client accesses a resource or API operation.
+
+### 59. What is the difference between HTTP and HTTPS?
+
+HTTP transfers data without transport-layer encryption. HTTPS uses TLS to encrypt communication and provide server authentication.
+
+### 60. What is a request header?
+
+A request header contains additional information about an HTTP request, such as content type, accepted response format and
