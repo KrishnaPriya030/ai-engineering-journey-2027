@@ -326,4 +326,479 @@ HTTP transfers data without transport-layer encryption. HTTPS uses TLS to encryp
 
 ### 60. What is a request header?
 
-A request header contains additional information about an HTTP request, such as content type, accepted response format and
+A request header contains additional information about an HTTP request, such as content type, accepted response format and authentication credentials.
+
+### 61. What is a request body?
+
+The request body contains data sent by the client to the server, commonly with POST, PUT or PATCH requests.
+
+### 62. What is the difference between request headers and request body?
+
+Headers contain request metadata, while the body contains the actual data being transmitted.
+
+---
+
+# Section 6: HTTP Methods and REST
+
+### 63. What is the GET method?
+
+GET retrieves information from a server.
+
+### 64. What is the POST method?
+
+POST submits data to a server, commonly to create a resource or trigger an operation.
+
+### 65. What is the PUT method?
+
+PUT generally replaces the representation of a resource at a specified location.
+
+### 66. What is the PATCH method?
+
+PATCH applies a partial modification to a resource.
+
+### 67. What is the DELETE method?
+
+DELETE requests removal of a specified resource.
+
+### 68. What is the difference between PUT and PATCH?
+
+PUT generally replaces a resource, whereas PATCH updates selected parts of a resource.
+
+### 69. What is the difference between GET and POST?
+
+GET is primarily used to retrieve data. POST submits data for processing or resource creation.
+
+### 70. What is idempotency in HTTP?
+
+An operation is idempotent when repeating the same request has the same intended effect on the server as performing it once.
+
+GET, PUT and DELETE are defined as idempotent methods. POST is not generally idempotent.
+
+---
+
+# Section 7: Requests Library
+
+### 71. What is the Requests library?
+
+Requests is a popular Python library used to send HTTP requests and communicate with web APIs.
+
+### 72. How do you install Requests?
+
+```bash
+pip install requests
+```
+
+### 73. How do you make a GET request?
+
+```python
+import requests
+
+response = requests.get(
+    "https://jsonplaceholder.typicode.com/posts/1",
+    timeout=10
+)
+
+print(response.json())
+```
+
+### 74. How do you make a POST request?
+
+```python
+import requests
+
+data = {
+    "title": "Python",
+    "body": "Learning API integration",
+    "userId": 1
+}
+
+response = requests.post(
+    "https://jsonplaceholder.typicode.com/posts",
+    json=data,
+    timeout=10
+)
+
+print(response.status_code)
+```
+
+### 75. What is the difference between `json=` and `data=` in Requests?
+
+`json=` serializes the supplied Python object as JSON and sets an appropriate JSON content type. `data=` sends the supplied data as form data or the provided raw body, depending on its type.
+
+### 76. What is `response.status_code`?
+
+It returns the HTTP status code of the response.
+
+### 77. What is `response.json()`?
+
+It parses the response body as JSON and returns the corresponding Python object.
+
+### 78. What is `response.text`?
+
+It returns the response body decoded as text.
+
+### 79. What is `response.headers`?
+
+It provides the response headers as a case-insensitive mapping.
+
+### 80. What is the purpose of `raise_for_status()`?
+
+It raises an HTTPError when the response status code indicates an unsuccessful HTTP response, generally a 4xx or 5xx status.
+
+### 81. Why should we configure timeouts in Requests?
+
+Timeouts prevent the application from waiting indefinitely for an HTTP operation.
+
+### 82. Name some important Requests exceptions.
+
+- `requests.exceptions.Timeout`
+- `requests.exceptions.ConnectionError`
+- `requests.exceptions.HTTPError`
+- `requests.exceptions.RequestException`
+
+### 83. How do you handle API request exceptions?
+
+Use `try` and `except` to catch specific request errors and handle them appropriately.
+
+### 84. What is a connection error?
+
+A connection error occurs when the client cannot establish a connection to the server.
+
+---
+
+# Section 8: HTTP Status Codes
+
+### 85. What are HTTP status codes?
+
+HTTP status codes indicate the result of an HTTP request.
+
+### 86. What are the five categories of HTTP status codes?
+
+| Category | Meaning |
+|---|---|
+| 1xx | Informational |
+| 2xx | Success |
+| 3xx | Redirection |
+| 4xx | Client error |
+| 5xx | Server error |
+
+### 87. What does status code 200 mean?
+
+OK. The request succeeded.
+
+### 88. What does status code 201 mean?
+
+Created. The request successfully created a resource.
+
+### 89. What does status code 204 mean?
+
+No Content. The request succeeded, but the response has no content.
+
+### 90. What does status code 301 mean?
+
+Moved Permanently. The resource has a new permanent URL.
+
+### 91. What does status code 400 mean?
+
+Bad Request. The server cannot process the request because of a client-side problem.
+
+### 92. What does status code 401 mean?
+
+Unauthorized. Valid authentication credentials are missing or invalid.
+
+### 93. What does status code 403 mean?
+
+Forbidden. The server refuses access to the requested resource.
+
+### 94. What is the difference between 401 and 403?
+
+401 means authentication is missing or invalid. 403 means the server refuses access, even if the client is authenticated.
+
+### 95. What does status code 404 mean?
+
+Not Found. The requested resource could not be found.
+
+### 96. What does status code 405 mean?
+
+Method Not Allowed. The HTTP method is not supported for the requested resource.
+
+### 97. What does status code 408 mean?
+
+Request Timeout. The server did not receive the complete request within the time it was prepared to wait.
+
+### 98. What does status code 409 mean?
+
+Conflict. The request conflicts with the current state of the resource.
+
+### 99. What does status code 429 mean?
+
+Too Many Requests. The client has sent too many requests within a specified period.
+
+### 100. What does status code 500 mean?
+
+Internal Server Error. The server encountered an unexpected condition.
+
+### 101. What does status code 502 mean?
+
+Bad Gateway. A gateway or proxy received an invalid response from an upstream server.
+
+### 102. What does status code 503 mean?
+
+Service Unavailable. The server is temporarily unable to handle the request.
+
+### 103. What does status code 504 mean?
+
+Gateway Timeout. A gateway or proxy did not receive a timely response from an upstream server.
+
+---
+
+# Section 9: HTTPX and Asynchronous API Integration
+
+### 104. What is HTTPX?
+
+HTTPX is a Python HTTP client that supports synchronous and asynchronous requests.
+
+### 105. How do you install HTTPX?
+
+```bash
+pip install httpx
+```
+
+### 106. What is the difference between Requests and HTTPX?
+
+Requests primarily provides synchronous HTTP operations. HTTPX supports both synchronous and asynchronous HTTP operations.
+
+### 107. What is `httpx.AsyncClient()`?
+
+It creates an asynchronous HTTP client that supports non-blocking HTTP requests.
+
+### 108. Why do we use `async with` with AsyncClient?
+
+It manages the client's resources and ensures proper cleanup when the context exits.
+
+### 109. Why do we use `await client.get(url)`?
+
+It performs an asynchronous GET request and suspends the current coroutine while waiting for the response.
+
+### 110. What is the difference between `httpx.get()` and `client.get()` with AsyncClient?
+
+`httpx.get()` performs a synchronous request. `client.get()` on an `AsyncClient` performs an asynchronous request and returns an awaitable response operation.
+
+### 111. Why should we reuse an HTTPX client?
+
+Client reuse supports connection pooling and avoids repeatedly creating and closing client resources.
+
+### 112. How can you make multiple API requests concurrently using HTTPX?
+
+Create an asynchronous function for each request, reuse an `AsyncClient`, and coordinate the operations with `asyncio.gather()`.
+
+### 113. Why is asynchronous HTTP useful in AI applications?
+
+It can improve the efficiency of applications that need to retrieve information from multiple external services or websites.
+
+---
+
+# Section 10: Production-Level Questions
+
+### 114. Why is file handling important in AI engineering?
+
+AI applications process documents, datasets, model outputs, configuration files and generated reports. File handling is needed to manage these resources.
+
+### 115. Why is pathlib useful in production applications?
+
+It provides readable and cross-platform file path handling, reducing operating-system-specific path issues.
+
+### 116. Why should API credentials not be hardcoded?
+
+Hardcoded credentials can be exposed through source code, repositories or logs. They should be stored using environment variables or a secrets-management system.
+
+### 117. How would you make an API integration production-ready?
+
+Use:
+- Appropriate timeouts.
+- Exception handling.
+- Structured logging.
+- Authentication.
+- Response validation.
+- Retry policies for transient failures.
+- Configuration management.
+- Automated tests.
+
+### 118. What is API rate limiting?
+
+Rate limiting restricts how many requests a client can send during a specified period.
+
+### 119. How should an application handle HTTP 429?
+
+It should respect rate-limit information and any `Retry-After` header, then retry according to an appropriate backoff policy.
+
+### 120. Why is response validation important?
+
+It ensures the received data has the expected structure and types before the application processes it.
+
+### 121. How is file handling used in an OCR application?
+
+An OCR application reads input images or documents, processes extracted text and saves the results in formats such as JSON, CSV or Excel.
+
+### 122. How is API integration used in an AI application?
+
+An AI application can use APIs to communicate with LLM providers, retrieve external information, access databases and integrate other services.
+
+---
+
+# Section 11: Practical Coding Interview Questions
+
+### 123. How do you read a text file?
+
+```python
+with open("data.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)
+```
+
+### 124. How do you write data into a text file?
+
+```python
+with open("data.txt", "w", encoding="utf-8") as file:
+    file.write("Learning Python")
+```
+
+### 125. How do you append content to a file?
+
+```python
+with open("data.txt", "a", encoding="utf-8") as file:
+    file.write("\nLearning AI Engineering")
+```
+
+### 126. How do you convert a Python dictionary into JSON?
+
+```python
+import json
+
+data = {"name": "Krishna"}
+
+json_string = json.dumps(data)
+```
+
+### 127. How do you convert a JSON string into a Python dictionary?
+
+```python
+import json
+
+json_string = '{"name": "Krishna"}'
+
+data = json.loads(json_string)
+```
+
+### 128. How do you read a CSV file using DictReader?
+
+```python
+import csv
+
+with open("students.csv", "r", encoding="utf-8") as file:
+
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        print(row["name"])
+```
+
+### 129. How do you make an API GET request with error handling?
+
+```python
+import requests
+
+try:
+
+    response = requests.get(
+        "https://jsonplaceholder.typicode.com/posts/1",
+        timeout=10
+    )
+
+    response.raise_for_status()
+
+    print(response.json())
+
+except requests.exceptions.RequestException as error:
+
+    print("Request failed:", error)
+```
+
+### 130. How do you create an asynchronous API request using HTTPX?
+
+```python
+import asyncio
+import httpx
+
+async def fetch_data():
+
+    async with httpx.AsyncClient(timeout=10) as client:
+
+        response = await client.get(
+            "https://jsonplaceholder.typicode.com/posts/1"
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+
+result = asyncio.run(fetch_data())
+
+print(result)
+```
+
+---
+
+# Important Interview One-Liners
+
+| Concept | Answer |
+|---|---|
+| File handling | Reading, writing and managing files |
+| JSON | Lightweight structured data exchange format |
+| Serialization | Python object to JSON representation |
+| Deserialization | JSON representation to Python object |
+| CSV | Comma-Separated Values |
+| pathlib | Object-oriented path management |
+| HTTP | Hypertext Transfer Protocol |
+| API | Interface for software communication |
+| REST API | API following REST architectural principles |
+| GET | Retrieve data |
+| POST | Submit data |
+| PUT | Replace a resource |
+| PATCH | Partially update a resource |
+| DELETE | Delete a resource |
+| HTTP 200 | OK |
+| HTTP 201 | Created |
+| HTTP 401 | Authentication missing or invalid |
+| HTTP 403 | Forbidden |
+| HTTP 404 | Not Found |
+| HTTP 500 | Internal Server Error |
+| Requests | Synchronous HTTP client library |
+| HTTPX | Synchronous and asynchronous HTTP client |
+| raise_for_status() | Raises an HTTP error for unsuccessful status codes |
+| Timeout | Limits how long an operation waits |
+
+---
+
+# Day 8 Interview Preparation Checklist
+
+Before attending an interview, make sure you can:
+
+- Explain file handling and file modes.
+- Explain `with open()`.
+- Read and write text files.
+- Explain JSON serialization and deserialization.
+- Explain the four main JSON methods.
+- Read and write CSV files.
+- Explain pathlib and its important methods.
+- Explain HTTP and REST APIs.
+- Explain HTTP methods.
+- Make GET, POST, PUT and DELETE requests.
+- Explain important HTTP status codes.
+- Explain 401 vs 403.
+- Handle API errors using exceptions.
+- Explain HTTPX and Requests.
+- Write a basic synchronous API request.
+- Write a basic asynchronous API request.
