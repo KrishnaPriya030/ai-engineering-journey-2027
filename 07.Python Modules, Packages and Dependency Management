@@ -1,0 +1,250 @@
+# Day 7 – Python Modules, Packages and Dependency Management
+## Interview Questions and Answers
+
+## 1. Python Modules
+
+### Q1. What is a Python module?
+A module is a Python file (`.py`) containing reusable code such as functions, classes and variables.
+
+### Q2. Why do we use modules?
+Modules help organise code, improve reusability, avoid duplication and make applications easier to maintain.
+
+### Q3. How do you import a module in Python?
+
+```python
+import math
+
+print(math.sqrt(25))
+```
+
+### Q4. What are the different ways to import modules?
+
+```python
+import math
+from math import sqrt
+import math as m
+from math import sqrt, factorial
+```
+
+### Q5. What is an alias in Python?
+An alias is an alternative name given to an imported module or object.
+
+Example:
+
+```python
+import pandas as pd
+```
+
+### Q6. What is the difference between `import module` and `from module import function`?
+
+- `import module` imports the module and accesses its members using the module name.
+- `from module import function` imports a specific member directly.
+
+### Q7. Why should we avoid wildcard imports?
+
+```python
+from math import *
+```
+
+Wildcard imports can cause naming conflicts and make code difficult to understand. Explicit imports are preferred.
+
+---
+
+## 2. Python Packages
+
+### Q8. What is a Python package?
+A package is a way of organising related Python modules into a directory hierarchy.
+
+### Q9. What is the difference between a module and a package?
+
+| Module | Package |
+|---|---|
+| A Python file | A directory-based structure |
+| Contains reusable code | Organises related modules |
+| Example: `config.py` | Example: `services/` |
+
+### Q10. What is `__init__.py`?
+It is a special file used to initialise a regular Python package. It can also expose selected functionality from the package.
+
+### Q11. Is `__init__.py` mandatory?
+No. Python supports namespace packages without `__init__.py`, but regular packages commonly include it.
+
+### Q12. What are absolute imports?
+Absolute imports use the complete package path to access a module.
+
+Example:
+
+```python
+from services.research import search_web
+```
+
+### Q13. What are relative imports?
+Relative imports use dot notation to access modules relative to the current package.
+
+Example:
+
+```python
+from .research import search_web
+```
+
+---
+
+## 3. Virtual Environments
+
+### Q14. What is a virtual environment?
+A virtual environment is an isolated Python environment that maintains project-specific installed packages and dependencies.
+
+### Q15. Why do we use virtual environments?
+They prevent dependency conflicts between projects and allow each project to use different package versions.
+
+### Q16. Which module is used to create virtual environments?
+Python provides the built-in `venv` module.
+
+### Q17. How do you create a virtual environment?
+
+```bash
+python -m venv .venv
+```
+
+### Q18. How do you activate a virtual environment in Windows PowerShell?
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Q19. How do you deactivate a virtual environment?
+
+```bash
+deactivate
+```
+
+### Q20. Should we upload virtual environment folders to GitHub?
+No. They contain local environment files and installed packages. Add `.venv/` to `.gitignore`.
+
+### Q21. Can two projects use different versions of the same library?
+Yes. Each project can have its own virtual environment with independent package versions.
+
+---
+
+## 4. pip and Dependency Management
+
+### Q22. What is pip?
+pip is Python's standard package installer. It installs, updates, uninstalls and manages Python packages.
+
+### Q23. How do you install a package?
+
+```bash
+pip install requests
+```
+
+### Q24. What is a dependency?
+A dependency is an external package or library required by an application to perform its functionality.
+
+### Q25. What is `requirements.txt`?
+It is a text file that records the Python dependencies required by a project, often including their versions.
+
+### Q26. How do you generate requirements.txt?
+
+```bash
+pip freeze > requirements.txt
+```
+
+### Q27. How do you install packages from requirements.txt?
+
+```bash
+pip install -r requirements.txt
+```
+
+### Q28. What is the purpose of pip freeze?
+It displays installed packages and their versions in a format suitable for recording dependencies.
+
+### Q29. What is the difference between pip list and pip freeze?
+
+- `pip list` displays installed packages in a human-readable format.
+- `pip freeze` displays package requirements in a format suitable for a requirements file.
+
+### Q30. Why should we use `python -m pip`?
+
+It ensures pip runs under the Python interpreter specified by the `python` command, reducing environment mismatch problems.
+
+---
+
+## 5. Dependency Version Management
+
+### Q31. What is dependency version pinning?
+Dependency version pinning means specifying a particular package version to improve consistency and reproducibility.
+
+Example:
+
+```text
+fastapi==0.115.0
+```
+
+### Q32. What is the difference between `==` and `>=`?
+
+- `==` specifies an exact version.
+- `>=` specifies a minimum acceptable version.
+
+### Q33. What does `~=` mean in dependency management?
+It specifies a compatible release range.
+
+Example:
+
+```text
+requests~=2.32.0
+```
+
+This allows compatible releases within the 2.32 series, starting from 2.32.0.
+
+### Q34. Why is dependency management important in production?
+It improves reproducibility, helps prevent compatibility issues and makes deployment more reliable.
+
+### Q35. What is the difference between venv and pip?
+
+- `venv` creates isolated Python environments.
+- `pip` installs and manages packages inside those environments.
+
+---
+
+## 6. Practical Interview Questions
+
+### Q36. How would you organise a large Python project?
+I would divide the application into modules and packages based on responsibilities, such as configuration, services, database operations, utilities and API routes.
+
+### Q37. How would you reproduce a Python development environment on another machine?
+I would document the Python version, maintain a dependency file such as `requirements.txt`, create a virtual environment and install dependencies using `pip install -r requirements.txt`.
+
+### Q38. What happens if a required dependency is not installed?
+Python may raise `ModuleNotFoundError` or `ImportError` when the application attempts to import the missing dependency.
+
+### Q39. How would you manage dependencies in an AI application?
+I would use a virtual environment, install required libraries, maintain dependency version constraints and test the application with the documented dependency set.
+
+### Q40. Why should we separate code into modules and packages?
+It improves code organisation, maintainability, reusability and makes collaborative development easier.
+
+---
+
+## Important Revision Points
+
+- Module = Python file containing code.
+- Package = Organised collection of modules.
+- `import` = Access functionality from another module.
+- `__init__.py` = Regular package initialisation file.
+- `venv` = Creates isolated Python environments.
+- `pip` = Installs and manages packages.
+- `requirements.txt` = Records project dependencies.
+- `pip freeze` = Displays installed package versions.
+- `pip install -r requirements.txt` = Installs recorded dependencies.
+- Version pinning = Controls package versions.
+
+## Interview Preparation Tip
+
+Prepare to explain these concepts using examples from your AI projects.
+
+For example:
+1. How you organise your AI Research Assistant into modules.
+2. Why you use separate virtual environments for different projects.
+3. How you maintain dependencies using requirements.txt.
+4. How you prevent package version conflicts.
+5. How another developer can reproduce your development environment.
