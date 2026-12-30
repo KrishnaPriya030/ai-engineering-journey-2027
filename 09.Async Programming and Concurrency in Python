@@ -1,0 +1,575 @@
+# Day 9 – Async Programming and Concurrency in Python
+## Complete Interview Questions and Answers for AI Engineers
+
+---
+
+# Section 1: Asynchronous Programming Fundamentals
+
+### 1. What is asynchronous programming?
+
+Asynchronous programming is a programming approach that allows a program to make progress on other tasks while waiting for an operation to complete.
+
+It is particularly useful for I/O-bound operations such as API requests, database queries and network communication.
+
+### 2. What is synchronous programming?
+
+Synchronous programming executes operations sequentially. One operation generally completes before the next operation begins.
+
+### 3. What is the difference between synchronous and asynchronous programming?
+
+Synchronous programming waits for each operation to finish before proceeding. Asynchronous programming allows other tasks to make progress while an operation is waiting.
+
+### 4. Why is asynchronous programming useful?
+
+It improves efficiency in applications that perform multiple I/O-bound operations, such as fetching data from multiple APIs.
+
+### 5. What is I/O-bound work?
+
+I/O-bound work spends most of its time waiting for input/output operations.
+
+Examples:
+- API requests.
+- Database queries.
+- File downloads.
+- Network communication.
+
+### 6. What is CPU-bound work?
+
+CPU-bound work spends most of its time performing computations.
+
+Examples:
+- Image processing.
+- Mathematical calculations.
+- Data transformations.
+- Model training.
+
+### 7. Does asynchronous programming always make a program faster?
+
+No. It is especially beneficial for I/O-bound workloads. It does not automatically improve CPU-bound operations.
+
+### 8. What is the main Python library used for asynchronous programming?
+
+The built-in `asyncio` library.
+
+```python
+import asyncio
+```
+
+### 9. What are the main advantages of asynchronous programming?
+
+- Efficient handling of I/O-bound tasks.
+- Concurrent execution of independent operations.
+- Better utilisation of waiting time.
+- Useful for applications handling many network requests.
+
+### 10. What are the limitations of asynchronous programming?
+
+- More complex execution flow.
+- Requires asynchronous-compatible libraries for non-blocking I/O.
+- Incorrect blocking operations can block the event loop.
+- Error handling and task management require attention.
+
+---
+
+# Section 2: Coroutines, async and await
+
+### 11. What is a coroutine?
+
+A coroutine is a special asynchronous computation that can suspend and resume its execution.
+
+### 12. How do you define a coroutine function in Python?
+
+Using the `async def` keyword.
+
+```python
+async def greet():
+    print("Hello")
+```
+
+### 13. What is a coroutine object?
+
+A coroutine object is created when an asynchronous function is called. It represents the asynchronous computation that can be awaited or scheduled.
+
+### 14. What happens when an async function is called normally?
+
+It returns a coroutine object. The function body does not execute immediately just because it was called.
+
+```python
+async def greet():
+    return "Hello"
+
+result = greet()
+
+print(result)
+```
+
+The output is a coroutine object representation, not `"Hello"`.
+
+### 15. How do you execute a coroutine?
+
+You can execute it using `await` inside another coroutine or schedule it using an event loop.
+
+For a standalone program:
+
+```python
+import asyncio
+
+async def greet():
+    return "Hello"
+
+result = asyncio.run(greet())
+
+print(result)
+```
+
+### 16. What is the purpose of the async keyword?
+
+The `async` keyword is used to define a coroutine function.
+
+### 17. What is the purpose of the await keyword?
+
+`await` suspends the current coroutine until an awaitable operation completes, allowing the event loop to run other tasks.
+
+### 18. Can we use await inside a normal function?
+
+No. In ordinary Python code, `await` must be used inside an asynchronous function.
+
+### 19. What is the difference between def and async def?
+
+- `def` defines a normal function.
+- `async def` defines a coroutine function.
+
+### 20. What is the difference between time.sleep() and asyncio.sleep()?
+
+`time.sleep()` blocks the executing thread.
+
+`asyncio.sleep()` suspends the current coroutine without blocking the event loop, allowing other tasks to make progress.
+
+---
+
+# Section 3: Event Loop
+
+### 21. What is an event loop?
+
+An event loop manages and schedules asynchronous tasks. It allows coroutines to execute and resume when their awaited operations become ready.
+
+### 22. What is the purpose of an event loop?
+
+Its main responsibility is to manage asynchronous tasks and coordinate their execution.
+
+### 23. What is asyncio.run()?
+
+`asyncio.run()` runs a coroutine using an event loop, manages its execution and closes the loop afterward.
+
+### 24. Can an event loop manage multiple coroutines?
+
+Yes. It can schedule and manage multiple coroutines concurrently.
+
+### 25. What happens when a coroutine reaches an await statement?
+
+The coroutine suspends while waiting for the awaited operation. The event loop can then run other ready tasks.
+
+### 26. What is the difference between a coroutine and an event loop?
+
+A coroutine represents asynchronous work. The event loop manages and schedules that work.
+
+### 27. Can we use asyncio.run() inside an already running event loop?
+
+Generally, no. `asyncio.run()` cannot be called when another event loop is already running in the same thread.
+
+In an existing asynchronous application, use `await` to call another coroutine.
+
+---
+
+# Section 4: asyncio.gather()
+
+### 28. What is asyncio.gather()?
+
+`asyncio.gather()` coordinates multiple awaitable operations concurrently and collects their results.
+
+### 29. Why do we use asyncio.gather()?
+
+It is useful when multiple independent asynchronous operations need to make progress concurrently.
+
+### 30. Does asyncio.gather() execute tasks in parallel?
+
+Not necessarily. It coordinates concurrent execution through the event loop. It does not automatically create CPU parallelism.
+
+### 31. What does asyncio.gather() return?
+
+It returns a list containing the results in the same order as the supplied awaitables.
+
+### 32. What happens if one coroutine raises an exception in gather()?
+
+By default, the first exception propagated by `gather()` is passed to the caller. Other submitted awaitables are not automatically cancelled solely because one raises an exception.
+
+### 33. What is return_exceptions=True?
+
+It makes `gather()` return exceptions as result entries instead of propagating them immediately.
+
+Example:
+
+```python
+import asyncio
+
+async def task1():
+    return "Success"
+
+async def task2():
+    raise ValueError("Something went wrong")
+
+async def main():
+
+    results = await asyncio.gather(
+        task1(),
+        task2(),
+        return_exceptions=True
+    )
+
+    print(results)
+
+asyncio.run(main())
+```
+
+### 34. What is the difference between sequential execution and gather()?
+
+Sequential execution waits for each operation to complete before starting the next. `gather()` coordinates multiple awaitable operations concurrently.
+
+### 35. When should we use asyncio.gather()?
+
+When multiple independent I/O-bound operations need to be executed concurrently and their results collected together.
+
+---
+
+# Section 5: asyncio.create_task()
+
+### 36. What is asyncio.create_task()?
+
+It schedules a coroutine to run as an asyncio Task and returns a Task object.
+
+### 37. What is an asyncio Task?
+
+A Task is an object that manages the execution of a coroutine within an event loop.
+
+### 38. What is the difference between a coroutine and a Task?
+
+A coroutine represents asynchronous computation. A Task schedules and manages that coroutine for execution.
+
+### 39. Why do we use create_task()?
+
+It allows us to schedule a coroutine so it can make progress while the current coroutine continues doing other work.
+
+### 40. What is the difference between create_task() and gather()?
+
+- `create_task()` schedules one coroutine as a Task.
+- `gather()` coordinates multiple awaitables and collects their results.
+
+---
+
+# Section 6: Error Handling and Timeouts
+
+### 41. How do you handle exceptions in asynchronous functions?
+
+Use normal Python exception handling with `try` and `except`.
+
+```python
+async def fetch_data():
+
+    try:
+        result = await some_operation()
+
+    except Exception as error:
+        print(error)
+```
+
+### 42. What is asyncio.wait_for()?
+
+It waits for an awaitable for a specified time. If the timeout expires, it cancels the awaited operation and raises `TimeoutError`.
+
+### 43. Why are timeouts important?
+
+Timeouts prevent applications from waiting indefinitely for unresponsive operations.
+
+### 44. What is the difference between asyncio.wait_for() and HTTPX timeout?
+
+`asyncio.wait_for()` limits an awaited operation. HTTPX timeout settings control the timing of HTTP request operations.
+
+### 45. What happens when a timeout occurs in wait_for()?
+
+It requests cancellation of the awaited operation and raises `TimeoutError`. The operation may take additional time to finish cancellation cleanup.
+
+### 46. Name some important HTTPX exceptions.
+
+- `httpx.TimeoutException`
+- `httpx.HTTPStatusError`
+- `httpx.RequestError`
+
+### 47. What is httpx.TimeoutException?
+
+It indicates that an HTTP operation exceeded its configured timeout.
+
+### 48. What is httpx.HTTPStatusError?
+
+It represents an unsuccessful HTTP status raised by `response.raise_for_status()`.
+
+### 49. What is httpx.RequestError?
+
+It is a base exception for errors that occur while making an HTTP request, such as network failures.
+
+### 50. Why is logging important in asynchronous applications?
+
+Logging helps developers monitor operations, diagnose failures and understand application behaviour.
+
+---
+
+# Section 7: HTTPX and Asynchronous API Integration
+
+### 51. What is HTTPX?
+
+HTTPX is a Python HTTP client that supports both synchronous and asynchronous HTTP requests.
+
+### 52. How do you install HTTPX?
+
+```bash
+pip install httpx
+```
+
+### 53. What is httpx.AsyncClient()?
+
+It creates an asynchronous HTTP client used for making asynchronous HTTP requests.
+
+### 54. Why do we use async with when creating an AsyncClient?
+
+It manages the HTTP client's resources and ensures that the client is properly closed when the block exits.
+
+### 55. Why do we use await client.get(url)?
+
+It sends an asynchronous GET request and waits for the response without blocking the event loop.
+
+### 56. Why should we reuse an HTTPX client?
+
+Reusing a client allows connection pooling and avoids repeatedly creating and closing connections and client resources.
+
+### 57. How do you make multiple API requests concurrently using HTTPX?
+
+Create an asynchronous function for an API request, use a shared `httpx.AsyncClient`, and coordinate the requests with `asyncio.gather()`.
+
+### 58. What is the difference between Requests and HTTPX?
+
+Requests primarily provides synchronous HTTP operations. HTTPX supports both synchronous and asynchronous HTTP operations.
+
+### 59. Why should we configure timeouts in HTTP requests?
+
+Timeouts prevent the application from waiting indefinitely for an API response.
+
+### 60. How can asynchronous API requests help AI applications?
+
+They can improve the efficiency of applications that need to retrieve information from multiple websites, databases or external AI services.
+
+---
+
+# Section 8: Concurrency and Parallelism
+
+### 61. What is concurrency?
+
+Concurrency means multiple tasks can make progress during overlapping periods.
+
+### 62. What is parallelism?
+
+Parallelism means multiple tasks execute simultaneously.
+
+### 63. What is the difference between concurrency and parallelism?
+
+Concurrency is about managing multiple tasks with overlapping progress. Parallelism is about executing tasks at the same time.
+
+### 64. Is asynchronous programming parallel programming?
+
+Not necessarily. Asyncio provides concurrency through an event loop. It does not automatically execute Python coroutines on multiple CPU cores.
+
+### 65. Can concurrency happen on a single thread?
+
+Yes. An event loop can coordinate multiple coroutines on a single thread by switching between them when they suspend.
+
+### 66. Give an example of concurrency.
+
+Fetching data from multiple APIs asynchronously.
+
+### 67. Give an example of parallelism.
+
+Processing different images simultaneously using separate CPU processes.
+
+---
+
+# Section 9: Threading and Multiprocessing
+
+### 68. What is threading?
+
+Threading allows multiple threads to execute within one process.
+
+### 69. What is multiprocessing?
+
+Multiprocessing uses separate processes to execute tasks independently.
+
+### 70. What is the Global Interpreter Lock (GIL)?
+
+In conventional CPython, the GIL is a mechanism that generally allows only one thread at a time to execute Python bytecode within a process.
+
+### 71. When should we use threading?
+
+Threading is useful for I/O-bound operations, particularly when using synchronous libraries.
+
+### 72. When should we use multiprocessing?
+
+Multiprocessing is useful for CPU-intensive workloads that can benefit from execution across multiple CPU cores.
+
+### 73. When should we use asyncio?
+
+Asyncio is useful when an application performs many I/O-bound operations and the libraries involved support asynchronous execution.
+
+### 74. What is the difference between asyncio, threading and multiprocessing?
+
+- Asyncio: Coordinates asynchronous operations using an event loop.
+- Threading: Uses multiple threads within one process.
+- Multiprocessing: Uses separate processes, which can execute computations in parallel.
+
+### 75. Does threading provide CPU parallelism for Python bytecode?
+
+In conventional GIL-enabled CPython, threads do not normally execute Python bytecode in parallel within one process. They can still overlap I/O operations.
+
+---
+
+# Section 10: Production-Level AI Engineering Questions
+
+### 76. How would you design an asynchronous API client?
+
+I would use HTTPX AsyncClient, reusable client connections, request timeouts, exception handling, structured logging and response validation.
+
+### 77. How can you prevent too many concurrent API requests?
+
+Use `asyncio.Semaphore` or suitable HTTP connection limits to control the number of concurrent requests.
+
+### 78. What is asyncio.Semaphore?
+
+An asyncio.Semaphore limits how many coroutines can access a particular section or resource concurrently.
+
+### 79. Why should we avoid blocking operations inside async functions?
+
+Blocking operations can prevent the event loop from running other coroutines, reducing the benefits of asynchronous programming.
+
+### 80. How would you use asynchronous programming in an AI Research Assistant?
+
+I would use asynchronous HTTP requests to retrieve information from multiple independent sources concurrently, handle failures and timeouts, and collect the responses for further processing and analysis.
+
+---
+
+# Important Code Revision
+
+## 1. Basic coroutine
+
+```python
+import asyncio
+
+async def greet():
+    print("Hello")
+
+asyncio.run(greet())
+```
+
+## 2. Concurrent execution
+
+```python
+import asyncio
+
+async def task1():
+    await asyncio.sleep(2)
+    return "Task 1"
+
+async def task2():
+    await asyncio.sleep(3)
+    return "Task 2"
+
+async def main():
+
+    results = await asyncio.gather(
+        task1(),
+        task2()
+    )
+
+    print(results)
+
+asyncio.run(main())
+```
+
+## 3. Creating a task
+
+```python
+task = asyncio.create_task(task1())
+await task
+```
+
+## 4. Timeout
+
+```python
+result = await asyncio.wait_for(
+    task1(),
+    timeout=5
+)
+```
+
+## 5. Async API request
+
+```python
+import httpx
+
+async with httpx.AsyncClient(timeout=10) as client:
+
+    response = await client.get(
+        "https://jsonplaceholder.typicode.com/posts/1"
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+```
+
+---
+
+# Important Interview One-Liners
+
+| Question | Short answer |
+|---|---|
+| What is a coroutine? | An asynchronous computation that can pause and resume. |
+| What is a coroutine object? | The object created when an async function is called. |
+| What is an event loop? | It manages and schedules asynchronous tasks. |
+| What is await? | It suspends a coroutine until an awaitable completes. |
+| What is gather()? | It coordinates multiple awaitables and collects results. |
+| What is create_task()? | It schedules a coroutine as a Task. |
+| What is wait_for()? | It limits the time spent awaiting an operation. |
+| What is HTTPX? | An HTTP client supporting sync and async requests. |
+| What is concurrency? | Multiple tasks make progress during overlapping periods. |
+| What is parallelism? | Multiple tasks execute simultaneously. |
+| What is threading? | Multiple threads within one process. |
+| What is multiprocessing? | Multiple independent processes. |
+| What is GIL? | A lock that limits simultaneous Python bytecode execution across threads in conventional CPython. |
+| What is I/O-bound? | Work that spends significant time waiting for input/output. |
+| What is CPU-bound? | Work dominated by computation. |
+
+---
+
+# Day 9 – Interview Preparation Checklist
+
+Before an interview, make sure you can:
+
+- Explain synchronous vs asynchronous programming.
+- Explain coroutine and coroutine object.
+- Explain the event loop.
+- Explain `async` and `await`.
+- Write a basic asynchronous function.
+- Use `asyncio.gather()`.
+- Use `asyncio.create_task()`.
+- Handle asynchronous exceptions.
+- Configure timeouts.
+- Make asynchronous API requests using HTTPX.
+- Explain concurrency vs parallelism.
+- Compare asyncio, threading and multiprocessing.
+- Explain how async programming helps AI applications.
