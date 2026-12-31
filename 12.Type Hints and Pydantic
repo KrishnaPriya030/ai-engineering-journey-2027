@@ -1,0 +1,552 @@
+# Day 12 – Type Hints and Pydantic
+## Complete Python Interview Questions and Answers
+
+## Section 1: Python Type Hints – Fundamentals
+
+### 1. What are type hints in Python?
+
+Type hints specify the expected data types of variables, function parameters and return values. They improve code readability, maintainability and static type checking.
+
+### 2. Why are type hints used in Python?
+
+Type hints help developers understand expected data types, detect potential errors using static analysis tools and improve IDE support.
+
+### 3. Are type hints mandatory in Python?
+
+No. Type hints are optional in Python. Python code can execute without them.
+
+### 4. Does Python enforce type hints at runtime?
+
+No. Python does not automatically enforce type hints at runtime. Tools such as Mypy and Pyright can analyse type annotations before execution.
+
+### 5. What is the difference between dynamic typing and static typing?
+
+Dynamic typing means types are determined at runtime, as in Python. Static typing involves checking types before execution, as in languages such as Java and C++.
+
+Python is dynamically typed but supports optional static type checking through annotations and external tools.
+
+### 6. How do you specify a variable's type?
+
+Use a colon followed by the expected type.
+
+```python
+name: str = "Anu"
+age: int = 22
+price: float = 99.5
+active: bool = True
+```
+
+### 7. How do you specify a function's parameter type?
+
+Use a colon after the parameter name.
+
+```python
+def greet(name: str):
+    return f"Hello {name}"
+```
+
+### 8. How do you specify a function's return type?
+
+Use the arrow `->` followed by the expected return type.
+
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+```
+
+### 9. What does `-> None` mean?
+
+It indicates that a function is not expected to return a meaningful value.
+
+```python
+def display() -> None:
+    print("Hello")
+```
+
+### 10. What happens if a function violates its type hints?
+
+Python normally executes the function without enforcing the annotations. A static type checker may report a type mismatch.
+
+## Section 2: Common Type Annotations
+
+### 11. How do you specify a list of integers?
+
+```python
+numbers: list[int] = [10, 20, 30]
+```
+
+### 12. How do you specify a dictionary with string keys and integer values?
+
+```python
+marks: dict[str, int] = {
+    "Anu": 90,
+    "Rahul": 85
+}
+```
+
+### 13. How do you specify a tuple containing two integers?
+
+```python
+point: tuple[int, int] = (10, 20)
+```
+
+### 14. How do you specify a set of strings?
+
+```python
+names: set[str] = {"Anu", "Rahul"}
+```
+
+### 15. What is `Any` in Python typing?
+
+`Any` is a special type that allows a value to be treated as having any type from a static type-checking perspective.
+
+```python
+from typing import Any
+
+data: Any = "Hello"
+data = 100
+```
+
+### 16. What is `Optional` in Python?
+
+`Optional` indicates that a value can have the specified type or be `None`.
+
+```python
+from typing import Optional
+
+name: Optional[str] = None
+```
+
+It is equivalent to:
+
+```python
+name: str | None = None
+```
+
+### 17. What is the difference between `Any` and `object`?
+
+`Any` allows operations without normal static type restrictions. `object` represents a general Python object, and a type checker requires type narrowing before using type-specific operations.
+
+### 18. What is a Union type?
+
+A Union type indicates that a value can belong to one of several specified types.
+
+```python
+from typing import Union
+
+user_id: Union[int, str] = 101
+```
+
+In modern Python, `int | str` is an equivalent and concise form.
+
+### 19. What is a type alias?
+
+A type alias gives a reusable name to an existing type expression.
+
+```python
+StudentData = dict[str, str]
+
+def process(data: StudentData) -> str:
+    return data["name"]
+```
+
+### 20. What is `Callable` in Python?
+
+`Callable` describes an object that can be called, such as a function. It can specify parameter and return types.
+
+```python
+from collections.abc import Callable
+
+operation: Callable[[int, int], int]
+```
+
+This represents a callable accepting two integers and returning an integer.
+
+## Section 3: Advanced Type Hints
+
+### 21. What is the difference between `list[int]` and `list`?
+
+`list[int]` indicates a list expected to contain integers. `list` does not specify the element type.
+
+### 22. What is a generic type?
+
+A generic type allows a class, function or data structure to work with different types while preserving type information.
+
+### 23. What is TypeVar?
+
+`TypeVar` defines a type variable that can be reused in generic functions and classes.
+
+```python
+from typing import TypeVar
+
+T = TypeVar("T")
+
+def first_item(items: list[T]) -> T:
+    return items[0]
+```
+
+### 24. What is the purpose of `TypedDict`?
+
+`TypedDict` describes the expected keys and value types of a dictionary.
+
+```python
+from typing import TypedDict
+
+class Student(TypedDict):
+    name: str
+    age: int
+```
+
+It is primarily a static typing feature, not runtime validation.
+
+### 25. What is the difference between `TypedDict` and Pydantic BaseModel?
+
+`TypedDict` describes dictionary structure for static type checking. Pydantic BaseModel performs runtime validation and provides model serialisation.
+
+### 26. What is `Literal` in Python typing?
+
+`Literal` restricts a value to specific literal values.
+
+```python
+from typing import Literal
+
+status: Literal["pending", "completed", "failed"]
+```
+
+### 27. What is `Final` in Python?
+
+`Final` indicates that a variable or attribute should not be reassigned or overridden according to static type checking.
+
+### 28. What is `Protocol` in Python?
+
+`Protocol` supports structural subtyping. It defines expected behaviour without requiring classes to inherit from a specific base class.
+
+### 29. What is structural subtyping?
+
+Structural subtyping means an object is considered compatible with a type if it provides the required methods and attributes, regardless of its inheritance hierarchy.
+
+### 30. What is the difference between `Protocol` and an abstract base class?
+
+An abstract base class generally uses explicit inheritance to establish a contract. A Protocol supports structural compatibility based on the presence of required methods and attributes.
+
+## Section 4: Static Type Checking
+
+### 31. What is static type checking?
+
+Static type checking analyses type annotations and code without executing the program to identify potential type-related errors.
+
+### 32. What is Mypy?
+
+Mypy is a static type checker for Python. It checks whether code follows its declared type annotations.
+
+### 33. What is Pyright?
+
+Pyright is a Python static type checker that analyses type annotations and detects potential type-related problems.
+
+### 34. How do you install Mypy?
+
+```bash
+pip install mypy
+```
+
+### 35. How do you run Mypy?
+
+```bash
+mypy main.py
+```
+
+### 36. What is the difference between Mypy and Pydantic?
+
+Mypy performs static type checking, generally before runtime. Pydantic validates actual data at runtime.
+
+### 37. Why are type hints important in large projects?
+
+They improve readability, help identify incorrect function usage, improve IDE autocomplete and make collaboration easier.
+
+### 38. Do type hints improve application performance?
+
+No. Type hints themselves generally do not improve Python runtime performance. Their main purpose is readability and static analysis.
+
+## Section 5: Pydantic Fundamentals
+
+### 39. What is Pydantic?
+
+Pydantic is a Python library used for runtime data validation, parsing and serialisation using Python type annotations.
+
+### 40. Why is Pydantic used?
+
+Pydantic helps ensure incoming data follows an expected structure and satisfies defined validation rules.
+
+### 41. What is BaseModel in Pydantic?
+
+`BaseModel` is the main base class used to define Pydantic data models.
+
+### 42. How do you create a Pydantic model?
+
+```python
+from pydantic import BaseModel
+
+class Student(BaseModel):
+    name: str
+    age: int
+```
+
+### 43. What happens when you create a Pydantic object?
+
+Pydantic validates and parses the provided input data according to the model's field definitions and configuration.
+
+### 44. What happens if invalid data is provided?
+
+Pydantic raises a `ValidationError` containing information about the validation failures.
+
+### 45. What is ValidationError?
+
+`ValidationError` is an exception raised when input data fails Pydantic model validation.
+
+### 46. What is the difference between Python type hints and Pydantic?
+
+Type hints describe expected types and support static analysis. Pydantic uses type annotations to validate actual input data at runtime.
+
+### 47. Does Pydantic automatically convert compatible data types?
+
+By default, Pydantic may coerce compatible input values into the declared type. Strict validation can be configured when coercion is not desired.
+
+### 48. What is strict mode in Pydantic?
+
+Strict mode restricts type coercion and requires input values to match the expected types more closely.
+
+## Section 6: Pydantic Fields and Validation
+
+### 49. What is the purpose of `Field()`?
+
+`Field()` defines additional constraints, defaults, aliases and metadata for Pydantic model fields.
+
+### 50. What are common Field constraints?
+
+- `min_length`
+- `max_length`
+- `gt`
+- `lt`
+- `ge`
+- `le`
+- `pattern`
+
+### 51. What is the difference between `gt` and `ge`?
+
+`gt` means greater than. `ge` means greater than or equal to.
+
+### 52. How do you define an optional field in Pydantic?
+
+Use a union with None and provide a default:
+
+```python
+class Student(BaseModel):
+    name: str
+    department: str | None = None
+```
+
+### 53. Is `str | None` automatically an optional field?
+
+No. Without a default, it is still required, although its value may be None.
+
+### 54. What is a default value in Pydantic?
+
+A default value is used when a field is not supplied during model creation.
+
+### 55. What is a default factory?
+
+A default factory dynamically creates a default value when a model instance is created.
+
+```python
+from pydantic import BaseModel, Field
+
+class Student(BaseModel):
+    subjects: list[str] = Field(default_factory=list)
+```
+
+### 56. What is a field validator?
+
+A field validator defines custom validation logic for a specific model field using `@field_validator`.
+
+### 57. What is a model validator?
+
+A model validator validates the model as a whole and can check relationships between multiple fields using `@model_validator`.
+
+### 58. What is the difference between field_validator and model_validator?
+
+A field validator focuses on an individual field. A model validator can examine multiple fields together and validate relationships between them.
+
+### 59. What is the purpose of `mode="before"` in a field validator?
+
+It runs validation before Pydantic's normal parsing and validation of the field.
+
+### 60. What is the purpose of `mode="after"` in a model validator?
+
+It runs after the model's fields have been validated and provides access to the validated model instance.
+
+## Section 7: Pydantic Serialisation and Configuration
+
+### 61. What is serialisation?
+
+Serialisation converts a Python object or data model into a representation suitable for storage or transmission, such as JSON.
+
+### 62. What is deserialisation?
+
+Deserialisation converts external data, such as JSON, into a Python object or model.
+
+### 63. What is `model_dump()`?
+
+`model_dump()` converts a Pydantic model into a Python dictionary.
+
+### 64. What is `model_dump_json()`?
+
+`model_dump_json()` converts a Pydantic model into a JSON string.
+
+### 65. What is `model_validate()`?
+
+`model_validate()` validates Python data and creates a Pydantic model instance.
+
+### 66. What is `model_validate_json()`?
+
+`model_validate_json()` validates JSON input and creates a Pydantic model instance.
+
+### 67. What is ConfigDict?
+
+`ConfigDict` defines configuration settings that control Pydantic model behaviour.
+
+### 68. What is the purpose of `extra="forbid"`?
+
+It rejects input fields that are not defined in the model.
+
+### 69. What is the difference between `extra="ignore"` and `extra="allow"`?
+
+`ignore` discards additional fields. `allow` accepts and retains additional fields.
+
+### 70. What is field aliasing in Pydantic?
+
+Field aliasing allows an external input or output field name to differ from the Python attribute name.
+
+## Section 8: Pydantic and FastAPI
+
+### 71. Why does FastAPI use Pydantic?
+
+FastAPI uses Pydantic to validate incoming request data, define structured data models and validate response data.
+
+### 72. What is a request model?
+
+A request model defines the expected structure and validation rules for incoming API data.
+
+### 73. What is a response model?
+
+A response model defines the structure and validation rules for data returned by an API.
+
+### 74. What is the difference between request and response models?
+
+A request model describes data received by the API. A response model describes data returned by the API.
+
+### 75. What happens when invalid request data is sent to a FastAPI endpoint?
+
+FastAPI normally returns an HTTP 422 Unprocessable Entity response with validation error details for invalid request data.
+
+### 76. What is `response_model` in FastAPI?
+
+`response_model` specifies the Pydantic model used to validate, document and filter the endpoint's response.
+
+### 77. How does FastAPI automatically generate API documentation?
+
+FastAPI uses endpoint definitions, type annotations and Pydantic models to generate OpenAPI documentation, which can be displayed through Swagger UI and ReDoc.
+
+### 78. What is dependency injection in FastAPI?
+
+FastAPI uses its dependency system to provide required resources and services to route handlers.
+
+### 79. What is `Depends()` in FastAPI?
+
+`Depends()` declares a dependency that FastAPI should resolve and provide when handling a request.
+
+### 80. Can Pydantic validate query parameters and path parameters?
+
+FastAPI also validates path and query parameters using Python type annotations and supported validation mechanisms. Pydantic models are especially useful for structured request bodies.
+
+## Section 9: Practical AI Engineering Questions
+
+### 81. How is Pydantic useful in an AI application?
+
+Pydantic ensures that data entering and leaving AI components follows a defined structure. It is useful for validating API requests, model configurations and structured LLM outputs.
+
+### 82. How can Pydantic be used in a RAG application?
+
+It can validate document metadata, user queries, retrieval configuration and structured responses returned by an LLM.
+
+### 83. How would you validate OCR output using Pydantic?
+
+I would define a Pydantic model containing the expected extracted fields, such as name, date of birth, gender and address. I would validate the OCR output before passing it to the next processing stage.
+
+### 84. Does Pydantic guarantee that OCR-extracted information is correct?
+
+No. Pydantic checks structure and validation constraints. It cannot guarantee that OCR extracted the actual information correctly.
+
+### 85. How can Pydantic validate an LLM response?
+
+I would define a response model with fields such as answer, sources and confidence. I would validate the generated structured data against that model.
+
+### 86. Does Pydantic guarantee that an LLM response is factually correct?
+
+No. Pydantic validates structure and data types, not factual accuracy. Additional evaluation and verification are necessary.
+
+### 87. Why are structured outputs important in GenAI applications?
+
+Structured outputs make LLM responses easier to parse, validate, store and pass between application components.
+
+### 88. How would you validate an AI model's configuration?
+
+I would define a Pydantic configuration model with required fields and constraints for parameters such as model name, temperature and token limits.
+
+### 89. How can Pydantic improve API reliability?
+
+It detects invalid input early, enforces data contracts and ensures that application components receive data in an expected format.
+
+### 90. Why should sensitive information be handled carefully in Pydantic models?
+
+Sensitive information should be validated, minimised and protected. Model serialisation and logging should not accidentally expose confidential data.
+
+## Section 10: Coding and Output-Based Questions
+
+### 91. What is the output?
+
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+
+print(add("10", "20"))
+```
+
+Answer:
+
+```text
+1020
+```
+
+Explanation: Python does not enforce type hints at runtime. String concatenation occurs.
+
+### 92. What happens here?
+
+```python
+from pydantic import BaseModel
+
+class Student(BaseModel):
+    name: str
+    age: int
+
+student = Student(name="Anu", age="22")
+
+print(student.age)
+```
+
+Answer:
+
+```text
+22
+```
+
+Explanation: In default non-strict mode, Pydantic can parse a compatible string value into an
