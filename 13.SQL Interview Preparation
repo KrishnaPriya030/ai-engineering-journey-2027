@@ -1,0 +1,1332 @@
+
+
+# SQL Interview Preparation – Complete Guide
+
+**Target roles:** AI Engineer | GenAI Engineer | Python Backend Developer  
+**Database:** PostgreSQL  
+**Level:** Beginner to Advanced
+
+---
+
+# SECTION 1: SQL Fundamentals
+
+### 1. What is SQL?
+
+SQL stands for Structured Query Language. It is used to communicate with relational databases to create, retrieve, update and delete data.
+
+### 2. What is a database?
+
+A database is an organised collection of data that can be stored, accessed, managed and modified electronically.
+
+### 3. What is DBMS?
+
+DBMS stands for Database Management System. It is software used to create, manage and interact with databases.
+
+Examples:
+- PostgreSQL
+- MySQL
+- Oracle
+- SQL Server
+
+### 4. What is RDBMS?
+
+RDBMS stands for Relational Database Management System. It stores data in tables consisting of rows and columns and supports relationships between tables.
+
+Examples: PostgreSQL and MySQL.
+
+### 5. What is the difference between DBMS and RDBMS?
+
+| DBMS | RDBMS |
+|---|---|
+| General database management system | Relational database management system |
+| May use different data models | Uses relational tables |
+| Relationships are not a defining requirement | Supports relationships through keys |
+| Examples include document-oriented systems | PostgreSQL, MySQL |
+
+### 6. What is a table?
+
+A table is a structure that stores related data in rows and columns.
+
+Example: A Students table stores student information.
+
+### 7. What is a row?
+
+A row represents one complete record in a table.
+
+### 8. What is a column?
+
+A column represents a specific attribute of a table, such as name, age or email.
+
+### 9. What is a primary key?
+
+A primary key uniquely identifies each record in a table.
+
+Properties:
+- Must be unique.
+- Cannot contain NULL.
+- A table has one primary key constraint, which can consist of multiple columns.
+
+### 10. What is a foreign key?
+
+A foreign key is a column or combination of columns that references a primary key or suitable unique key in another table.
+
+It establishes relationships between tables and enforces referential integrity.
+
+### 11. What is a candidate key?
+
+A candidate key is a minimal set of attributes that can uniquely identify a record.
+
+A table may have multiple candidate keys.
+
+### 12. What is a composite key?
+
+A composite key consists of two or more columns used together to uniquely identify a record.
+
+Example:
+
+```sql
+CREATE TABLE enrollments (
+    student_id INT,
+    course_id INT,
+    PRIMARY KEY (student_id, course_id)
+);
+```
+
+### 13. What is a unique key?
+
+A UNIQUE constraint ensures that duplicate values are not allowed in the constrained column or combination of columns.
+
+In PostgreSQL, a UNIQUE constraint normally permits multiple NULL values because NULL values are treated as distinct by default.
+
+### 14. What is the difference between PRIMARY KEY and UNIQUE?
+
+| PRIMARY KEY | UNIQUE |
+|---|---|
+| Identifies each record | Enforces uniqueness |
+| Cannot contain NULL | PostgreSQL normally permits multiple NULLs |
+| One primary key constraint per table | Multiple UNIQUE constraints possible |
+
+### 15. What is NULL in SQL?
+
+NULL represents a missing or unknown value. It is not equivalent to zero or an empty string.
+
+To check NULL:
+
+```sql
+SELECT *
+FROM students
+WHERE email IS NULL;
+```
+
+### 16. What are SQL data types?
+
+Data types define the kind of values a column can store.
+
+Examples:
+- INT – integers.
+- BIGINT – large integers.
+- VARCHAR – variable-length text.
+- TEXT – text.
+- BOOLEAN – true or false.
+- DATE – date.
+- TIMESTAMP – date and time.
+- NUMERIC – exact decimal values.
+- JSONB – binary JSON representation in PostgreSQL.
+- UUID – universally unique identifier.
+
+---
+
+# SECTION 2: SQL Commands
+
+### 17. What are the categories of SQL commands?
+
+**DDL – Data Definition Language**
+- CREATE
+- ALTER
+- DROP
+- TRUNCATE
+
+**DML – Data Manipulation Language**
+- INSERT
+- UPDATE
+- DELETE
+
+**DQL – Data Query Language**
+- SELECT
+
+**DCL – Data Control Language**
+- GRANT
+- REVOKE
+
+**TCL – Transaction Control Language**
+- COMMIT
+- ROLLBACK
+- SAVEPOINT
+
+### 18. What is CREATE?
+
+CREATE is used to create database objects such as databases and tables.
+
+```sql
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100)
+);
+```
+
+### 19. What is INSERT?
+
+INSERT adds new records to a table.
+
+```sql
+INSERT INTO students (id, name)
+VALUES (1, 'Anu');
+```
+
+### 20. What is UPDATE?
+
+UPDATE modifies existing records.
+
+```sql
+UPDATE students
+SET name = 'Priya'
+WHERE id = 1;
+```
+
+### 21. What is DELETE?
+
+DELETE removes selected records from a table.
+
+```sql
+DELETE FROM students
+WHERE id = 1;
+```
+
+### 22. Difference between DELETE, TRUNCATE and DROP?
+
+| DELETE | TRUNCATE | DROP |
+|---|---|---|
+| Removes selected rows | Removes all rows | Removes table itself |
+| Supports WHERE | No WHERE | Removes table structure |
+| Row-level delete operation | Bulk removal operation | Object removal |
+| Can be rolled back inside a transaction in PostgreSQL | Can be rolled back inside a transaction in PostgreSQL | Can be rolled back inside a transaction in PostgreSQL |
+
+### 23. What is ALTER?
+
+ALTER modifies an existing database object.
+
+```sql
+ALTER TABLE students
+ADD COLUMN email VARCHAR(150);
+```
+
+### 24. What is SELECT?
+
+SELECT retrieves data from a table.
+
+```sql
+SELECT name, email
+FROM students;
+```
+
+### 25. What is the WHERE clause?
+
+WHERE filters records based on a condition.
+
+```sql
+SELECT *
+FROM students
+WHERE age > 21;
+```
+
+### 26. What is DISTINCT?
+
+DISTINCT removes duplicate rows from the query result.
+
+```sql
+SELECT DISTINCT department
+FROM students;
+```
+
+### 27. What is ORDER BY?
+
+ORDER BY sorts the result.
+
+```sql
+SELECT *
+FROM students
+ORDER BY age DESC;
+```
+
+### 28. What is LIMIT?
+
+LIMIT restricts the maximum number of returned records.
+
+```sql
+SELECT *
+FROM students
+LIMIT 5;
+```
+
+### 29. What is OFFSET?
+
+OFFSET skips a specified number of records.
+
+```sql
+SELECT *
+FROM students
+ORDER BY id
+LIMIT 10 OFFSET 10;
+```
+
+### 30. What is the difference between IN and BETWEEN?
+
+IN checks whether a value belongs to a list.
+
+```sql
+SELECT *
+FROM students
+WHERE department IN ('MCA', 'MBA');
+```
+
+BETWEEN checks whether a value falls within an inclusive range.
+
+```sql
+SELECT *
+FROM students
+WHERE age BETWEEN 20 AND 25;
+```
+
+### 31. What is LIKE?
+
+LIKE performs pattern matching.
+
+```sql
+SELECT *
+FROM students
+WHERE name LIKE 'A%';
+```
+
+Common patterns:
+
+- `A%` – starts with A.
+- `%a` – ends with a.
+- `%ri%` – contains ri.
+- `_nu` – exactly one character followed by nu.
+
+PostgreSQL also supports ILIKE for case-insensitive matching.
+
+---
+
+# SECTION 3: Aggregate Functions and Grouping
+
+### 32. What are aggregate functions?
+
+Aggregate functions perform calculations on multiple records and return a result.
+
+Common functions:
+- COUNT()
+- SUM()
+- AVG()
+- MIN()
+- MAX()
+
+### 33. What is COUNT()?
+
+Counts records or non-NULL values, depending on the expression.
+
+```sql
+SELECT COUNT(*)
+FROM employees;
+```
+
+### 34. Difference between COUNT(*) and COUNT(column)?
+
+- COUNT(*) counts all rows.
+- COUNT(column) counts only non-NULL values in that column.
+
+### 35. What is SUM()?
+
+Calculates the total of numeric values.
+
+```sql
+SELECT SUM(salary)
+FROM employees;
+```
+
+### 36. What is AVG()?
+
+Calculates the average of non-NULL numeric values.
+
+```sql
+SELECT AVG(salary)
+FROM employees;
+```
+
+### 37. What is GROUP BY?
+
+GROUP BY groups records with the same values in specified columns.
+
+```sql
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department;
+```
+
+This returns the number of employees in each department.
+
+### 38. What is HAVING?
+
+HAVING filters grouped results.
+
+```sql
+SELECT department, AVG(salary)
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 40000;
+```
+
+### 39. Difference between WHERE and HAVING?
+
+| WHERE | HAVING |
+|---|---|
+| Filters rows | Filters groups |
+| Applied before grouping | Applied after grouping |
+| Normally filters individual records | Commonly filters aggregate results |
+
+### 40. Can we use WHERE and HAVING together?
+
+Yes.
+
+```sql
+SELECT department, AVG(salary)
+FROM employees
+WHERE salary > 30000
+GROUP BY department
+HAVING AVG(salary) > 40000;
+```
+
+WHERE filters individual salaries first. HAVING filters the resulting department groups.
+
+---
+
+# SECTION 4: SQL JOINS
+
+### 41. What is a JOIN?
+
+JOIN combines related records from two or more tables based on a specified relationship.
+
+### 42. What is INNER JOIN?
+
+Returns records that have matching values in both tables.
+
+```sql
+SELECT e.name, d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+```
+
+### 43. What is LEFT JOIN?
+
+Returns all records from the left table and matching records from the right table. Unmatched right-side values appear as NULL.
+
+### 44. What is RIGHT JOIN?
+
+Returns all records from the right table and matching records from the left table.
+
+### 45. What is FULL OUTER JOIN?
+
+Returns all records from both tables, including unmatched records.
+
+### 46. What is CROSS JOIN?
+
+Returns the Cartesian product of two tables.
+
+If table A contains 3 records and table B contains 4 records, the result contains 12 combinations.
+
+```sql
+SELECT *
+FROM table_a
+CROSS JOIN table_b;
+```
+
+### 47. What is SELF JOIN?
+
+A self join joins a table with itself.
+
+Example: Finding employees and their managers.
+
+```sql
+SELECT
+    e.name AS employee,
+    m.name AS manager
+FROM employees e
+LEFT JOIN employees m
+ON e.manager_id = m.employee_id;
+```
+
+### 48. Difference between INNER JOIN and LEFT JOIN?
+
+INNER JOIN returns only matching records.
+
+LEFT JOIN returns all records from the left table, even when no matching record exists on the right.
+
+### 49. What is the difference between ON and WHERE in JOIN queries?
+
+ON specifies how tables are matched.
+
+WHERE filters the rows produced by the query.
+
+For outer joins, placing a condition in WHERE rather than ON can remove unmatched rows and change the result.
+
+---
+
+# SECTION 5: Subqueries and CTEs
+
+### 50. What is a subquery?
+
+A subquery is a SQL query nested inside another SQL query.
+
+```sql
+SELECT *
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
+```
+
+### 51. What is a correlated subquery?
+
+A correlated subquery references a column from the outer query and is logically evaluated in relation to each outer row.
+
+```sql
+SELECT *
+FROM employees e
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+    WHERE department_id = e.department_id
+);
+```
+
+### 52. What is EXISTS?
+
+EXISTS checks whether a subquery returns at least one row.
+
+```sql
+SELECT *
+FROM departments d
+WHERE EXISTS (
+    SELECT 1
+    FROM employees e
+    WHERE e.department_id = d.department_id
+);
+```
+
+### 53. What is the difference between IN and EXISTS?
+
+IN checks whether a value matches a value in a list or subquery result.
+
+EXISTS checks whether a matching row exists.
+
+Both can be useful for related queries. The best choice depends on query structure, NULL semantics and the execution plan.
+
+### 54. What is a CTE?
+
+CTE stands for Common Table Expression.
+
+It is a named temporary result defined using WITH and available within the SQL statement.
+
+```sql
+WITH high_salary AS (
+    SELECT *
+    FROM employees
+    WHERE salary > 40000
+)
+SELECT *
+FROM high_salary;
+```
+
+### 55. What are the advantages of CTEs?
+
+- Improve readability.
+- Divide complex queries into logical steps.
+- Support recursive queries.
+- Can be referenced multiple times within the same statement.
+
+### 56. Difference between CTE and subquery?
+
+A subquery is nested within another query.
+
+A CTE is a named result defined using WITH, often making complex queries easier to organise.
+
+Neither is automatically faster in every situation.
+
+### 57. What is a recursive CTE?
+
+A recursive CTE references itself to process hierarchical or repeated relationships.
+
+Example: Employee reporting hierarchy, category trees and organisational structures.
+
+---
+
+# SECTION 6: Database Normalization
+
+### 58. What is normalization?
+
+Normalization is the process of organising database tables to reduce unnecessary data duplication and improve data consistency.
+
+### 59. What is data redundancy?
+
+Data redundancy means storing the same information repeatedly in multiple places.
+
+Example: Storing the same department head's name in every student record.
+
+### 60. What is 1NF?
+
+First Normal Form requires:
+
+- Atomic values in each cell.
+- No repeating groups.
+- Each record should be distinguishable.
+
+### 61. What is 2NF?
+
+Second Normal Form requires:
+
+- The table must satisfy 1NF.
+- Every non-key attribute must depend on the whole candidate key, not just part of a composite candidate key.
+
+### 62. What is 3NF?
+
+Third Normal Form requires:
+
+- The table must satisfy 2NF.
+- Non-key attributes should not have transitive dependencies on candidate keys.
+
+### 63. What is a partial dependency?
+
+A partial dependency occurs when a non-key attribute depends on only part of a composite candidate key.
+
+It violates 2NF.
+
+### 64. What is a transitive dependency?
+
+A transitive dependency occurs when a non-key attribute depends on another non-key attribute rather than directly on a candidate key.
+
+It violates 3NF.
+
+### 65. Why is normalization important?
+
+It helps:
+
+- Reduce duplicate data.
+- Prevent update anomalies.
+- Prevent insertion anomalies.
+- Prevent deletion anomalies.
+- Improve consistency.
+
+### 66. What is denormalization?
+
+Denormalization intentionally introduces redundancy or precomputed data to improve read performance in suitable workloads.
+
+It can reduce the number of joins required, but creates additional consistency and maintenance responsibilities.
+
+---
+
+# SECTION 7: Indexes and Query Optimization
+
+### 67. What is an index?
+
+An index is a database data structure that helps retrieve records faster without necessarily scanning every row.
+
+### 68. Why are indexes used?
+
+Indexes can improve the performance of:
+
+- WHERE conditions.
+- JOIN operations.
+- Certain ORDER BY queries.
+- Unique constraint enforcement.
+
+### 69. What are the disadvantages of indexes?
+
+- Additional storage.
+- Slower INSERT operations in some workloads.
+- Slower UPDATE and DELETE operations when indexed values change.
+- Additional maintenance overhead.
+
+### 70. How do you create an index?
+
+```sql
+CREATE INDEX idx_users_email
+ON users(email);
+```
+
+### 71. What is a unique index?
+
+A unique index prevents duplicate indexed values, subject to the database's NULL semantics.
+
+```sql
+CREATE UNIQUE INDEX idx_users_email
+ON users(email);
+```
+
+### 72. What is a composite index?
+
+An index built on multiple columns.
+
+```sql
+CREATE INDEX idx_user_status
+ON documents(user_id, status);
+```
+
+### 73. What is a B-tree index?
+
+A B-tree index is a balanced tree structure used for efficient equality and range searches, among other operations.
+
+It is PostgreSQL's default index type.
+
+### 74. What is a full table scan?
+
+A full table scan, or sequential scan in PostgreSQL, reads table rows to find matching records.
+
+It may be appropriate for small tables or queries returning a large percentage of rows.
+
+### 75. What is EXPLAIN?
+
+EXPLAIN displays the database's planned execution strategy for a query.
+
+```sql
+EXPLAIN
+SELECT *
+FROM users
+WHERE email = 'anu@gmail.com';
+```
+
+### 76. What is EXPLAIN ANALYZE?
+
+EXPLAIN ANALYZE executes the query and reports actual execution information alongside the plan.
+
+Use care with statements that modify data, because EXPLAIN ANALYZE executes them.
+
+### 77. How can you optimize a slow SQL query?
+
+Possible steps:
+
+1. Inspect the query execution plan.
+2. Add appropriate indexes.
+3. Avoid retrieving unnecessary columns.
+4. Avoid unnecessary joins.
+5. Filter records efficiently.
+6. Review table statistics.
+7. Avoid excessive nested queries.
+8. Check for inefficient pagination.
+9. Measure performance before and after changes.
+
+---
+
+# SECTION 8: Transactions and ACID
+
+### 78. What is a transaction?
+
+A transaction is a group of database operations treated as one logical unit.
+
+### 79. What are ACID properties?
+
+**Atomicity:** All operations succeed or none do.
+
+**Consistency:** Database constraints and rules remain satisfied.
+
+**Isolation:** Concurrent transactions are controlled so they do not improperly interfere.
+
+**Durability:** Committed changes persist.
+
+### 80. What is COMMIT?
+
+COMMIT permanently saves the changes made by the current transaction.
+
+```sql
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE account_id = 1;
+
+COMMIT;
+```
+
+### 81. What is ROLLBACK?
+
+ROLLBACK cancels uncommitted transaction changes.
+
+```sql
+BEGIN;
+
+DELETE FROM employees
+WHERE employee_id = 5;
+
+ROLLBACK;
+```
+
+### 82. What is SAVEPOINT?
+
+SAVEPOINT creates a point inside a transaction to which you can roll back without cancelling the entire transaction.
+
+```sql
+BEGIN;
+
+UPDATE employees
+SET salary = 50000
+WHERE employee_id = 1;
+
+SAVEPOINT salary_updated;
+
+DELETE FROM employees
+WHERE employee_id = 2;
+
+ROLLBACK TO SAVEPOINT salary_updated;
+
+COMMIT;
+```
+
+### 83. What are isolation levels?
+
+Isolation levels determine how transactions interact when accessing concurrent data.
+
+Common SQL isolation levels:
+
+- Read Uncommitted.
+- Read Committed.
+- Repeatable Read.
+- Serializable.
+
+PostgreSQL treats Read Uncommitted as Read Committed.
+
+### 84. What is a dirty read?
+
+A dirty read occurs when one transaction reads uncommitted changes made by another transaction.
+
+PostgreSQL does not permit dirty reads.
+
+### 85. What is a deadlock?
+
+A deadlock occurs when transactions wait on one another's locked resources, preventing progress.
+
+The database detects deadlocks and aborts one transaction so the other can proceed.
+
+---
+
+# SECTION 9: Advanced SQL Concepts
+
+### 86. What is a window function?
+
+A window function performs calculations across related rows while preserving individual result rows.
+
+```sql
+SELECT
+    name,
+    department,
+    salary,
+    AVG(salary) OVER (
+        PARTITION BY department
+    ) AS avg_salary
+FROM employees;
+```
+
+### 87. Difference between GROUP BY and window functions?
+
+GROUP BY combines rows into groups and returns aggregated results.
+
+Window functions calculate values across related rows while keeping individual rows in the output.
+
+### 88. What is ROW_NUMBER()?
+
+ROW_NUMBER assigns a unique sequential number to rows within a specified ordering.
+
+```sql
+SELECT
+    name,
+    salary,
+    ROW_NUMBER() OVER (
+        ORDER BY salary DESC
+    ) AS row_num
+FROM employees;
+```
+
+### 89. Difference between RANK() and DENSE_RANK()?
+
+RANK leaves gaps after tied values.
+
+DENSE_RANK does not leave gaps.
+
+Example:
+
+| Salary | RANK | DENSE_RANK |
+|---|---:|---:|
+| 60000 | 1 | 1 |
+| 50000 | 2 | 2 |
+| 50000 | 2 | 2 |
+| 40000 | 4 | 3 |
+
+### 90. What is UNION?
+
+UNION combines results from multiple SELECT queries and removes duplicate rows.
+
+### 91. Difference between UNION and UNION ALL?
+
+UNION removes duplicate rows.
+
+UNION ALL preserves duplicates and is often faster because it avoids duplicate elimination.
+
+### 92. What is a VIEW?
+
+A view is a named database query that can be queried like a table.
+
+```sql
+CREATE VIEW active_users AS
+SELECT *
+FROM users
+WHERE is_active = TRUE;
+```
+
+### 93. What is a stored procedure?
+
+A stored procedure is a named database routine that can execute SQL operations and procedural logic.
+
+PostgreSQL supports procedures created using CREATE PROCEDURE.
+
+### 94. What is a trigger?
+
+A trigger is a database mechanism that automatically executes a function in response to specified database events, such as INSERT, UPDATE or DELETE.
+
+### 95. What is a materialized view?
+
+A materialized view stores the results of a query physically and can be refreshed to reflect updated underlying data.
+
+It can improve repeated analytical reads but requires refresh management.
+
+---
+
+# SECTION 10: Practical SQL Coding Questions
+
+Use this sample employees table for the following exercises.
+
+| employee_id | name | department | salary |
+|---:|---|---|---:|
+| 1 | Anu | AI | 40000 |
+| 2 | Rahul | AI | 50000 |
+| 3 | Priya | HR | 35000 |
+| 4 | Arun | HR | 45000 |
+| 5 | Meera | AI | 60000 |
+
+### 96. Find all employees.
+
+```sql
+SELECT *
+FROM employees;
+```
+
+### 97. Find employees earning more than 40,000.
+
+```sql
+SELECT *
+FROM employees
+WHERE salary > 40000;
+```
+
+### 98. Find the second-highest distinct salary.
+
+```sql
+SELECT DISTINCT salary
+FROM employees
+ORDER BY salary DESC
+OFFSET 1 LIMIT 1;
+```
+
+### 99. Find the highest-paid employee.
+
+```sql
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
+```
+
+### 100. Find the average salary by department.
+
+```sql
+SELECT department, AVG(salary)
+FROM employees
+GROUP BY department;
+```
+
+### 101. Find departments having more than two employees.
+
+```sql
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+```
+
+### 102. Find the second-highest salary using a window function.
+
+```sql
+WITH ranked AS (
+    SELECT
+        name,
+        salary,
+        DENSE_RANK() OVER (
+            ORDER BY salary DESC
+        ) AS salary_rank
+    FROM employees
+)
+SELECT *
+FROM ranked
+WHERE salary_rank = 2;
+```
+
+### 103. Find duplicate email addresses.
+
+```sql
+SELECT email, COUNT(*)
+FROM users
+GROUP BY email
+HAVING COUNT(*) > 1;
+```
+
+### 104. Find employees whose names start with A.
+
+```sql
+SELECT *
+FROM employees
+WHERE name LIKE 'A%';
+```
+
+### 105. Find employees who earn more than the average salary.
+
+```sql
+SELECT *
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
+```
+
+### 106. Find employees who belong to the AI department.
+
+```sql
+SELECT *
+FROM employees
+WHERE department = 'AI';
+```
+
+### 107. Find the total number of employees in each department.
+
+```sql
+SELECT department, COUNT(*) AS total
+FROM employees
+GROUP BY department;
+```
+
+### 108. Find employees who earn the maximum salary in their department.
+
+```sql
+SELECT *
+FROM employees e
+WHERE salary = (
+    SELECT MAX(e2.salary)
+    FROM employees e2
+    WHERE e2.department = e.department
+);
+```
+
+### 109. Find the top three highest-paid employees.
+
+```sql
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+```
+
+### 110. Find employees whose salary is between 30,000 and 50,000.
+
+```sql
+SELECT *
+FROM employees
+WHERE salary BETWEEN 30000 AND 50000;
+```
+
+---
+
+# SECTION 11: SQL for AI Engineer Interviews
+
+### 111. Why does an AI Engineer need SQL?
+
+AI applications need databases to store and retrieve:
+
+- User information.
+- Uploaded document metadata.
+- Chat history.
+- Model execution records.
+- Feedback and evaluation results.
+- Application logs and usage information.
+
+SQL helps an AI Engineer manage structured application data.
+
+### 112. How would you design a database for a RAG application?
+
+A basic relational design could include:
+
+**Users**
+- user_id
+- name
+- email
+
+**Documents**
+- document_id
+- user_id
+- filename
+- file_path
+- processing_status
+- uploaded_at
+
+**Chunks**
+- chunk_id
+- document_id
+- chunk_text
+- chunk_number
+
+**Conversations**
+- conversation_id
+- user_id
+- created_at
+
+**Messages**
+- message_id
+- conversation_id
+- role
+- content
+- created_at
+
+Vector embeddings may be stored in a vector database or PostgreSQL using pgvector, depending on the architecture.
+
+### 113. What is the difference between a relational database and a vector database?
+
+A relational database stores structured information in tables and supports SQL queries and relationships.
+
+A vector database or vector-search system stores embeddings and supports similarity-based retrieval.
+
+Examples:
+- Relational: PostgreSQL, MySQL.
+- Vector: Pinecone, Qdrant, Milvus.
+- PostgreSQL can also support vector search through pgvector.
+
+### 114. What is JSONB in PostgreSQL?
+
+JSONB stores JSON data in a binary representation that supports efficient processing and indexing.
+
+```sql
+CREATE TABLE model_logs (
+    id SERIAL PRIMARY KEY,
+    response JSONB
+);
+```
+
+It is useful when storing structured LLM responses.
+
+### 115. How would you store LLM conversation history?
+
+A common design uses:
+
+- Conversations table.
+- Messages table.
+- A foreign key connecting each message to its conversation.
+- Role, content and timestamp fields.
+
+This allows multiple conversations per user and multiple messages per conversation.
+
+### 116. How would you prevent SQL injection?
+
+Use parameterized queries or prepared statements instead of directly concatenating user input into SQL statements.
+
+Also:
+- Validate inputs.
+- Use least-privilege database accounts.
+- Avoid dynamically constructing SQL from untrusted input.
+
+### 117. What is SQL injection?
+
+SQL injection is a security vulnerability in which malicious input changes the intended SQL query.
+
+For example, unsafe string concatenation can allow an attacker to manipulate a login query.
+
+Parameterized queries help prevent this.
+
+### 118. What is connection pooling?
+
+Connection pooling reuses a managed set of database connections rather than opening a new connection for every request.
+
+It improves efficiency and controls the number of concurrent database connections.
+
+### 119. What is pagination?
+
+Pagination divides large query results into smaller sections.
+
+Common approaches include:
+
+- LIMIT and OFFSET pagination.
+- Cursor-based pagination.
+
+Cursor pagination is often more efficient for large, frequently changing datasets.
+
+### 120. What is database migration?
+
+A database migration is a version-controlled change to the database schema.
+
+Examples:
+- Adding a column.
+- Creating a table.
+- Changing a constraint.
+- Creating an index.
+
+Alembic is commonly used for migrations in Python SQLAlchemy applications.
+
+---
+
+# SECTION 12: Scenario-Based Questions
+
+### 121. Your SQL query is running slowly. What will you do?
+
+1. Inspect the execution plan using EXPLAIN ANALYZE.
+2. Check whether the query uses appropriate indexes.
+3. Review joins and filtering conditions.
+4. Avoid retrieving unnecessary columns.
+5. Check table statistics.
+6. Measure improvements after changes.
+
+### 122. A user uploads a document, but the application crashes before processing completes. How would you manage the database?
+
+Use a document status field, such as:
+
+- uploaded
+- processing
+- processed
+- failed
+
+Update status as the processing workflow progresses. Use transactions for related database operations and implement retry handling for recoverable failures.
+
+### 123. How would you prevent duplicate document records?
+
+Possible methods:
+
+- Define a UNIQUE constraint on an appropriate identifier.
+- Use a document hash to detect identical content.
+- Check for existing records before insertion.
+- Use database constraints to protect against concurrent duplicate insertions.
+
+### 124. How would you retrieve all documents belonging to a user?
+
+```sql
+SELECT *
+FROM documents
+WHERE user_id = 10;
+```
+
+### 125. How would you find users who have never uploaded documents?
+
+```sql
+SELECT u.*
+FROM users u
+LEFT JOIN documents d
+ON u.user_id = d.user_id
+WHERE d.document_id IS NULL;
+```
+
+### 126. How would you count documents uploaded by each user?
+
+```sql
+SELECT
+    u.user_id,
+    u.name,
+    COUNT(d.document_id) AS total_documents
+FROM users u
+LEFT JOIN documents d
+ON u.user_id = d.user_id
+GROUP BY u.user_id, u.name;
+```
+
+COUNT(d.document_id) is used instead of COUNT(*) so that users without documents receive a count of zero.
+
+### 127. How would you store structured LLM output?
+
+Use a suitable relational schema for frequently queried fields, or JSONB for flexible structured data. Validate the output using Pydantic before storing it.
+
+### 128. How would you handle concurrent updates?
+
+Use database transactions, appropriate isolation levels, constraints and locking or optimistic concurrency controls where necessary.
+
+### 129. How would you design a database for an AI chatbot?
+
+Use tables for users, conversations, messages and optionally feedback and model usage. Establish foreign keys, indexes and suitable retention policies.
+
+### 130. How would you secure database access in a production AI application?
+
+- Use parameterized queries.
+- Store credentials in secure environment configuration.
+- Apply least-privilege access.
+- Use encrypted connections where appropriate.
+- Avoid exposing database errors to end users.
+- Implement backups and access monitoring.
+
+---
+
+# Final SQL Interview Revision Checklist
+
+Before attending an SQL interview, make sure you can explain and implement:
+
+**Fundamentals**
+- [ ] Primary key and foreign key.
+- [ ] SQL command categories.
+- [ ] CRUD operations.
+- [ ] NULL handling.
+- [ ] SQL data types.
+
+**Querying**
+- [ ] WHERE, ORDER BY, LIMIT.
+- [ ] GROUP BY and HAVING.
+- [ ] Aggregate functions.
+- [ ] All major JOIN types.
+- [ ] Subqueries and EXISTS.
+- [ ] CTEs.
+
+**Database design**
+- [ ] Normalization: 1NF, 2NF, 3NF.
+- [ ] Data redundancy.
+- [ ] Constraints.
+- [ ] Relationships.
+
+**Advanced**
+- [ ] Indexes and B-tree.
+- [ ] EXPLAIN ANALYZE.
+- [ ] Transactions and ACID.
+- [ ] Window functions.
+- [ ] Views and materialized views.
+- [ ] Isolation levels and deadlocks.
+
+**AI engineering**
+- [ ] SQL injection prevention.
+- [ ] Database design for RAG.
+- [ ] Conversation history storage.
+- [ ] JSONB.
+- [ ] Connection pooling.
+- [ ] Pagination.
+- [ ] Database migrations.
+
+**Preparation target:** Understand all 130 questions, but prioritise implementing SQL queries yourself. Being able to write a JOIN, CTE, subquery, window function and aggregation is more valuable than memorising every answer.
+
