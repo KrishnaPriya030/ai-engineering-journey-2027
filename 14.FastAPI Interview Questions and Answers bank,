@@ -1,0 +1,1268 @@
+
+
+# FastAPI Interview Preparation – Complete Guide
+
+**Target roles:** AI Engineer | GenAI Engineer | Python Backend Developer
+
+**Level:** Beginner to Advanced
+
+**Technology:** Python, FastAPI, Pydantic, HTTPX, Pytest
+
+---
+
+# SECTION 1: FastAPI Fundamentals
+
+### 1. What is FastAPI?
+
+FastAPI is a modern Python web framework used to build APIs. It supports asynchronous programming, automatic data validation using Pydantic, and automatic API documentation using OpenAPI.
+
+### 2. Why is FastAPI used?
+
+FastAPI is used because it offers:
+
+- High-performance API development.
+- Automatic request validation.
+- Type-hint-based development.
+- Asynchronous support.
+- Automatic API documentation.
+- Easy integration with databases and AI models.
+
+### 3. What are the main components of FastAPI?
+
+FastAPI primarily uses:
+
+- Starlette for web and ASGI functionality.
+- Pydantic for data validation and serialization.
+- Python type hints for defining API parameters and data structures.
+
+### 4. Is FastAPI synchronous or asynchronous?
+
+FastAPI supports both synchronous and asynchronous endpoints.
+
+Synchronous:
+
+```python
+@app.get("/")
+def home():
+    return {"message": "Hello"}
+```
+
+Asynchronous:
+
+```python
+@app.get("/async")
+async def home():
+    return {"message": "Hello"}
+```
+
+### 5. What is ASGI?
+
+ASGI stands for Asynchronous Server Gateway Interface.
+
+It is a standard interface between asynchronous Python web applications and web servers.
+
+FastAPI applications are ASGI applications.
+
+### 6. What is the difference between WSGI and ASGI?
+
+| WSGI | ASGI |
+|---|---|
+| Traditional Python web interface | Modern asynchronous Python interface |
+| Primarily synchronous | Supports synchronous and asynchronous applications |
+| Commonly used with traditional Flask deployments | Used by FastAPI and other modern frameworks |
+| Limited native support for WebSockets | Supports WebSockets |
+
+### 7. What is Uvicorn?
+
+Uvicorn is an ASGI server used to run FastAPI applications.
+
+Example:
+
+```bash
+uvicorn main:app --reload
+```
+
+Here:
+
+- `main` is the Python file.
+- `app` is the FastAPI application instance.
+- `--reload` enables development auto-reloading.
+
+### 8. What is an API?
+
+API stands for Application Programming Interface.
+
+It allows different software systems to communicate through defined interfaces.
+
+Example: A frontend application communicates with a FastAPI backend through HTTP APIs.
+
+### 9. What is REST API?
+
+A REST API is an API designed around REST architectural principles. It commonly uses HTTP methods and resource-oriented URLs to access and manipulate resources.
+
+### 10. What is the difference between FastAPI and Flask?
+
+| FastAPI | Flask |
+|---|---|
+| Type-hint-based validation built in | Validation generally requires additional tools or code |
+| Automatic OpenAPI documentation | Requires extensions or additional setup |
+| Supports async endpoints | Supports async views, with limitations depending on deployment |
+| Designed with API development in mind | Lightweight general-purpose web framework |
+
+### 11. What is the difference between FastAPI and Django?
+
+FastAPI focuses on API development and provides automatic validation and documentation.
+
+Django is a full-stack web framework that includes an ORM, authentication, admin interface and other built-in features.
+
+### 12. What is the difference between FastAPI and Django REST Framework?
+
+FastAPI is an API framework with type-hint-driven validation and ASGI support.
+
+Django REST Framework is an API toolkit built on Django and integrates with Django's ORM and authentication ecosystem.
+
+---
+
+# SECTION 2: Routing and HTTP Methods
+
+### 13. What is routing in FastAPI?
+
+Routing determines which function handles a particular HTTP request based on its URL and HTTP method.
+
+```python
+@app.get("/users")
+def get_users():
+    return {"users": []}
+```
+
+### 14. What are HTTP methods?
+
+Common HTTP methods include:
+
+- GET – Retrieve resources.
+- POST – Create resources or submit operations.
+- PUT – Replace a resource.
+- PATCH – Partially update a resource.
+- DELETE – Delete a resource.
+
+### 15. What is the difference between GET and POST?
+
+GET retrieves data.
+
+POST submits data, commonly to create a resource or initiate an operation.
+
+### 16. What is the difference between PUT and PATCH?
+
+PUT generally replaces the complete resource representation.
+
+PATCH modifies selected fields of an existing resource.
+
+### 17. What are path parameters?
+
+Path parameters are values included in the URL path.
+
+```python
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    return {"user_id": user_id}
+```
+
+Example URL:
+
+```text
+/users/10
+```
+
+### 18. What are query parameters?
+
+Query parameters are values passed after the question mark in a URL.
+
+```python
+@app.get("/users")
+def get_users(limit: int = 10):
+    return {"limit": limit}
+```
+
+Example:
+
+```text
+/users?limit=10
+```
+
+### 19. Difference between path and query parameters?
+
+| Path parameter | Query parameter |
+|---|---|
+| Part of URL path | Appears after `?` |
+| Commonly identifies a resource | Commonly filters or configures results |
+| `/users/10` | `/users?limit=10` |
+
+### 20. What is a request body?
+
+A request body contains data sent by a client to an API, usually in JSON format.
+
+FastAPI commonly validates request bodies using Pydantic models.
+
+### 21. Can an endpoint have multiple parameters?
+
+Yes. It can accept path parameters, query parameters, headers, cookies and request body fields.
+
+### 22. What is APIRouter?
+
+APIRouter allows developers to organise endpoints into separate route modules.
+
+```python
+from fastapi import APIRouter
+
+router = APIRouter()
+
+@router.get("/users")
+def get_users():
+    return {"users": []}
+```
+
+Register it:
+
+```python
+app.include_router(router)
+```
+
+This is useful for modular applications.
+
+### 23. What is a route prefix?
+
+A route prefix adds a common URL prefix to a group of routes.
+
+```python
+app.include_router(
+    router,
+    prefix="/api/v1"
+)
+```
+
+The endpoint becomes `/api/v1/users`.
+
+### 24. What is route ordering?
+
+When routes contain overlapping patterns, declaration order can matter.
+
+For example, a general dynamic route such as `/{item}` should not accidentally capture a more specific path such as `/users` when both match the same method and path structure.
+
+Declare specific routes before conflicting general routes.
+
+---
+
+# SECTION 3: Pydantic and Data Validation
+
+### 25. What is Pydantic?
+
+Pydantic is a Python library used for data validation, parsing and serialization using type annotations.
+
+FastAPI uses Pydantic extensively to validate request and response data.
+
+### 26. Why is Pydantic used in FastAPI?
+
+It provides:
+
+- Automatic request validation.
+- Type checking and parsing.
+- Structured data models.
+- Clear validation errors.
+- JSON serialization.
+- Reusable schemas.
+
+### 27. What is BaseModel?
+
+BaseModel is the main class used to define Pydantic data models.
+
+```python
+from pydantic import BaseModel
+
+class User(BaseModel):
+    name: str
+    age: int
+```
+
+### 28. What is a request model?
+
+A request model defines the expected structure of incoming data.
+
+```python
+class UserCreate(BaseModel):
+    name: str
+    email: str
+```
+
+### 29. What is a response model?
+
+A response model defines and validates the structure of the API response.
+
+```python
+class UserResponse(BaseModel):
+    id: int
+    name: str
+```
+
+### 30. What is response_model in FastAPI?
+
+`response_model` specifies the expected output schema of an endpoint.
+
+```python
+@app.get("/users/{user_id}", response_model=UserResponse)
+def get_user(user_id: int):
+    return {
+        "id": user_id,
+        "name": "Anu",
+        "password": "secret"
+    }
+```
+
+The password is not included in the validated response.
+
+### 31. What happens when invalid data is submitted?
+
+FastAPI returns a validation error response, normally with HTTP status code 422, when request validation fails.
+
+### 32. How do you make a field optional in Pydantic?
+
+```python
+class User(BaseModel):
+    name: str
+    age: int | None = None
+```
+
+Here, age is optional to supply.
+
+### 33. What is Field()?
+
+Field() defines additional metadata and validation constraints.
+
+```python
+from pydantic import Field
+
+class User(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+    age: int = Field(ge=18)
+```
+
+### 34. What is field_validator?
+
+It is used to define custom validation for an individual field.
+
+```python
+from pydantic import BaseModel, field_validator
+
+class User(BaseModel):
+    name: str
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value):
+        if not value.strip():
+            raise ValueError("Name cannot be empty")
+        return value.strip()
+```
+
+### 35. What is model_validator?
+
+It validates relationships or conditions involving multiple model fields.
+
+```python
+from pydantic import BaseModel, model_validator
+
+class Booking(BaseModel):
+    start: int
+    end: int
+
+    @model_validator(mode="after")
+    def validate_range(self):
+        if self.start >= self.end:
+            raise ValueError("Invalid range")
+        return self
+```
+
+### 36. What is serialization?
+
+Serialization converts structured Python data into a representation such as JSON.
+
+Pydantic provides:
+
+```python
+user.model_dump()
+user.model_dump_json()
+```
+
+### 37. What is deserialization?
+
+Deserialization converts external data, such as JSON, into structured Python objects.
+
+```python
+User.model_validate_json(json_data)
+```
+
+### 38. What is the difference between model_validate() and model_dump()?
+
+- `model_validate()` validates data and creates a model instance.
+- `model_dump()` converts a model instance into a Python dictionary.
+
+### 39. What is ConfigDict?
+
+ConfigDict controls Pydantic model behaviour.
+
+Example:
+
+```python
+from pydantic import BaseModel, ConfigDict
+
+class User(BaseModel):
+    name: str
+
+    model_config = ConfigDict(
+        extra="forbid"
+    )
+```
+
+This rejects unexpected fields.
+
+---
+
+# SECTION 4: HTTP Status Codes and Error Handling
+
+### 40. What are HTTP status codes?
+
+They indicate the outcome of an HTTP request.
+
+### 41. Explain common HTTP status codes.
+
+| Code | Meaning |
+|---|---|
+| 200 | OK |
+| 201 | Created |
+| 204 | No Content |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 422 | Validation Error |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+### 42. Difference between 401 and 403?
+
+401 means valid authentication credentials are missing or invalid.
+
+403 means the request is understood, but the authenticated user does not have permission.
+
+### 43. What is HTTPException?
+
+HTTPException is used to raise HTTP errors with a status code and detail message.
+
+```python
+from fastapi import HTTPException
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    if user_id != 1:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return {"id": user_id}
+```
+
+### 44. What is custom exception handling?
+
+It allows developers to define reusable handlers for application-specific exceptions.
+
+```python
+@app.exception_handler(MyCustomError)
+async def handle_custom_error(request, exc):
+    return JSONResponse(
+        status_code=400,
+        content={"detail": str(exc)}
+    )
+```
+
+### 45. Why should we not expose internal error details?
+
+Internal details can reveal database structures, credentials, implementation logic or sensitive information.
+
+Production applications should log detailed errors internally and return safe messages to clients.
+
+### 46. What is the difference between validation errors and application errors?
+
+Validation errors occur when request data violates expected schemas or constraints.
+
+Application errors occur during business logic or service execution, such as missing resources or failed processing.
+
+---
+
+# SECTION 5: Dependency Injection
+
+### 47. What is dependency injection?
+
+Dependency injection is a design pattern in which an object or function receives its required dependencies from outside rather than creating them internally.
+
+### 48. What is Depends() in FastAPI?
+
+Depends() declares a dependency that FastAPI should resolve and provide to an endpoint.
+
+```python
+from fastapi import Depends
+
+def get_current_user():
+    return {"name": "Anu"}
+
+@app.get("/profile")
+def profile(user=Depends(get_current_user)):
+    return user
+```
+
+### 49. Why is dependency injection useful?
+
+- Code reusability.
+- Easier testing.
+- Separation of concerns.
+- Centralised resource management.
+- Easier authentication and database integration.
+
+### 50. What is a yield dependency?
+
+A yield dependency supports setup and cleanup around request processing.
+
+```python
+def get_resource():
+    resource = create_resource()
+
+    try:
+        yield resource
+    finally:
+        resource.close()
+```
+
+It is useful for database sessions and other resources requiring cleanup.
+
+### 51. Can dependencies depend on other dependencies?
+
+Yes. FastAPI supports nested dependency injection.
+
+### 52. What is dependency override?
+
+Dependency overrides allow tests to replace a real dependency with a mock or alternative implementation.
+
+This is particularly useful for replacing a production database with a test database.
+
+---
+
+# SECTION 6: Middleware and CORS
+
+### 53. What is middleware?
+
+Middleware is code that processes requests before they reach the endpoint and responses before they are returned to the client.
+
+### 54. What are common uses of middleware?
+
+- Request logging.
+- Request timing.
+- CORS handling.
+- Correlation IDs.
+- Security-related processing.
+
+### 55. What is CORS?
+
+CORS stands for Cross-Origin Resource Sharing.
+
+It is a browser security mechanism controlling whether a web page from one origin can access resources from another origin.
+
+### 56. How do you configure CORS in FastAPI?
+
+```python
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    allow_credentials=True
+)
+```
+
+### 57. What is the difference between middleware and dependencies?
+
+Middleware applies around request processing at the application or middleware-stack level.
+
+Dependencies provide reusable values or logic to selected endpoints and route groups.
+
+Use middleware for cross-cutting request/response behaviour and dependencies for endpoint-specific requirements.
+
+### 58. What is a CORS preflight request?
+
+A preflight request is an OPTIONS request sent by the browser to check whether a cross-origin operation is permitted.
+
+---
+
+# SECTION 7: Async Programming
+
+### 59. What is async programming?
+
+Asynchronous programming allows a program to perform other work while waiting for I/O operations to complete.
+
+### 60. What is async def?
+
+It defines an asynchronous function, also called a coroutine function.
+
+### 61. What is await?
+
+Await suspends the current coroutine until an awaitable operation completes, allowing the event loop to execute other tasks.
+
+### 62. What is the difference between synchronous and asynchronous endpoints?
+
+A synchronous endpoint uses a regular def function.
+
+An asynchronous endpoint uses async def and can await asynchronous operations.
+
+FastAPI runs normal def path operations in a thread pool. Async endpoints should avoid directly executing blocking operations on the event loop.
+
+### 63. When should you use async in FastAPI?
+
+Use async when working with asynchronous I/O libraries, such as asynchronous HTTP clients and database drivers.
+
+### 64. Can we use synchronous libraries inside async endpoints?
+
+Yes, but blocking operations can block the event loop and reduce concurrency.
+
+Use synchronous endpoints for blocking libraries or offload blocking work appropriately.
+
+### 65. What is event loop?
+
+The event loop manages asynchronous tasks and schedules their execution.
+
+### 66. What is concurrency?
+
+Concurrency means multiple tasks make progress during overlapping periods of time.
+
+### 67. Does async make CPU-intensive operations faster?
+
+No. Async is primarily useful for I/O-bound workloads.
+
+CPU-intensive ML inference may need separate worker processes, task queues or specialised inference services.
+
+### 68. How would you handle long-running AI inference?
+
+Possible strategies include:
+
+- Background workers.
+- Task queues.
+- Separate model-serving services.
+- Asynchronous job submission.
+- Polling or WebSocket notifications for completion.
+
+---
+
+# SECTION 8: File Uploads and Background Tasks
+
+### 69. How does FastAPI support file uploads?
+
+FastAPI supports file uploads through UploadFile and File.
+
+```python
+from fastapi import UploadFile, File
+
+@app.post("/upload")
+async def upload(file: UploadFile = File(...)):
+    return {"filename": file.filename}
+```
+
+### 70. What is UploadFile?
+
+UploadFile is a file upload abstraction that provides filename, content type and a file-like interface.
+
+It is generally more suitable than receiving the entire file as bytes when handling larger uploads.
+
+### 71. Difference between UploadFile and bytes?
+
+UploadFile provides a file-like interface and uses spooled temporary storage.
+
+Bytes loads the uploaded content as a bytes object.
+
+### 72. What is BackgroundTasks?
+
+BackgroundTasks allows small tasks to run after the response has been sent.
+
+```python
+from fastapi import BackgroundTasks
+
+def send_email(email):
+    print(f"Sending to {email}")
+
+@app.post("/notify")
+def notify(
+    email: str,
+    background_tasks: BackgroundTasks
+):
+    background_tasks.add_task(send_email, email)
+    return {"message": "Scheduled"}
+```
+
+### 73. Are BackgroundTasks suitable for every background job?
+
+No. They are suitable for small tasks.
+
+For long-running, resource-intensive, durable or retryable jobs, use a dedicated worker and queue system such as Celery.
+
+### 74. What is the difference between BackgroundTasks and Celery?
+
+BackgroundTasks runs tasks using the application process.
+
+Celery uses a separate worker system and message broker, providing more capabilities for distributed task processing, retries and scheduling.
+
+---
+
+# SECTION 9: Database Integration
+
+### 75. Can FastAPI work with PostgreSQL?
+
+Yes. FastAPI can integrate with PostgreSQL using SQLAlchemy, SQLModel or database drivers.
+
+### 76. What is SQLAlchemy?
+
+SQLAlchemy is a Python SQL toolkit and ORM that provides database connectivity, SQL expression construction and object-relational mapping.
+
+### 77. What is ORM?
+
+ORM stands for Object Relational Mapping.
+
+It maps database tables to Python classes and records to Python objects.
+
+### 78. What is a database session?
+
+A database session manages ORM interactions and transactions between an application and a database.
+
+### 79. Why use Depends() for database sessions?
+
+It allows FastAPI to provide a session to an endpoint and manage its cleanup through a dependency.
+
+### 80. What is connection pooling?
+
+Connection pooling manages reusable database connections to reduce the overhead of opening a new connection for each request.
+
+### 81. What is Alembic?
+
+Alembic is a database migration tool commonly used with SQLAlchemy.
+
+It manages schema changes over time.
+
+### 82. What is a database migration?
+
+A migration is a version-controlled change to database structure, such as creating a table or adding a column.
+
+### 83. What is CRUD?
+
+CRUD means:
+
+- Create.
+- Read.
+- Update.
+- Delete.
+
+These are the fundamental database operations.
+
+### 84. How would you avoid SQL injection?
+
+Use parameterized SQL queries or ORM methods instead of concatenating untrusted user input into SQL statements.
+
+---
+
+# SECTION 10: Testing FastAPI
+
+### 85. How do you test a FastAPI application?
+
+Use Pytest and FastAPI's TestClient.
+
+### 86. What is TestClient?
+
+TestClient allows developers to send simulated HTTP requests to FastAPI applications during testing without running a separate server.
+
+### 87. Example of a FastAPI test?
+
+```python
+from fastapi.testclient import TestClient
+
+client = TestClient(app)
+
+def test_home():
+    response = client.get("/")
+
+    assert response.status_code == 200
+```
+
+### 88. What is dependency override in testing?
+
+It replaces an application dependency with a test implementation.
+
+For example, it can replace the real database connection with a test database.
+
+### 89. What is unit testing?
+
+Unit testing tests individual components or functions independently.
+
+### 90. What is integration testing?
+
+Integration testing verifies that multiple components work together correctly.
+
+Example: Testing an API endpoint with database operations.
+
+### 91. Why mock external APIs?
+
+Mocking prevents tests from depending on external services, network availability or real API credentials.
+
+### 92. What should you test in an API?
+
+- Successful responses.
+- Invalid input.
+- Authentication.
+- Authorization.
+- Missing resources.
+- Database failures.
+- Edge cases.
+- Response schemas.
+
+---
+
+# SECTION 11: Configuration and Production Concepts
+
+### 93. Why use environment variables?
+
+Environment variables keep configuration separate from source code.
+
+They are useful for database URLs, API keys and secret configuration.
+
+### 94. What is Pydantic Settings?
+
+Pydantic Settings is a library used to load and validate application configuration from environment variables and other supported sources.
+
+### 95. What is application lifespan?
+
+Lifespan manages application startup and shutdown logic.
+
+It is useful for initialising and cleaning up shared resources.
+
+### 96. What is OpenAPI?
+
+OpenAPI is a standard specification for describing HTTP APIs.
+
+FastAPI automatically generates an OpenAPI schema.
+
+### 97. What is Swagger UI?
+
+Swagger UI is an interactive interface that allows developers to inspect and test API endpoints.
+
+FastAPI exposes it at `/docs` by default.
+
+### 98. What is ReDoc?
+
+ReDoc is an API documentation interface generated from the OpenAPI schema.
+
+FastAPI exposes it at `/redoc` by default.
+
+### 99. What is API versioning?
+
+API versioning allows applications to introduce changes without immediately breaking existing clients.
+
+Example:
+
+```text
+/api/v1/users
+/api/v2/users
+```
+
+### 100. What is rate limiting?
+
+Rate limiting restricts the number of requests a client can make within a specific period.
+
+It helps prevent abuse and excessive resource consumption.
+
+### 101. What is a health-check endpoint?
+
+A health-check endpoint indicates whether an application or its dependencies are functioning.
+
+Example:
+
+```python
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
+```
+
+A production readiness check may also verify database connectivity and other critical dependencies.
+
+### 102. What is logging?
+
+Logging records application events, warnings and errors to help developers monitor and debug systems.
+
+### 103. What is the difference between authentication and authorization?
+
+Authentication verifies identity.
+
+Authorization determines permissions.
+
+### 104. What is JWT?
+
+JWT stands for JSON Web Token.
+
+It is a compact token format commonly used to transmit claims between systems.
+
+### 105. How do you secure a FastAPI application?
+
+- Use authentication and authorization.
+- Validate request data.
+- Store secrets securely.
+- Use HTTPS.
+- Configure CORS correctly.
+- Apply rate limits where appropriate.
+- Prevent SQL injection.
+- Keep dependencies updated.
+- Avoid exposing internal errors.
+
+### 106. What is a reverse proxy?
+
+A reverse proxy sits in front of an application server and forwards client requests to backend services.
+
+Examples include Nginx and Caddy.
+
+### 107. What is the purpose of multiple workers?
+
+Multiple worker processes allow an application to handle requests across multiple processes and CPU cores.
+
+Worker configuration should account for memory usage, database connections and workload characteristics.
+
+### 108. What is the difference between a development and production server?
+
+A development server provides convenience features such as automatic reloading.
+
+A production deployment requires appropriate worker management, configuration, logging, security and monitoring.
+
+---
+
+# SECTION 12: Practical Coding Questions
+
+### 109. Create a basic FastAPI endpoint.
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Hello"}
+```
+
+### 110. Create an endpoint with a path parameter.
+
+```python
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    return {"user_id": user_id}
+```
+
+### 111. Create an endpoint with query parameters.
+
+```python
+@app.get("/products")
+def get_products(limit: int = 10, skip: int = 0):
+    return {
+        "limit": limit,
+        "skip": skip
+    }
+```
+
+### 112. Create a POST endpoint with Pydantic.
+
+```python
+from pydantic import BaseModel
+
+class Product(BaseModel):
+    name: str
+    price: float
+
+@app.post("/products")
+def create_product(product: Product):
+    return product
+```
+
+### 113. Create a DELETE endpoint with 204 status.
+
+```python
+from fastapi import Response, status
+
+@app.delete(
+    "/products/{product_id}",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+def delete_product(product_id: int):
+    return Response(status_code=204)
+```
+
+In a real application, perform the database deletion before returning the response.
+
+### 114. Implement pagination.
+
+```python
+@app.get("/items")
+def get_items(skip: int = 0, limit: int = 10):
+    return {
+        "skip": skip,
+        "limit": limit
+    }
+```
+
+In production, validate that limit is positive and enforce a maximum.
+
+### 115. Create a protected endpoint using a dependency.
+
+```python
+from fastapi import Depends
+
+def verify_user():
+    return {"user": "authenticated"}
+
+@app.get("/protected")
+def protected(user=Depends(verify_user)):
+    return user
+```
+
+This demonstrates dependency injection, not complete production authentication.
+
+### 116. Create a file upload endpoint.
+
+```python
+from fastapi import UploadFile, File
+
+@app.post("/upload")
+async def upload(file: UploadFile = File(...)):
+    content = await file.read()
+
+    return {
+        "filename": file.filename,
+        "size": len(content)
+    }
+```
+
+### 117. Create a custom exception.
+
+```python
+class UserNotFoundError(Exception):
+    pass
+```
+
+Register an exception handler using `@app.exception_handler(UserNotFoundError)` and return an appropriate JSONResponse.
+
+### 118. Create an API test.
+
+```python
+def test_home():
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.json()["message"] == "Hello"
+```
+
+---
+
+# SECTION 13: AI Engineer and GenAI Engineer Scenarios
+
+### 119. Why is FastAPI popular for AI applications?
+
+It provides a convenient way to expose ML models, LLM services, RAG pipelines and agent workflows through HTTP APIs.
+
+### 120. How would you expose a machine learning model through FastAPI?
+
+1. Load the model through an appropriate application lifecycle strategy.
+2. Define a Pydantic request schema.
+3. Create a prediction endpoint.
+4. Validate incoming data.
+5. Run model inference.
+6. Return a structured response.
+7. Add tests and error handling.
+
+### 121. How would you build a RAG API using FastAPI?
+
+Create endpoints for:
+
+- Document upload.
+- Document processing.
+- Query submission.
+- Retrieval.
+- LLM generation.
+- Feedback.
+
+Connect the API layer to retrieval, embedding and LLM services.
+
+### 122. How would you handle PDF uploads in a RAG application?
+
+Use UploadFile to receive the PDF, validate its format and size, store it safely, and initiate document extraction and indexing.
+
+For long-running indexing operations, use a background worker.
+
+### 123. How would you prevent users from accessing other users' documents?
+
+Authenticate users, associate documents with owner IDs, and enforce ownership checks in database queries and service logic.
+
+Do not rely only on a document ID supplied by the client.
+
+### 124. How would you manage long-running embedding generation?
+
+Use a task queue or dedicated worker for large jobs. Store processing status in the database and expose a status endpoint.
+
+### 125. How would you stream LLM responses?
+
+Use streaming responses, commonly through StreamingResponse, and yield chunks as they become available from the model provider.
+
+### 126. What is StreamingResponse?
+
+StreamingResponse sends response content incrementally rather than waiting to build the entire response first.
+
+### 127. What is Server-Sent Events?
+
+SSE is a mechanism that allows a server to push event updates to a client over a long-lived HTTP connection.
+
+It can be used for streaming generated text or task progress.
+
+### 128. What is WebSocket?
+
+WebSocket provides a persistent, bidirectional communication channel between a client and server.
+
+It is useful for real-time chat and interactive applications.
+
+### 129. Difference between SSE and WebSocket?
+
+SSE is primarily server-to-client event streaming.
+
+WebSocket supports communication in both directions.
+
+### 130. How would you handle failures from an external LLM API?
+
+- Use timeouts.
+- Handle network and provider errors.
+- Retry transient failures with backoff.
+- Log failures.
+- Return safe error responses.
+- Monitor latency and usage.
+- Avoid unlimited retries.
+
+### 131. How would you monitor an AI API?
+
+Track:
+
+- Request count.
+- Error rate.
+- Response latency.
+- Token usage.
+- Model response failures.
+- Retrieval latency.
+- Database performance.
+
+### 132. How would you prevent an AI endpoint from becoming overloaded?
+
+Use appropriate concurrency limits, request timeouts, rate limiting, resource management, queues and scalable inference services.
+
+---
+
+# SECTION 14: Advanced Scenario-Based Questions
+
+### 133. Your FastAPI endpoint is slow. How would you debug it?
+
+1. Measure endpoint latency.
+2. Identify slow database or external API calls.
+3. Inspect blocking operations.
+4. Check query execution plans.
+5. Review model inference time.
+6. Add timeouts and appropriate concurrency.
+7. Profile before making optimisation changes.
+
+### 134. Your application crashes when multiple requests arrive. What would you investigate?
+
+Check:
+- Shared mutable state.
+- Database connection limits.
+- Memory usage.
+- Thread safety.
+- Blocking operations.
+- Worker configuration.
+- External service limits.
+
+### 135. How would you prevent duplicate document uploads?
+
+Use a document hash or another appropriate unique identifier, enforce a database uniqueness constraint where suitable, and handle concurrent duplicate requests safely.
+
+### 136. How would you handle an API request that takes several minutes?
+
+Return a job identifier, process the work through a worker, and provide a status endpoint or event stream to communicate progress.
+
+### 137. How would you design a scalable FastAPI application?
+
+Use modular architecture, stateless API workers, database connection pooling, external job queues, caching where useful, observability and horizontal scaling.
+
+### 138. How would you handle database session cleanup?
+
+Use a yield-based dependency with a finally block to close the session after request processing.
+
+### 139. What happens if a dependency raises an exception?
+
+The exception propagates through request processing and can be handled by FastAPI's exception handling system or a registered custom handler.
+
+### 140. How would you handle authentication in a multi-user RAG application?
+
+Use secure authentication, verify JWT claims, enforce user-level document ownership, and apply authorization checks to retrieval queries.
+
+---
+
+# Final FastAPI Interview Revision Checklist
+
+## Fundamentals
+- [ ] What is FastAPI?
+- [ ] ASGI and Uvicorn.
+- [ ] REST API.
+- [ ] HTTP methods.
+- [ ] Routing.
+
+## Request and response handling
+- [ ] Path parameters.
+- [ ] Query parameters.
+- [ ] Request bodies.
+- [ ] Pydantic models.
+- [ ] Response models.
+- [ ] Status codes.
+
+## Backend engineering
+- [ ] Exception handling.
+- [ ] Dependency injection.
+- [ ] Middleware.
+- [ ] CORS.
+- [ ] Async programming.
+- [ ] Background tasks.
+- [ ] File uploads.
+
+## Production development
+- [ ] Database integration.
+- [ ] Authentication and JWT.
+- [ ] Configuration.
+- [ ] Testing.
+- [ ] Logging.
+- [ ] Health checks.
+- [ ] Application lifespan.
+
+## AI engineering
+- [ ] Model-serving APIs.
+- [ ] RAG endpoints.
+- [ ] LLM streaming.
+- [ ] WebSockets and SSE.
+- [ ] Background document processing.
+- [ ] AI API monitoring.
+- [ ] Timeouts and retries.
+
+**Preparation advice:** Do not memorise all 140 answers word for word. Be able to explain the concepts in your own words and implement the coding examples independently. Prioritise questions 1–50, 59–68, 75–92 and 119–140 for your AI Engineer interviews.
+
