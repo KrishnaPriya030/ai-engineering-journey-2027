@@ -1,0 +1,185 @@
+15. Docker interview questions and answers
+Fundamentals
+1. What is Docker?
+
+Docker is a containerization platform that packages applications and their dependencies into portable containers.
+
+2. Why is Docker used?
+
+It provides portability, isolation, consistent environments and repeatable deployment.
+
+3. What is containerization?
+
+Containerization is the process of packaging an application and its dependencies into an isolated container.
+
+4. What is the difference between Docker and a virtual machine?
+
+Containers share the host operating system kernel, while virtual machines run separate guest operating systems.
+
+5. What is a Docker image?
+
+A read-only packaged template used to create containers.
+
+6. What is a Docker container?
+
+A running or stopped instance of a Docker image.
+
+7. Can multiple containers be created from one image?
+
+Yes. One image can create multiple independent container instances.
+
+8. What is Docker Engine?
+
+Docker Engine is the technology that builds and runs containers.
+
+9. What is Docker Hub?
+
+Docker Hub is a registry for storing and distributing Docker images.
+
+10. What is a Docker registry?
+
+A service that stores and distributes container images.
+Dockerfile and commands
+11. What is a Dockerfile?
+
+A text file containing instructions to build a Docker image.
+
+12. What is FROM?
+
+It specifies the base image.
+
+13. What is WORKDIR?
+
+It sets the working directory inside the image.
+
+14. What is COPY?
+
+It copies files from the build context into the image.
+
+15. What is RUN?
+
+It executes commands during image building.
+
+16. What is CMD?
+
+It specifies the default command when a container starts.
+
+17. What is ENTRYPOINT?
+
+It configures the main executable for the container.
+
+18. Difference between CMD and ENTRYPOINT?
+
+ENTRYPOINT defines the main executable, while CMD provides default arguments or a default command. Their behaviour can be combined.
+
+19. What does EXPOSE do?
+
+It documents the port the application is intended to use. It does not publish the port automatically.
+
+20. What does docker build do?
+
+It builds a Docker image from a Dockerfile and its build context.
+
+21. What does docker run do?
+
+It creates and starts a container from an image.
+
+22. What is port mapping?
+
+Port mapping connects a host machine port to a container port.
+
+23. What is docker ps?
+
+It lists running containers.
+
+24. Difference between docker ps and docker ps -a?
+
+docker ps shows running containers, while docker ps -a shows all containers, including stopped ones.
+Docker Compose and storage
+25. What is Docker Compose?
+
+It is a tool for defining and running multi-container applications.
+
+26. Why do we use Docker Compose?
+
+It simplifies managing services such as an application backend, database and other supporting services.
+
+27. What is a Docker volume?
+
+A volume provides persistent storage independent of a container's writable layer.
+
+28. Why do we need volumes for databases?
+
+Container replacement or removal should not cause the database's persistent data to disappear.
+
+29. What is container networking?
+
+It allows containers to communicate with each other and with external networks.
+
+30. What is .dockerignore?
+
+It excludes unnecessary files from the Docker build context.
+Production and practical questions
+31. How do you run a container in the background?
+
+Use docker run -d.
+
+32. How do you view container logs?
+
+Use docker logs container_name.
+
+33. How do you execute commands inside a running container?
+
+Use docker exec.
+
+34. How do you stop a container?
+
+Use docker stop.
+
+35. How do you remove a container?
+
+Use docker rm.
+
+36. How do you provide environment variables to a container?
+
+Use -e or --env-file with docker run, or the environment configuration in Compose.
+
+37. Why should secrets not be hardcoded in a Dockerfile?
+
+Because they can become part of image layers and may be exposed to anyone with access to the image.
+
+38. What is a multi-stage Docker build?
+
+It uses multiple build stages to keep build dependencies out of the final runtime image when they are not needed.
+
+39. Why might a FastAPI application not be accessible from outside its container?
+
+A common reason is that Uvicorn is listening only on 127.0.0.1 instead of 0.0.0.0, or the required port has not been published.
+
+40. How would you Dockerize a FastAPI application?
+
+I would:
+1. Create a Dockerfile.
+2. Choose a Python base image.
+3. Set the working directory.
+4. Install requirements.
+5. Copy application files.
+6. Configure the startup command.
+7. Build the image.
+8. Run the container with port mapping.
+16. Most important Docker commands – interview revision
+Command	Purpose
+docker pull python:3.11-slim	Download image
+docker images	List images
+docker build -t app .	Build image
+docker run -p 8000:8000 app	Run container
+docker ps	Show running containers
+docker ps -a	Show all containers
+docker stop app	Stop container
+docker start app	Start stopped container
+docker logs app	View logs
+docker exec -it app bash	Open shell inside container, if available
+docker rm app	Remove container
+docker rmi app	Remove image
+docker compose up -d	Start Compose services
+docker compose down	Stop and remove Compose containers and networks
