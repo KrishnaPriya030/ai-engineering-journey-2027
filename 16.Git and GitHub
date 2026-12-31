@@ -1,0 +1,546 @@
+
+
+# Git and GitHub – Interview Questions and Answers
+
+**Level:** Beginner to Intermediate  
+**Target roles:** Python Developer, AI Engineer, GenAI Engineer
+
+## Section 1: Git Fundamentals
+
+### 1. What is Git?
+
+Git is a distributed version control system used to track changes in source code over time.
+
+It allows developers to:
+- Track code changes.
+- Maintain project history.
+- Restore previous versions.
+- Collaborate with other developers.
+- Manage different development branches.
+
+### 2. What is version control?
+
+Version control is a system that records changes made to files over time.
+
+It helps developers maintain different versions of a project and identify what changed, when and by whom.
+
+### 3. What is GitHub?
+
+GitHub is a cloud-based platform for hosting Git repositories and collaborating on software projects.
+
+It provides:
+- Repository hosting.
+- Pull requests.
+- Issues.
+- Code reviews.
+- Project collaboration.
+
+### 4. What is the difference between Git and GitHub?
+
+| Git | GitHub |
+|---|---|
+| Version control system | Repository hosting platform |
+| Installed locally | Cloud-based service |
+| Tracks code changes | Hosts repositories |
+| Works offline | Requires internet for remote operations |
+
+### 5. What is a Git repository?
+
+A Git repository is a project directory whose changes are tracked by Git.
+
+It contains project files and the Git history stored in the hidden `.git` directory.
+
+### 6. What is a distributed version control system?
+
+A distributed version control system gives each developer a local copy of the repository, including its history.
+
+Git allows developers to work locally and synchronize changes with remote repositories.
+
+### 7. What is the difference between a local and remote repository?
+
+- Local repository: Stored on your computer.
+- Remote repository: Hosted on a platform such as GitHub.
+
+## Section 2: Git Workflow and Commands
+
+### 8. What does git init do?
+
+It initializes a new Git repository in the current directory.
+
+```bash
+git init
+```
+
+### 9. What does git add do?
+
+It stages changes for the next commit.
+
+```bash
+git add .
+```
+
+### 10. What does git commit do?
+
+It saves staged changes as a commit in the local repository.
+
+```bash
+git commit -m "Initial project setup"
+```
+
+### 11. What is the staging area?
+
+The staging area is an intermediate area where developers select changes that should be included in the next commit.
+
+### 12. What are the three main areas in Git?
+
+1. Working directory.
+2. Staging area.
+3. Local repository.
+
+### 13. What does git status do?
+
+It displays the current state of the working directory and staging area.
+
+```bash
+git status
+```
+
+### 14. What does git log do?
+
+It displays the commit history.
+
+```bash
+git log
+```
+
+For a compact history:
+
+```bash
+git log --oneline
+```
+
+### 15. What does git diff do?
+
+It displays differences between file versions or Git states.
+
+```bash
+git diff
+```
+
+By default, it shows unstaged changes.
+
+### 16. What is the difference between git add and git commit?
+
+- `git add` stages changes.
+- `git commit` saves staged changes in the local repository.
+
+### 17. What is a commit?
+
+A commit is a recorded snapshot of staged changes in the repository history.
+
+Each commit has a unique identifier and a commit message.
+
+### 18. Why are meaningful commit messages important?
+
+They help developers understand what changed and why the change was made.
+
+Example:
+
+```bash
+git commit -m "Add user authentication API"
+```
+
+## Section 3: Remote Repositories
+
+### 19. What is a remote repository?
+
+A remote repository is a version of the project hosted on another location, usually a Git hosting platform such as GitHub.
+
+### 20. What does git remote do?
+
+It manages connections to remote repositories.
+
+```bash
+git remote -v
+```
+
+Displays configured remote repository URLs.
+
+### 21. What does git clone do?
+
+It creates a local copy of an existing remote repository, including its Git history.
+
+```bash
+git clone https://github.com/username/project.git
+```
+
+### 22. What does git push do?
+
+It uploads local commits to a remote repository.
+
+```bash
+git push
+```
+
+### 23. What does git pull do?
+
+It fetches changes from a remote repository and integrates them into the current branch.
+
+```bash
+git pull
+```
+
+### 24. What is the difference between git fetch and git pull?
+
+- `git fetch` downloads remote updates without integrating them into the current branch.
+- `git pull` fetches and integrates those updates.
+
+### 25. What is the difference between git clone and git pull?
+
+- `git clone` creates a local copy of a remote repository.
+- `git pull` updates an existing local repository.
+
+### 26. What does git push -u origin main mean?
+
+It pushes the local `main` branch to the remote named `origin` and sets it as the upstream tracking branch.
+
+Future pushes and pulls can then usually use shorter commands.
+
+## Section 4: Branching and Merging
+
+### 27. What is a Git branch?
+
+A branch is an independent line of development within a Git repository.
+
+It allows developers to work on features without directly modifying the main development branch.
+
+### 28. Why do we use branches?
+
+Branches help developers:
+- Develop features independently.
+- Fix bugs safely.
+- Collaborate with teams.
+- Keep the main branch stable.
+
+### 29. How do you create a branch?
+
+```bash
+git branch feature/login
+```
+
+### 30. How do you switch branches?
+
+```bash
+git switch feature/login
+```
+
+### 31. How do you create and switch to a branch in one command?
+
+```bash
+git switch -c feature/login
+```
+
+### 32. What does git branch do?
+
+It lists local branches.
+
+```bash
+git branch
+```
+
+### 33. What is merging?
+
+Merging combines changes from one branch into another branch.
+
+Example:
+
+```bash
+git switch main
+git merge feature/login
+```
+
+### 34. What is a merge conflict?
+
+A merge conflict occurs when Git cannot automatically combine changes from different branches.
+
+Developers must manually resolve the conflicting sections.
+
+### 35. How do you resolve a merge conflict?
+
+1. Open the conflicting file.
+2. Identify the conflicting changes.
+3. Decide which changes to keep or combine.
+4. Remove conflict markers.
+5. Stage the resolved file.
+6. Complete the merge commit if required.
+
+```bash
+git add .
+git commit
+```
+
+## Section 5: Git Configuration and File Management
+
+### 36. What is git config?
+
+It manages Git configuration settings such as username, email and default preferences.
+
+```bash
+git config --global user.name "Your Name"
+
+git config --global user.email "your@email.com"
+```
+
+### 37. What is .gitignore?
+
+`.gitignore` specifies files and directories that Git should ignore when identifying untracked files.
+
+Example:
+
+```gitignore
+.env
+venv/
+__pycache__/
+*.pyc
+```
+
+### 38. Why should we use .gitignore in AI projects?
+
+AI projects may contain:
+- API keys.
+- Database credentials.
+- Virtual environments.
+- Large datasets.
+- Model files.
+- Temporary generated files.
+
+Ignoring unnecessary or sensitive files keeps repositories cleaner and safer.
+
+### 39. Does .gitignore remove files that are already tracked?
+
+No. `.gitignore` does not automatically untrack previously committed files.
+
+To stop tracking a file while keeping it locally:
+
+```bash
+git rm --cached .env
+```
+
+### 40. What is a README file?
+
+A README is the main documentation file of a repository.
+
+It explains the project's purpose, features, technologies, setup and execution instructions.
+
+### 41. What is the difference between public and private repositories?
+
+- Public repositories can be viewed by anyone.
+- Private repositories are accessible only to permitted users.
+
+### 42. What is a pull request?
+
+A pull request is a GitHub collaboration feature used to propose and review changes before merging them into another branch.
+
+## Section 6: Git and GitHub in Team Development
+
+### 43. How do multiple developers work on the same project?
+
+Developers can:
+1. Clone the repository.
+2. Create separate feature branches.
+3. Implement their features.
+4. Commit and push changes.
+5. Create pull requests.
+6. Review and merge changes.
+
+### 44. What is code review?
+
+Code review is the process of examining code changes to identify bugs, improve quality and ensure coding standards.
+
+### 45. What is the origin in Git?
+
+`origin` is the conventional default name for the remote repository created when cloning a repository.
+
+It is a remote name, not a special Git command or reserved repository.
+
+### 46. What happens when you push code to GitHub?
+
+Git transfers the required local commits to the configured remote repository, updating its branch when the push succeeds.
+
+### 47. What is a detached HEAD state?
+
+It occurs when HEAD points directly to a commit instead of pointing to a branch.
+
+Changes can still be made, but commits created in this state may not be retained by a branch unless you create one or otherwise preserve them.
+
+### 48. What is the difference between merge and rebase?
+
+- Merge combines branch histories and may create a merge commit.
+- Rebase replays commits onto another base commit, creating rewritten commit history.
+
+Avoid rebasing shared commits without coordinating with collaborators.
+
+## Section 7: Git Security and AI Projects
+
+### 49. Why should we never upload API keys to GitHub?
+
+API keys are credentials that may allow unauthorized access to external services.
+
+They should be stored in environment variables or a secure secret manager.
+
+### 50. How do you manage environment variables in Git projects?
+
+Use a `.env` file locally and add it to `.gitignore`.
+
+Provide a `.env.example` file containing placeholder values without real secrets.
+
+### 51. What should you do if an API key is accidentally pushed to GitHub?
+
+1. Revoke or rotate the exposed key immediately.
+2. Update the application with the new key.
+3. Remove the secret from the repository.
+4. Clean repository history if necessary.
+5. Review access logs for suspicious use.
+
+Deleting the key from the latest commit alone does not make an exposed credential safe.
+
+### 52. Why should we avoid uploading large ML models directly to GitHub?
+
+Large model files can make repositories difficult to clone and manage.
+
+Use suitable model or dataset hosting services, or Git LFS where appropriate.
+
+### 53. How would you manage Git in an AI project?
+
+I would:
+- Initialize a Git repository.
+- Maintain a meaningful `.gitignore`.
+- Commit changes regularly.
+- Use feature branches.
+- Push code to GitHub.
+- Document the project using README.
+- Protect API keys and credentials.
+
+## Section 8: Practical Coding and Command Questions
+
+### 54. How do you initialize and push a new project to GitHub?
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+
+git branch -M main
+
+git remote add origin https://github.com/username/project.git
+
+git push -u origin main
+```
+
+### 55. How do you check the current branch?
+
+```bash
+git branch --show-current
+```
+
+### 56. How do you delete a local branch?
+
+```bash
+git branch -d feature/login
+```
+
+The branch must already be merged for the safe `-d` operation.
+
+### 57. How do you rename a branch?
+
+```bash
+git branch -m new-name
+```
+
+### 58. How do you undo unstaged changes in a file?
+
+```bash
+git restore filename.py
+```
+
+This discards unstaged changes in that file. Be careful because the changes are lost.
+
+### 59. How do you unstage a file?
+
+```bash
+git restore --staged filename.py
+```
+
+It removes the file from staging but keeps its working-directory changes.
+
+### 60. How do you view remote repository details?
+
+```bash
+git remote -v
+```
+
+### 61. How do you create a new branch from the current branch and switch to it?
+
+```bash
+git switch -c feature/document-upload
+```
+
+### 62. How do you see the last commit?
+
+```bash
+git log -1
+```
+
+### 63. How do you add only one specific file?
+
+```bash
+git add main.py
+```
+
+### 64. How do you amend the previous commit?
+
+```bash
+git commit --amend
+```
+
+This modifies the previous commit. Avoid amending commits already shared with others unless coordinated.
+
+### 65. What is the purpose of git stash?
+
+`git stash` temporarily stores uncommitted changes so you can switch tasks or branches without committing them.
+
+Example:
+
+```bash
+git stash
+git stash pop
+```
+
+---
+
+## Final Interview Revision
+
+The most important commands to remember:
+
+| Command | Purpose |
+|---|---|
+| `git init` | Initialize repository |
+| `git clone` | Copy remote repository |
+| `git add` | Stage changes |
+| `git commit` | Save local changes |
+| `git status` | Check repository state |
+| `git log` | View commit history |
+| `git diff` | View changes |
+| `git push` | Upload commits |
+| `git pull` | Fetch and integrate changes |
+| `git fetch` | Download remote updates |
+| `git branch` | Manage branches |
+| `git switch` | Switch branches |
+| `git merge` | Combine branches |
+| `git stash` | Temporarily save uncommitted changes |
+| `git restore` | Restore file changes |
+
+**Interview priority:** Questions 1–5, 8–18, 21–25, 27–35, 37–42 and 49–54.
+
+Focus on explaining the Git workflow and demonstrating commands independently. Understanding the workflow is more valuable than memorising every command.
+
