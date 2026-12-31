@@ -1,0 +1,237 @@
+# Pandas Interview Questions and Answers
+
+### Basic questions
+
+**1. What is Pandas?**
+
+Pandas is a Python library used for data manipulation, cleaning, analysis and processing structured datasets.
+
+**2. What are the two main data structures in Pandas?**
+
+- Series: One-dimensional labelled data.
+- DataFrame: Two-dimensional tabular data with rows and columns.
+
+**3. What is the difference between Series and DataFrame?**
+
+A Series contains one-dimensional data, whereas a DataFrame contains data organised into rows and columns.
+
+**4. How do you import Pandas?**
+
+```python
+import pandas as pd
+```
+
+**5. How do you read a CSV file?**
+
+```python
+df = pd.read_csv("data.csv")
+```
+
+**6. How do you read an Excel file?**
+
+```python
+df = pd.read_excel("data.xlsx")
+```
+
+**7. How do you display the first and last five rows?**
+
+```python
+df.head()
+df.tail()
+```
+
+**8. What is the purpose of info()?**
+
+`info()` provides information about the DataFrame, including column names, data types and non-null counts.
+
+**9. What is the purpose of describe()?**
+
+`describe()` provides descriptive statistical information, such as count, mean, standard deviation, minimum and maximum for numerical columns by default.
+
+**10. How do you check the number of rows and columns?**
+
+```python
+df.shape
+```
+
+### Data selection and manipulation
+
+**11. What is the difference between loc and iloc?**
+
+`loc` selects data using labels, whereas `iloc` selects data using integer positions.
+
+```python
+df.loc[0, "Name"]
+df.iloc[0, 1]
+```
+
+**12. How do you select a particular column?**
+
+```python
+df["Name"]
+```
+
+**13. How do you select multiple columns?**
+
+```python
+df[["Name", "Age"]]
+```
+
+**14. How do you filter rows based on a condition?**
+
+```python
+df[df["Age"] > 25]
+```
+
+**15. How do you sort a DataFrame?**
+
+```python
+df.sort_values("Age", ascending=False)
+```
+
+**16. How do you check missing values?**
+
+```python
+df.isnull().sum()
+```
+
+**17. How do you handle missing values?**
+
+We can remove missing records using `dropna()` or replace missing values using `fillna()`.
+
+```python
+df.dropna()
+
+df["Age"] = df["Age"].fillna(
+    df["Age"].median()
+)
+```
+
+**18. When should you use mean, median and mode for missing values?**
+
+- Mean: Numerical data without significant outlier influence.
+- Median: Numerical data with outliers or skewness.
+- Mode: Categorical data.
+
+**19. How do you identify and remove duplicate records?**
+
+```python
+df.duplicated().sum()
+
+df.drop_duplicates(inplace=True)
+```
+
+**20. What is groupby() in Pandas?**
+
+`groupby()` groups records based on one or more columns and allows aggregation operations.
+
+```python
+df.groupby("Department")["Salary"].mean()
+```
+
+### Intermediate questions
+
+**21. What is the difference between merge() and concat()?**
+
+`merge()` combines DataFrames based on common columns or keys, similar to SQL joins. `concat()` combines DataFrames along rows or columns.
+
+**22. What are the different types of joins in Pandas?**
+
+- Inner join
+- Left join
+- Right join
+- Outer join
+
+**23. What is the difference between axis=0 and axis=1?**
+
+`axis=0` refers to the row axis, while `axis=1` refers to the column axis. In concatenation, axis 0 stacks rows and axis 1 places columns side by side.
+
+**24. How do you change the data type of a column?**
+
+```python
+df["Age"] = df["Age"].astype(int)
+```
+
+**25. How do you convert a column into datetime format?**
+
+```python
+df["Date"] = pd.to_datetime(df["Date"])
+```
+
+**26. How do you rename columns?**
+
+```python
+df.rename(
+    columns={"Name": "Student_Name"},
+    inplace=True
+)
+```
+
+**27. How do you remove a column?**
+
+```python
+df.drop("Age", axis=1, inplace=True)
+```
+
+**28. How do you export a DataFrame to CSV?**
+
+```python
+df.to_csv("output.csv", index=False)
+```
+
+**29. What is the difference between isnull() and notnull()?**
+
+`isnull()` identifies missing values, whereas `notnull()` identifies non-missing values.
+
+**30. What is inplace=True?**
+
+It applies an operation directly to the existing DataFrame instead of returning a separate modified DataFrame. Not every Pandas operation supports this parameter.
+
+### AI and ML-related questions
+
+**31. Why is Pandas used in machine learning?**
+
+Pandas is used to load datasets, explore data, clean missing values, remove duplicates, select features and prepare data before model training.
+
+**32. What is data cleaning?**
+
+Data cleaning is the process of identifying and correcting missing, duplicate, inconsistent or incorrect data.
+
+**33. What is feature selection?**
+
+Feature selection means selecting relevant input variables from a dataset to train a machine learning model.
+
+**34. Why do we inspect a dataset before training a model?**
+
+We inspect it to understand its structure, identify missing values, detect incorrect data types, find duplicates and understand the distribution of data.
+
+**35. What is the difference between numerical and categorical data?**
+
+Numerical data represents measurable quantities, such as age and salary. Categorical data represents groups or labels, such as gender, city or department.
+
+**36. What is encoding in machine learning?**
+
+Encoding converts categorical data into numerical representations so that machine learning algorithms can process it.
+
+**37. What is the difference between dropna() and fillna()?**
+
+`dropna()` removes rows or columns containing missing values. `fillna()` replaces missing values with specified values.
+
+**38. What is the difference between apply() and map()?**
+
+`apply()` can apply a function to a Series or DataFrame axis. `map()` is primarily used on a Series to transform individual values.
+
+**39. What is a DataFrame index?**
+
+An index identifies rows in a DataFrame. By default, Pandas creates a numerical index starting from zero.
+
+**40. Explain a typical Pandas workflow before machine learning.**
+
+1. Load the dataset.
+2. Inspect it using `head()`, `info()` and `describe()`.
+3. Identify missing values.
+4. Remove duplicates.
+5. Correct data types.
+6. Select relevant features.
+7. Prepare categorical and numerical columns for preprocessing.
+8. Pass the prepared data to the ML pipeline.
