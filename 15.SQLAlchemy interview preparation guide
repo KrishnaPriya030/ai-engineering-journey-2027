@@ -1,0 +1,873 @@
+
+
+# SQLAlchemy – Complete Interview Questions and Answers
+
+**Level:** Beginner to Intermediate  
+**Technology:** Python, SQLAlchemy 2.0, PostgreSQL, FastAPI
+
+## Section 1: SQLAlchemy Fundamentals
+
+### 1. What is SQLAlchemy?
+
+SQLAlchemy is a Python SQL toolkit and Object Relational Mapper (ORM). It allows Python applications to communicate with relational databases such as PostgreSQL, MySQL and SQLite.
+
+It provides:
+- Database connectivity.
+- SQL query execution.
+- Object-relational mapping.
+- Transaction management.
+- Database session management.
+
+### 2. What is ORM?
+
+ORM stands for Object Relational Mapping.
+
+It is a technique that maps Python classes and objects to relational database tables and records.
+
+For example:
+- Python class → Database table.
+- Python object → Database row.
+- Class attribute → Database column.
+
+### 3. Why do we use SQLAlchemy?
+
+We use SQLAlchemy because:
+- It reduces repetitive SQL code.
+- It allows database operations using Python objects.
+- It supports multiple relational databases.
+- It provides transaction management.
+- It integrates with FastAPI.
+- It supports relationships between database tables.
+
+### 4. What is the difference between SQL and SQLAlchemy?
+
+| SQL | SQLAlchemy ORM |
+|---|---|
+| Database query language | Python database toolkit and ORM |
+| Uses SQL statements | Uses Python classes and objects |
+| Directly expresses queries | ORM translates operations into SQL |
+| Database-specific syntax can vary | Provides a common ORM interface |
+
+### 5. What are the main components of SQLAlchemy?
+
+The important components are:
+
+1. Engine – Manages database connectivity.
+2. Connection – Communicates with the database.
+3. ORM Model – Represents a database table.
+4. Session – Manages ORM operations and transactions.
+5. Declarative Base – Base class for ORM models.
+6. Session Factory – Creates database sessions.
+
+### 6. What is the difference between SQLAlchemy Core and ORM?
+
+**SQLAlchemy Core:**
+- Provides lower-level SQL expression tools.
+- Works directly with tables and SQL expressions.
+- Gives more control over query construction.
+
+**SQLAlchemy ORM:**
+- Maps database tables to Python classes.
+- Allows operations using Python objects.
+- Supports relationships between mapped objects.
+
+### 7. Which SQLAlchemy version are we using?
+
+We are using SQLAlchemy 2.0 style.
+
+It uses modern features such as:
+- `DeclarativeBase`
+- `Mapped`
+- `mapped_column()`
+- `select()`
+- `Session.scalars()`
+
+---
+
+## Section 2: Database Engine and Connection
+
+### 8. What is an Engine in SQLAlchemy?
+
+An Engine is the central component responsible for database connectivity.
+
+It manages connections and connection pooling.
+
+Example:
+
+```python
+from sqlalchemy import create_engine
+
+engine = create_engine(
+    DATABASE_URL,
+    echo=True
+)
+```
+
+### 9. What does create_engine() do?
+
+It creates an SQLAlchemy Engine using the supplied database URL.
+
+It also configures connection management and pooling.
+
+### 10. What is a database connection URL?
+
+It specifies the information needed to connect to a database.
+
+Example:
+
+```text
+postgresql+psycopg://username:password@localhost:5432/document_db
+```
+
+It contains:
+- Database type.
+- Driver.
+- Username.
+- Password.
+- Host.
+- Port.
+- Database name.
+
+### 11. What is connection pooling?
+
+Connection pooling is a technique that reuses database connections instead of creating a completely new connection for every operation.
+
+Benefits:
+- Reduces connection creation overhead.
+- Improves performance.
+- Manages database connections efficiently.
+
+### 12. What is echo=True?
+
+It enables SQL statement logging.
+
+```python
+engine = create_engine(
+    DATABASE_URL,
+    echo=True
+)
+```
+
+It is useful for development and debugging. Avoid verbose SQL logging in production unless appropriately configured.
+
+---
+
+## Section 3: ORM Models
+
+### 13. What is an ORM model?
+
+An ORM model is a Python class mapped to a database table.
+
+Example:
+
+```python
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(100)
+    )
+```
+
+This represents a `users` table.
+
+### 14. What is DeclarativeBase?
+
+DeclarativeBase is the base class used to define SQLAlchemy ORM models.
+
+Example:
+
+```python
+from sqlalchemy.orm import DeclarativeBase
+
+class Base(DeclarativeBase):
+    pass
+```
+
+All our ORM model classes inherit from this Base class.
+
+### 15. What is __tablename__?
+
+It specifies the database table name associated with an ORM model.
+
+```python
+class User(Base):
+    __tablename__ = "users"
+```
+
+### 16. What is mapped_column()?
+
+`mapped_column()` defines a mapped database column and its properties.
+
+Example:
+
+```python
+email: Mapped[str] = mapped_column(
+    String(150),
+    unique=True,
+    nullable=False
+)
+```
+
+### 17. What is the difference between Mapped and mapped_column?
+
+- `Mapped` provides the Python type annotation for a mapped attribute.
+- `mapped_column()` configures the actual database column.
+
+### 18. What are primary keys and unique constraints?
+
+**Primary key:**
+- Uniquely identifies each record.
+- Cannot contain NULL.
+- A table has one primary-key constraint, which may contain multiple columns.
+
+**Unique constraint:**
+- Ensures values are unique within a column or group of columns.
+- A table can have multiple unique constraints.
+
+### 19. What does nullable=False mean?
+
+It prevents the column from accepting NULL values.
+
+### 20. What is create_all()?
+
+It creates database tables for mapped models whose tables do not already exist.
+
+```python
+Base.metadata.create_all(bind=engine)
+```
+
+It does not automatically update existing table structures. For schema changes, use Alembic migrations.
+
+---
+
+## Section 4: Sessions and Session Management
+
+### 21. What is a SQLAlchemy Session?
+
+A Session is the primary interface for interacting with the database through ORM objects.
+
+It manages:
+- Database operations.
+- Object states.
+- Pending changes.
+- Transactions.
+
+### 22. What is sessionmaker()?
+
+`sessionmaker()` creates a factory that produces SQLAlchemy Session instances.
+
+Example:
+
+```python
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    autocommit=False
+)
+```
+
+### 23. What is the difference between Engine and Session?
+
+| Engine | Session |
+|---|---|
+| Manages database connectivity | Manages ORM operations |
+| Handles connection pooling | Tracks ORM objects |
+| Used to create connections | Used to query and modify records |
+| Usually application-wide | Usually scoped to a unit of work or request |
+
+### 24. Why should we close a database session?
+
+We should close sessions to release resources and return connections to the connection pool when appropriate.
+
+```python
+db = SessionLocal()
+
+try:
+    user = db.get(User, 1)
+finally:
+    db.close()
+```
+
+### 25. What is autoflush?
+
+Autoflush controls whether pending ORM changes are flushed to the database before certain queries or operations.
+
+It does not mean changes are permanently committed.
+
+### 26. What is the difference between flush() and commit()?
+
+**flush():**
+- Sends pending changes to the database within the current transaction.
+- Does not commit the transaction.
+
+**commit():**
+- Commits the current transaction.
+- Makes the changes permanent according to the database's transaction guarantees.
+
+### 27. What are the different ORM object states?
+
+The important SQLAlchemy ORM object states are:
+
+1. Transient – Created in Python but not associated with a session.
+2. Pending – Added to a session but not yet flushed.
+3. Persistent – Associated with a session and represented in the database.
+4. Deleted – Marked for deletion within a session.
+5. Detached – Previously associated with a session but no longer attached.
+
+---
+
+## Section 5: CRUD Operations
+
+### 28. What does CRUD mean?
+
+CRUD stands for:
+
+- Create.
+- Read.
+- Update.
+- Delete.
+
+These are the four fundamental database operations.
+
+### 29. How do you insert a record using SQLAlchemy?
+
+```python
+user = User(
+    name="Krishna",
+    email="krishna@example.com"
+)
+
+db.add(user)
+db.commit()
+db.refresh(user)
+```
+
+Explanation:
+- `add()` adds the object to the session.
+- `commit()` saves the transaction.
+- `refresh()` reloads database-generated or updated values.
+
+### 30. How do you retrieve a record by primary key?
+
+```python
+user = db.get(User, 1)
+```
+
+It returns the matching ORM object or `None` if the record does not exist.
+
+### 31. How do you retrieve all users?
+
+```python
+from sqlalchemy import select
+
+users = db.scalars(
+    select(User)
+).all()
+```
+
+### 32. How do you retrieve a user using an email address?
+
+```python
+statement = select(User).where(
+    User.email == "krishna@example.com"
+)
+
+user = db.scalars(statement).first()
+```
+
+### 33. How do you update a record?
+
+```python
+user = db.get(User, 1)
+
+if user:
+    user.name = "Krishna Priya"
+    db.commit()
+    db.refresh(user)
+```
+
+SQLAlchemy tracks the changed attribute and generates the corresponding UPDATE statement.
+
+### 34. How do you delete a record?
+
+```python
+user = db.get(User, 1)
+
+if user:
+    db.delete(user)
+    db.commit()
+```
+
+### 35. What is the difference between db.get() and select()?
+
+- `db.get()` retrieves an ORM object using its primary key.
+- `select()` constructs a SQL query that can filter, sort and retrieve records using different conditions.
+
+---
+
+## Section 6: Foreign Keys and Relationships
+
+### 36. What is a Foreign Key?
+
+A foreign key is a database constraint that references a key in another table.
+
+It establishes a relationship between tables and helps maintain referential integrity.
+
+### 37. What is relationship() in SQLAlchemy?
+
+`relationship()` defines an ORM-level relationship between mapped classes.
+
+It allows us to navigate related objects through Python attributes.
+
+### 38. What is back_populates?
+
+`back_populates` connects two sides of a bidirectional ORM relationship.
+
+Example:
+
+```python
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    documents: Mapped[list["Document"]] = relationship(
+        back_populates="owner"
+    )
+
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id")
+    )
+
+    owner: Mapped["User"] = relationship(
+        back_populates="documents"
+    )
+```
+
+### 39. What is a one-to-many relationship?
+
+One record in a table can be associated with multiple records in another table.
+
+Example: One user can upload multiple documents.
+
+### 40. What is a many-to-one relationship?
+
+Multiple records in one table can reference the same record in another table.
+
+Example: Multiple documents can belong to one user.
+
+### 41. What is a one-to-one relationship?
+
+One record in one table is associated with one record in another table.
+
+Example: One user has one profile.
+
+It is commonly implemented using a foreign key with a unique constraint.
+
+### 42. What is a many-to-many relationship?
+
+Multiple records in one table can be associated with multiple records in another table.
+
+Example: Students can enroll in multiple courses, and each course can have multiple students.
+
+It is commonly implemented using an association table.
+
+### 43. What is the difference between ForeignKey and relationship()?
+
+| ForeignKey | relationship() |
+|---|---|
+| Database-level constraint | ORM-level relationship |
+| Maintains referential integrity | Enables object navigation |
+| References another table's key | Connects mapped Python classes |
+
+---
+
+## Section 7: Transactions and Error Handling
+
+### 44. What is a database transaction?
+
+A transaction is a logical unit of database operations that is committed or rolled back as a unit.
+
+### 45. What is commit()?
+
+It commits the current transaction and permanently saves its changes.
+
+### 46. What is rollback()?
+
+It reverses changes made in the current uncommitted transaction.
+
+```python
+try:
+    db.add(user)
+    db.commit()
+
+except Exception:
+    db.rollback()
+    raise
+```
+
+### 47. Why is rollback important?
+
+If a database operation fails, rollback prevents the failed transaction from remaining in an unusable or partially modified state.
+
+### 48. What are ACID properties?
+
+ACID stands for:
+
+- Atomicity – All operations succeed or none do.
+- Consistency – Database constraints and rules remain valid.
+- Isolation – Concurrent transactions are isolated according to their isolation level.
+- Durability – Committed changes persist.
+
+### 49. What is the difference between commit and rollback?
+
+| Commit | Rollback |
+|---|---|
+| Saves the transaction | Cancels uncommitted changes |
+| Ends the current transaction | Ends the failed or unwanted transaction |
+| Used after successful operations | Used after errors or when cancelling work |
+
+### 50. How do you manage transactions using a context manager?
+
+```python
+with SessionLocal.begin() as db:
+    user = User(
+        name="Krishna",
+        email="krishna@example.com"
+    )
+
+    db.add(user)
+```
+
+On successful completion, the transaction commits. If an exception occurs, it rolls back. The session is closed when the context exits.
+
+---
+
+## Section 8: SQLAlchemy with FastAPI
+
+### 51. Why do we use SQLAlchemy with FastAPI?
+
+FastAPI handles HTTP requests and responses, while SQLAlchemy handles database operations.
+
+Together they allow us to build database-backed REST APIs.
+
+### 52. What is dependency injection in FastAPI?
+
+Dependency injection is a mechanism through which FastAPI provides required resources or services to endpoint functions.
+
+For database integration, it provides a database session.
+
+### 53. What is Depends()?
+
+`Depends()` declares a dependency that FastAPI should resolve before calling an endpoint.
+
+Example:
+
+```python
+db: Session = Depends(get_db)
+```
+
+### 54. Why do we use yield in get_db()?
+
+`yield` allows the dependency to provide a database session to the endpoint and execute cleanup code after request processing.
+
+Example:
+
+```python
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
+```
+
+### 55. What is the lifecycle of a database session in FastAPI?
+
+1. An HTTP request arrives.
+2. FastAPI resolves the database dependency.
+3. A session is created.
+4. The session is injected into the endpoint.
+5. The endpoint performs database operations.
+6. The dependency cleanup closes the session.
+
+### 56. What is the difference between a Pydantic model and a SQLAlchemy model?
+
+| Pydantic model | SQLAlchemy model |
+|---|---|
+| Validates API data | Represents database tables |
+| Defines request/response schemas | Defines database columns |
+| Handles serialization and validation | Handles ORM persistence |
+| Used at the API boundary | Used for database operations |
+
+### 57. Why use response_model in FastAPI?
+
+`response_model` defines and validates the response structure.
+
+It helps:
+- Control returned fields.
+- Validate output data.
+- Generate API documentation.
+- Separate internal database structures from public API responses.
+
+### 58. What is ConfigDict(from_attributes=True)?
+
+It allows Pydantic to validate a response model using object attributes, including attributes from SQLAlchemy ORM objects.
+
+Example:
+
+```python
+from pydantic import BaseModel, ConfigDict
+
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    email: str
+
+    model_config = ConfigDict(
+        from_attributes=True
+    )
+```
+
+### 59. How do you handle a missing database record in FastAPI?
+
+Use `HTTPException`.
+
+```python
+from fastapi import HTTPException
+
+user = db.get(User, user_id)
+
+if user is None:
+    raise HTTPException(
+        status_code=404,
+        detail="User not found"
+    )
+```
+
+### 60. Why should we avoid creating a new database session manually inside every API endpoint?
+
+A shared dependency such as `get_db()` provides consistent session lifecycle management, ensures cleanup and avoids repeating session-creation logic.
+
+---
+
+## Section 9: Practical and Scenario-Based Questions
+
+### 61. How would you design a database for a document management application?
+
+I would create at least two tables:
+
+**Users**
+- id
+- name
+- email
+- password_hash
+
+**Documents**
+- id
+- filename
+- file_path
+- user_id
+- created_at
+
+The `user_id` in the documents table would reference the users table through a foreign key.
+
+### 62. How would you retrieve all documents belonging to a particular user?
+
+Using the ORM relationship:
+
+```python
+user = db.get(User, user_id)
+
+if user:
+    documents = user.documents
+```
+
+Alternatively, use an explicit filtered query:
+
+```python
+documents = db.scalars(
+    select(Document).where(
+        Document.user_id == user_id
+    )
+).all()
+```
+
+### 63. What happens if you forget to call commit()?
+
+Changes may remain pending in the session and will not be committed as a completed transaction. They can be rolled back when the transaction or session is closed.
+
+### 64. What happens if you forget to call rollback() after a database error?
+
+The session may remain in a failed transaction state. Further operations can fail until the transaction is rolled back.
+
+### 65. What happens if you forget to close a database session?
+
+Database resources may remain occupied longer than necessary, potentially exhausting available connections under load.
+
+### 66. How do you protect database credentials?
+
+Store database credentials in environment variables or a secret-management system.
+
+Do not hardcode production passwords or commit `.env` files containing secrets to GitHub.
+
+### 67. What is Alembic?
+
+Alembic is a database migration tool commonly used with SQLAlchemy.
+
+It manages database schema changes over time, such as:
+- Adding columns.
+- Removing columns.
+- Changing column types.
+- Creating or dropping tables.
+
+### 68. What is the difference between create_all() and Alembic?
+
+`create_all()` creates missing tables based on metadata.
+
+Alembic manages versioned database schema changes and migrations. It is the preferred approach for evolving production database schemas.
+
+### 69. What is lazy loading?
+
+Lazy loading means related data is loaded when the relationship attribute is accessed, rather than automatically loading all related records with the original query.
+
+### 70. What is the N+1 query problem?
+
+The N+1 query problem occurs when an initial query retrieves multiple records and accessing a relationship for each record triggers additional queries.
+
+For example, retrieving 100 users and then accessing each user's documents may result in many additional queries.
+
+SQLAlchemy offers eager-loading strategies such as `selectinload()` and `joinedload()` to help address this.
+
+---
+
+## Section 10: Important Coding Questions
+
+### 71. Write code to create a database session.
+
+```python
+db = SessionLocal()
+
+try:
+    print("Session created")
+finally:
+    db.close()
+```
+
+### 72. Write code to retrieve a user by ID.
+
+```python
+user = db.get(User, 1)
+
+if user:
+    print(user.name)
+else:
+    print("User not found")
+```
+
+### 73. Write code to retrieve users whose names are Krishna.
+
+```python
+users = db.scalars(
+    select(User).where(
+        User.name == "Krishna"
+    )
+).all()
+```
+
+### 74. Write code to insert multiple users.
+
+```python
+users = [
+    User(name="Asha", email="asha@example.com"),
+    User(name="Anu", email="anu@example.com")
+]
+
+db.add_all(users)
+db.commit()
+```
+
+### 75. Write code to count all users.
+
+```python
+from sqlalchemy import func, select
+
+count = db.scalar(
+    select(func.count()).select_from(User)
+)
+```
+
+### 76. Write code to update a user's email.
+
+```python
+user = db.get(User, 1)
+
+if user:
+    user.email = "newemail@example.com"
+    db.commit()
+```
+
+### 77. Write code to delete all documents belonging to a user using an explicit SQLAlchemy statement.
+
+```python
+from sqlalchemy import delete
+
+statement = delete(Document).where(
+    Document.user_id == 1
+)
+
+db.execute(statement)
+db.commit()
+```
+
+### 78. Write a basic FastAPI endpoint to retrieve all users.
+
+```python
+@app.get("/users", response_model=list[UserResponse])
+def get_users(db: Session = Depends(get_db)):
+    users = db.scalars(
+        select(User)
+    ).all()
+
+    return users
+```
+
+---
+
+## Final Revision: Most Important Concepts
+
+| Concept | Remember |
+|---|---|
+| SQLAlchemy | Python SQL toolkit and ORM |
+| Engine | Database connectivity |
+| SessionLocal | Session factory |
+| Session | ORM operations and transactions |
+| DeclarativeBase | Base for ORM models |
+| mapped_column() | Defines database columns |
+| ForeignKey | Connects database tables |
+| relationship() | Connects ORM objects |
+| back_populates | Connects both relationship directions |
+| add() | Adds an object to a session |
+| get() | Retrieves by primary key |
+| select() | Builds a query |
+| commit() | Commits transaction |
+| rollback() | Cancels uncommitted changes |
+| Depends() | FastAPI dependency injection |
+| yield | Provides resource and enables cleanup |
+| Pydantic | API validation and serialization |
+| Alembic | Database migrations |
+
+**Interview preparation advice:** Prioritise Questions 1–6, 8–10, 13–18, 21–35, 36–50 and 51–60. Practise the CRUD code independently. These are the core concepts you should be able to explain and implement in a fresher interview.
+
