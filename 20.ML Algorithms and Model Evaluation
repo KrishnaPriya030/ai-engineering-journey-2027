@@ -1,0 +1,319 @@
+
+
+# Topic 7: Essential Machine Learning Algorithms
+
+### Linear Regression
+
+**1. What is Linear Regression?**
+
+Linear Regression is a supervised learning algorithm used to predict continuous numerical values by modelling a linear relationship between input features and the target variable.
+
+**2. What is the equation of Linear Regression?**
+
+For one feature:
+
+y = mx + c
+
+For multiple features:
+
+y = b₀ + b₁x₁ + b₂x₂ + ... + bₙxₙ
+
+**3. What is the cost function used in Linear Regression?**
+
+Mean Squared Error (MSE) is commonly used. It calculates the average squared difference between actual and predicted values.
+
+**4. What are the assumptions of Linear Regression?**
+
+- Linear relationship between features and target.
+- Independent errors.
+- Constant variance of errors (homoscedasticity).
+- No severe multicollinearity.
+- Normally distributed residuals for certain statistical inference procedures.
+
+### Logistic Regression
+
+**5. What is Logistic Regression?**
+
+Logistic Regression is a supervised classification algorithm that estimates the probability of an observation belonging to a particular class.
+
+**6. Why is it called Logistic Regression if it is used for classification?**
+
+It uses a regression-based mathematical formulation to estimate probabilities, which are then converted into class predictions.
+
+**7. What is the sigmoid function?**
+
+The sigmoid function converts a numerical input into a probability between 0 and 1.
+
+σ(z) = 1 / (1 + e⁻ᶻ)
+
+**8. What is the default classification threshold in Logistic Regression?**
+
+The commonly used default threshold is 0.5. Predictions at or above this threshold are classified as positive in binary classification.
+
+**9. What is the difference between Linear and Logistic Regression?**
+
+Linear Regression predicts continuous values, while Logistic Regression predicts class probabilities for classification.
+
+### Decision Tree and Random Forest
+
+**10. What is a Decision Tree?**
+
+A Decision Tree is a supervised learning algorithm that makes predictions by repeatedly splitting data based on feature conditions.
+
+**11. What are Gini Impurity and Entropy?**
+
+Both measure the impurity of a dataset.
+
+- Gini Impurity measures the probability of incorrectly classifying a randomly selected sample.
+- Entropy measures the uncertainty or disorder in a dataset.
+
+**12. What is Information Gain?**
+
+Information Gain measures the reduction in entropy achieved by splitting a dataset using a particular feature.
+
+**13. What is overfitting in a Decision Tree?**
+
+Overfitting occurs when a tree learns training data too closely, including noise, and performs poorly on unseen data.
+
+**14. How can you prevent overfitting in a Decision Tree?**
+
+- Limit maximum depth.
+- Set minimum samples per split.
+- Set minimum samples per leaf.
+- Use pruning.
+- Evaluate using cross-validation.
+
+**15. What is Random Forest?**
+
+Random Forest is an ensemble learning algorithm that combines multiple Decision Trees to improve prediction performance.
+
+**16. How does Random Forest make predictions?**
+
+For classification, it generally uses majority voting. For regression, it generally averages predictions from individual trees.
+
+**17. What is bagging?**
+
+Bagging, or Bootstrap Aggregating, trains multiple models on bootstrap samples and combines their predictions to reduce variance.
+
+**18. What is the difference between Decision Tree and Random Forest?**
+
+A Decision Tree uses one tree. Random Forest combines multiple trees and generally provides better generalisation.
+
+### SVM and KNN
+
+**19. What is Support Vector Machine?**
+
+SVM is a supervised learning algorithm that finds a decision boundary that maximises the margin between different classes.
+
+**20. What are support vectors?**
+
+Support vectors are the data points closest to the decision boundary. They influence the position of the separating hyperplane.
+
+**21. What is the kernel trick in SVM?**
+
+The kernel trick allows SVM to model nonlinear decision boundaries by computing relationships corresponding to higher-dimensional feature spaces without explicitly transforming every data point.
+
+**22. Name common SVM kernels.**
+
+- Linear
+- Polynomial
+- RBF
+- Sigmoid
+
+**23. What is K-Nearest Neighbors?**
+
+KNN is a supervised learning algorithm that predicts a new data point based on the labels or values of its nearest neighbours.
+
+**24. Why is KNN called a lazy learning algorithm?**
+
+Because it does not build a conventional explicit model during training. It stores training data and performs much of its computation during prediction.
+
+**25. What happens if the value of K is too small or too large?**
+
+A very small K can make the model sensitive to noise. A very large K can oversmooth decision boundaries and cause underfitting.
+
+**26. Why is feature scaling important for KNN and SVM?**
+
+Both can be sensitive to feature magnitudes. Scaling prevents features with larger numerical ranges from disproportionately influencing distance or margin calculations.
+
+### Clustering and Dimensionality Reduction
+
+**27. What is K-Means Clustering?**
+
+K-Means is an unsupervised learning algorithm that divides data into K clusters based on similarity to cluster centroids.
+
+**28. How does K-Means work?**
+
+1. Choose K centroids.
+2. Assign each data point to its nearest centroid.
+3. Recalculate centroids.
+4. Repeat until the assignments or centroids stabilise.
+
+**29. What is the Elbow Method?**
+
+The Elbow Method helps select a suitable K by plotting the within-cluster sum of squares against different K values and identifying a point where improvement begins to slow.
+
+**30. What is the difference between KNN and K-Means?**
+
+KNN is supervised and uses labelled examples for prediction. K-Means is unsupervised and groups unlabelled data into clusters.
+
+**31. What is Hierarchical Clustering?**
+
+Hierarchical Clustering groups data into a hierarchy of clusters, often represented using a dendrogram.
+
+**32. What is the difference between agglomerative and divisive clustering?**
+
+Agglomerative clustering starts with individual data points and merges clusters. Divisive clustering starts with one cluster and repeatedly splits it.
+
+**33. What is PCA?**
+
+Principal Component Analysis is an unsupervised dimensionality reduction technique that transforms original features into fewer components while retaining as much variance as possible.
+
+**34. What is the difference between PCA and feature selection?**
+
+Feature selection chooses a subset of existing features. PCA creates new features called principal components from combinations of original features.
+
+---
+
+# Topic 8: Model Evaluation
+
+### Confusion Matrix and Classification Metrics
+
+**35. What is a confusion matrix?**
+
+A confusion matrix evaluates classification performance by comparing actual and predicted classes. It contains True Positive, True Negative, False Positive and False Negative values.
+
+**36. What is accuracy?**
+
+Accuracy measures the proportion of all predictions that are correct.
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+**37. What is precision?**
+
+Precision measures the proportion of predicted positive cases that are actually positive.
+
+Precision = TP / (TP + FP)
+
+**38. What is recall?**
+
+Recall measures the proportion of actual positive cases correctly identified by the model.
+
+Recall = TP / (TP + FN)
+
+**39. What is F1-score?**
+
+F1-score is the harmonic mean of precision and recall.
+
+F1 = 2 × (Precision × Recall) / (Precision + Recall)
+
+**40. What is the difference between precision and recall?**
+
+Precision focuses on reducing false positives. Recall focuses on reducing false negatives.
+
+**41. When is precision more important than recall?**
+
+When false positives are costly, such as incorrectly marking legitimate emails as spam.
+
+**42. When is recall more important than precision?**
+
+When missing a positive case is costly, such as failing to identify a potentially serious disease.
+
+**43. What is ROC-AUC?**
+
+ROC-AUC measures how well a classification model distinguishes positive and negative classes across different classification thresholds.
+
+**44. What is the difference between ROC and AUC?**
+
+ROC is a curve plotting True Positive Rate against False Positive Rate at different thresholds. AUC is the area under that curve.
+
+### Regression Metrics
+
+**45. What is MAE?**
+
+Mean Absolute Error calculates the average absolute difference between actual and predicted values.
+
+**46. What is MSE?**
+
+Mean Squared Error calculates the average squared difference between actual and predicted values. It penalises large errors more heavily.
+
+**47. What is RMSE?**
+
+Root Mean Squared Error is the square root of MSE. It expresses prediction error in the same units as the target variable.
+
+**48. What is the difference between MAE and RMSE?**
+
+MAE treats absolute errors proportionally. RMSE penalises larger errors more heavily due to squaring.
+
+### Cross-Validation and Hyperparameter Tuning
+
+**49. What is cross-validation?**
+
+Cross-validation evaluates a model across multiple train-validation splits to obtain a more reliable estimate of its performance.
+
+**50. Explain K-Fold Cross-Validation.**
+
+The dataset is divided into K folds. The model is trained on K−1 folds and validated on the remaining fold. This process repeats K times.
+
+**51. What is the difference between parameters and hyperparameters?**
+
+Parameters are learned from training data. Hyperparameters are configuration values selected before or during model training.
+
+**52. What is hyperparameter tuning?**
+
+Hyperparameter tuning searches for suitable model configuration values to improve performance.
+
+**53. What is GridSearchCV?**
+
+GridSearchCV evaluates all specified combinations of hyperparameters using cross-validation.
+
+**54. What is RandomizedSearchCV?**
+
+RandomizedSearchCV evaluates a selected number of randomly sampled hyperparameter combinations.
+
+**55. What is the difference between GridSearchCV and RandomizedSearchCV?**
+
+GridSearchCV tests every specified combination, while RandomizedSearchCV tests a limited number of randomly selected combinations.
+
+### Practical and Scenario-Based Questions
+
+**56. Why can accuracy be misleading for imbalanced datasets?**
+
+A model can predict the majority class most of the time and achieve high accuracy while failing to identify minority-class examples.
+
+**57. How do you handle an imbalanced dataset?**
+
+Possible approaches include oversampling, undersampling, SMOTE, class weights and stratified splitting. The choice depends on the dataset and evaluation objective.
+
+**58. What is a classification threshold?**
+
+A threshold converts predicted probabilities into class labels. Changing it affects the balance between precision and recall.
+
+**59. What is data leakage?**
+
+Data leakage occurs when information unavailable at prediction time improperly influences model training or evaluation, resulting in overly optimistic performance.
+
+**60. What is stratified sampling?**
+
+Stratified sampling preserves the approximate class proportions when creating dataset splits.
+
+**61. What is the difference between training and test data?**
+
+Training data is used to learn model parameters. Test data is held back to evaluate final generalisation performance.
+
+**62. Why should we not repeatedly tune a model using the test dataset?**
+
+Repeatedly using test results to make model decisions indirectly exposes the model development process to test information and makes the final evaluation unreliable.
+
+**63. What is the difference between underfitting and overfitting?**
+
+Underfitting occurs when a model is too simple to learn the underlying patterns. Overfitting occurs when it learns training data too closely, including noise.
+
+**64. How would you choose an evaluation metric for a classification problem?**
+
+I would consider class balance and the cost of false positives and false negatives. I would then select metrics such as precision, recall, F1-score or ROC-AUC accordingly.
+
+**65. How would you evaluate a fraud detection model?**
+
+I would examine the confusion matrix, precision, recall, F1-score and possibly PR-AUC, along with the business cost of missed fraud and false alarms. Accuracy alone would not be sufficient.
+
