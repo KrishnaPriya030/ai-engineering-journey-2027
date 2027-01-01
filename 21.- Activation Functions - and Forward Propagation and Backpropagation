@@ -1,0 +1,242 @@
+
+
+# Phase 4 – Deep Learning Interview Preparation
+
+## Topic 3: Activation Functions
+
+### Basic Concepts
+
+**1. What is an activation function?**
+
+An activation function is a mathematical function applied to a neuron's weighted sum to produce its output. It introduces non-linearity into a neural network.
+
+**2. Why are activation functions important in neural networks?**
+
+They allow neural networks to learn complex nonlinear relationships. Without nonlinear activation functions, multiple linear layers would behave like a single linear transformation.
+
+**3. What are the commonly used activation functions?**
+
+- Sigmoid
+- Tanh
+- ReLU
+- Leaky ReLU
+- Softmax
+
+**4. What is the Sigmoid activation function?**
+
+Sigmoid converts an input into a value between 0 and 1.
+
+Formula:
+
+σ(x) = 1 / (1 + e⁻ˣ)
+
+It is commonly used in binary classification output layers.
+
+**5. What is the output range of Sigmoid?**
+
+Its output is strictly between 0 and 1.
+
+**6. What are the advantages of Sigmoid?**
+
+- Smooth and differentiable.
+- Produces probability-like outputs.
+- Useful for binary classification output layers.
+
+**7. What are the disadvantages of Sigmoid?**
+
+- Suffers from vanishing gradients for large positive or negative inputs.
+- Output is not zero-centred.
+- Can slow down training in deep networks.
+
+**8. What is the Tanh activation function?**
+
+Tanh transforms input values into a range between -1 and +1.
+
+**9. What is the difference between Sigmoid and Tanh?**
+
+Sigmoid produces values between 0 and 1, while Tanh produces values between -1 and +1. Tanh is zero-centred.
+
+**10. What is ReLU?**
+
+ReLU stands for Rectified Linear Unit. It returns zero for negative inputs and returns the input itself for positive inputs.
+
+Formula:
+
+ReLU(x) = max(0, x)
+
+**11. Why is ReLU widely used in hidden layers?**
+
+It is computationally simple and helps reduce the vanishing gradient problem for positive inputs.
+
+**12. What is the dying ReLU problem?**
+
+It occurs when a ReLU neuron repeatedly produces zero output and receives zero gradients, causing it to stop learning.
+
+**13. What is Leaky ReLU?**
+
+Leaky ReLU is a variation of ReLU that allows a small negative output for negative inputs instead of returning zero.
+
+**14. What is Softmax?**
+
+Softmax converts a vector of scores into a probability distribution where all output probabilities sum to 1.
+
+**15. When is Softmax used?**
+
+It is commonly used in the output layer of multiclass classification models to produce class probabilities.
+
+**16. What is the difference between Sigmoid and Softmax?**
+
+Sigmoid independently produces a probability for each output and is commonly used for binary classification or multilabel classification. Softmax produces a probability distribution across mutually exclusive classes.
+
+**17. What is the vanishing gradient problem?**
+
+It occurs when gradients become extremely small during backpropagation, causing earlier layers to learn very slowly.
+
+**18. What is the exploding gradient problem?**
+
+It occurs when gradients become excessively large, causing unstable parameter updates during training.
+
+**19. How can the vanishing gradient problem be reduced?**
+
+Possible methods include ReLU-based activations, suitable weight initialisation, normalisation and residual connections.
+
+**20. How can the exploding gradient problem be handled?**
+
+Gradient clipping, suitable weight initialisation and appropriate learning rates can help control exploding gradients.
+
+---
+
+## Topic 4: Forward Propagation and Backpropagation
+
+### Forward Propagation
+
+**21. What is forward propagation?**
+
+Forward propagation is the process of passing input data through a neural network to generate predictions.
+
+**22. Explain the steps involved in forward propagation.**
+
+1. Input data enters the network.
+2. Each neuron calculates a weighted sum.
+3. Bias is added.
+4. An activation function is applied.
+5. The output is passed to the next layer.
+6. The final layer produces the prediction.
+
+**23. What is the mathematical equation of a neuron?**
+
+z = wx + b
+
+a = f(z)
+
+Here, x is the input, w is the weight, b is the bias and f is the activation function.
+
+**24. What is the difference between forward propagation and inference?**
+
+Forward propagation is the computation used to produce outputs through the network. Inference is the process of using a trained model to make predictions on new data, generally without gradient calculation or parameter updates.
+
+### Backpropagation
+
+**25. What is backpropagation?**
+
+Backpropagation is an algorithm that calculates the gradients of the loss function with respect to neural network parameters using the chain rule of calculus.
+
+**26. Why is backpropagation required?**
+
+It helps determine how each weight and bias contributes to prediction error, allowing an optimiser to update parameters and reduce the loss.
+
+**27. Explain the steps involved in backpropagation.**
+
+1. Perform forward propagation.
+2. Calculate the loss.
+3. Calculate gradients at the output layer.
+4. Propagate gradients backwards using the chain rule.
+5. Calculate gradients for earlier layers.
+6. Pass gradients to the optimiser for parameter updates.
+
+**28. What is the chain rule in calculus?**
+
+The chain rule is a differentiation rule used to calculate derivatives of composite functions. Backpropagation uses it to calculate gradients across multiple neural network layers.
+
+**29. What is the difference between backpropagation and gradient descent?**
+
+Backpropagation calculates gradients of the loss with respect to model parameters. Gradient Descent uses those gradients to update parameters to minimise the loss.
+
+**30. Does backpropagation update weights directly?**
+
+No. Backpropagation calculates gradients. An optimiser uses those gradients to update the weights and biases.
+
+### Gradient Descent and Optimisation
+
+**31. What is Gradient Descent?**
+
+Gradient Descent is an optimisation algorithm that minimises the loss function by updating model parameters in the opposite direction of the gradient.
+
+**32. What is the learning rate?**
+
+The learning rate is a hyperparameter that controls the size of parameter updates during optimisation.
+
+**33. What happens if the learning rate is too high?**
+
+Updates may overshoot the minimum, making training unstable or preventing convergence.
+
+**34. What happens if the learning rate is too low?**
+
+Training may become very slow and require many iterations to reach a good solution.
+
+**35. What is a gradient?**
+
+A gradient is a vector of partial derivatives that indicates how a function changes with respect to its input parameters.
+
+### Practical and Scenario-Based Questions
+
+**36. What happens if all weights are initialised to zero?**
+
+Neurons in the same layer can receive identical gradients and learn identical features. This is called the symmetry problem. Suitable random initialisation helps break symmetry.
+
+**37. Why do we calculate loss after forward propagation?**
+
+Loss measures the difference between the model's predictions and actual targets. It provides the objective that the training process attempts to minimise.
+
+**38. What is the relationship between forward propagation, loss and backpropagation?**
+
+Forward propagation produces predictions, the loss function measures prediction error, and backpropagation calculates gradients used by an optimiser to update parameters.
+
+**39. What is the purpose of an optimiser in neural networks?**
+
+An optimiser uses calculated gradients to update model parameters so that the loss can be reduced.
+
+**40. Explain the complete training process of a neural network.**
+
+1. Initialise weights and biases.
+2. Pass inputs through the network.
+3. Generate predictions.
+4. Calculate loss.
+5. Perform backpropagation.
+6. Update parameters using an optimiser.
+7. Repeat over multiple batches and epochs.
+8. Evaluate performance on unseen data.
+
+---
+
+## Important formulas for interviews
+
+| Concept | Formula |
+|---|---|
+| Neuron weighted sum | z = wx + b |
+| Sigmoid | 1 / (1 + e⁻ˣ) |
+| ReLU | max(0, x) |
+| Gradient descent | w_new = w_old − η × gradient |
+| Softmax | eᶻⁱ / Σeᶻʲ |
+
+## High-priority interview comparisons
+
+| Comparison | Key distinction |
+|---|---|
+| Sigmoid vs Tanh | 0 to 1 vs −1 to +1 |
+| ReLU vs Leaky ReLU | Zero negative output vs small negative output |
+| Sigmoid vs Softmax | Independent probabilities vs probability distribution |
+| Forward vs Backpropagation | Prediction vs gradient calculation |
+| Backpropagation vs Gradient Descent | Calculate gradients vs update parameters |
+| Vanishing vs Exploding Gradient | Very small vs very large gradients |
+
