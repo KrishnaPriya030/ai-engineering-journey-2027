@@ -1,0 +1,242 @@
+
+
+# Phase 4 – Deep Learning Interview Preparation
+
+## Topic 1: Deep Learning Fundamentals
+
+### Basic Concepts
+
+**1. What is Deep Learning?**
+
+Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns from large amounts of data.
+
+**2. What is the relationship between AI, ML and DL?**
+
+Artificial Intelligence is the broad field of creating intelligent systems. Machine Learning is a subset of AI that learns from data. Deep Learning is a subset of ML that uses multilayer neural networks.
+
+**3. What is the main difference between Machine Learning and Deep Learning?**
+
+Traditional ML often requires manual feature extraction, whereas Deep Learning can automatically learn useful features from raw data through multiple neural network layers.
+
+**4. Why is Deep Learning called deep?**
+
+It is called deep because the neural network contains multiple hidden layers between the input and output layers.
+
+**5. What are the major applications of Deep Learning?**
+
+- Image recognition
+- Natural Language Processing
+- Speech recognition
+- Autonomous vehicles
+- Medical image analysis
+- Generative AI and LLMs
+
+**6. Why does Deep Learning require large amounts of data?**
+
+Deep Learning models often contain many trainable parameters. Large and representative datasets help them learn useful patterns and generalise better.
+
+**7. Does Deep Learning always perform better than traditional Machine Learning?**
+
+No. Traditional ML can perform better on smaller structured datasets, require less computation and be easier to interpret. Deep Learning is particularly useful for complex data such as images, audio and language.
+
+**8. What are the limitations of Deep Learning?**
+
+- High computational requirements.
+- Large data requirements in many applications.
+- Longer training time.
+- Difficult interpretation.
+- Risk of overfitting.
+
+**9. What is feature extraction in Deep Learning?**
+
+Feature extraction is the process of identifying useful representations from input data. Deep Learning models can learn these representations automatically during training.
+
+**10. What are the common types of neural network architectures?**
+
+- ANN: General-purpose neural networks.
+- CNN: Commonly used for image and spatial data.
+- RNN: Designed for sequential data.
+- LSTM: A recurrent architecture designed to capture longer-term dependencies.
+- Transformers: Use attention mechanisms and are widely used in language and multimodal AI.
+
+### Conceptual Questions
+
+**11. What is the difference between shallow and deep neural networks?**
+
+A shallow neural network has relatively few hidden layers, while a deep neural network has multiple hidden layers.
+
+**12. Why is Deep Learning computationally expensive?**
+
+It performs many mathematical operations involving large numbers of weights, biases and training samples. Training can require significant CPU, GPU and memory resources.
+
+**13. What is the difference between supervised and unsupervised Deep Learning?**
+
+Supervised Deep Learning learns from labelled examples. Unsupervised or self-supervised approaches learn representations or patterns without conventional manually supplied labels.
+
+**14. What is a GPU, and why is it useful in Deep Learning?**
+
+A Graphics Processing Unit performs many operations in parallel. Neural network training involves large matrix and tensor computations, which GPUs can accelerate.
+
+**15. What is a tensor?**
+
+A tensor is a multidimensional data structure used to represent numerical data in Deep Learning.
+
+Examples:
+- Scalar: 0-dimensional tensor.
+- Vector: 1-dimensional tensor.
+- Matrix: 2-dimensional tensor.
+- Higher-dimensional array: 3D or higher tensor.
+
+---
+
+## Topic 2: Artificial Neural Networks (ANN)
+
+### Basic ANN Concepts
+
+**16. What is an Artificial Neural Network?**
+
+An ANN is a computational model inspired by biological neural networks. It consists of interconnected artificial neurons that learn patterns from data.
+
+**17. What are the main components of an ANN?**
+
+- Input layer
+- Hidden layer or layers
+- Output layer
+- Weights
+- Biases
+- Activation functions
+
+**18. What is an artificial neuron?**
+
+An artificial neuron is a computational unit that receives inputs, multiplies them by weights, adds a bias, applies an activation function and produces an output.
+
+**19. What are weights in a neural network?**
+
+Weights are learnable parameters that determine the influence of each input on a neuron's output.
+
+**20. What is bias in a neural network?**
+
+Bias is an additional learnable parameter added to the weighted sum. It allows the neuron to shift its activation independently of the input values.
+
+**21. What is the mathematical equation of an artificial neuron?**
+
+The weighted sum is:
+
+z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b
+
+The neuron output is:
+
+a = f(z)
+
+Here, x represents inputs, w represents weights, b represents bias and f represents the activation function.
+
+**22. What is the purpose of the input layer?**
+
+The input layer receives the features from the dataset and passes them to the subsequent layers.
+
+**23. What is the purpose of hidden layers?**
+
+Hidden layers process input information and learn intermediate representations and relationships.
+
+**24. What is the purpose of the output layer?**
+
+The output layer produces the final prediction, such as a class probability or numerical value.
+
+**25. What is a Perceptron?**
+
+A perceptron is one of the simplest artificial neural network models. It takes inputs, calculates a weighted sum and applies an activation function to produce an output.
+
+**26. What is a single-layer perceptron?**
+
+A single-layer perceptron is a simple neural network without hidden layers. It can solve linearly separable binary classification problems.
+
+**27. Can a single-layer perceptron solve the XOR problem?**
+
+No. XOR is not linearly separable, so a single-layer perceptron cannot correctly classify it. A network with hidden layers and nonlinear activation functions can learn XOR.
+
+**28. What is a Feedforward Neural Network?**
+
+A Feedforward Neural Network is an ANN in which information flows from the input layer through hidden layers to the output layer without feedback connections.
+
+**29. What is the difference between an ANN and a perceptron?**
+
+A perceptron is a basic single-neuron model. An ANN can contain many interconnected neurons organised into multiple layers.
+
+### Training and Learning
+
+**30. How does an Artificial Neural Network learn?**
+
+An ANN learns through an iterative process:
+
+1. Receives training inputs.
+2. Performs forward propagation.
+3. Produces predictions.
+4. Calculates prediction error using a loss function.
+5. Uses backpropagation to calculate gradients.
+6. Updates weights and biases using an optimiser.
+7. Repeats the process to reduce loss.
+
+**31. What is forward propagation?**
+
+Forward propagation is the process of passing input data through the neural network to calculate the final prediction.
+
+**32. What is backpropagation?**
+
+Backpropagation is an algorithm that calculates gradients of the loss function with respect to the network's weights and biases using the chain rule. These gradients help update model parameters.
+
+**33. What is an activation function?**
+
+An activation function transforms a neuron's weighted sum into an output. It introduces non-linearity, allowing a neural network to learn complex patterns.
+
+**34. What is an epoch?**
+
+An epoch is one complete pass through the entire training dataset.
+
+**35. What is the difference between an epoch and a batch?**
+
+An epoch represents one complete pass through the training dataset. A batch is a subset of training samples processed together during training.
+
+---
+
+## Scenario-Based Interview Questions
+
+**36. Why can't we use only one neuron for every complex problem?**
+
+A single neuron generally learns a simple decision function. Complex problems require multiple neurons and layers to learn more sophisticated patterns.
+
+**37. What happens if all weights in a neural network are initialised to zero?**
+
+All neurons in the same layer can learn identical representations because they receive identical gradients. This is called the symmetry problem. Appropriate random weight initialisation helps break this symmetry.
+
+**38. What happens if a neural network has too many hidden layers?**
+
+It can become computationally expensive, harder to train and more prone to optimisation difficulties or overfitting. Adding layers does not automatically improve performance.
+
+**39. Why do neural networks need activation functions?**
+
+Without nonlinear activation functions, stacking multiple linear layers is equivalent to a single linear transformation. Nonlinear activation functions allow the network to learn complex relationships.
+
+**40. How would you decide the number of hidden layers and neurons?**
+
+I would start with a simple architecture based on the problem and dataset, then experiment with the number of layers and neurons using validation performance. I would also monitor overfitting and computational cost.
+
+---
+
+## Important quick revision
+
+| Concept | Remember |
+|---|---|
+| Deep Learning | Multilayer neural networks |
+| ANN | Interconnected artificial neurons |
+| Neuron | Weighted sum + bias + activation |
+| Weight | Influence of an input |
+| Bias | Additional learnable offset |
+| Hidden layer | Learns representations |
+| Perceptron | Basic neural model |
+| Feedforward | Input-to-output information flow |
+| Forward propagation | Generates predictions |
+| Backpropagation | Calculates gradients |
+| Epoch | One complete training-data pass |
+| Tensor | Multidimensional numerical structure |
+| GPU | Accelerates parallel computation |
+
