@@ -1,0 +1,304 @@
+
+# Deep Learning Interview Preparation
+## Topics 7 & 8: Training Neural Networks, Overfitting and Regularisation
+
+### Section 1: Training Neural Networks
+
+**1. What is neural network training?**
+
+Neural network training is the process of adjusting weights and biases to minimise prediction errors using training data.
+
+**2. What are the main steps involved in training a neural network?**
+
+1. Forward propagation.
+2. Loss calculation.
+3. Backpropagation.
+4. Weight updates using an optimiser.
+
+**3. What is an epoch?**
+
+An epoch is one complete pass through the entire training dataset.
+
+**4. What is an iteration?**
+
+An iteration is one training step in which the model processes a batch and updates its weights.
+
+**5. What is batch size?**
+
+Batch size is the number of training samples processed before updating model weights.
+
+**6. What is the difference between epoch and iteration?**
+
+An epoch represents one complete pass through the dataset, whereas an iteration represents one batch-processing and weight-update step.
+
+**7. What is batch gradient descent?**
+
+It calculates gradients using the entire training dataset before updating model parameters.
+
+**8. What is stochastic gradient descent?**
+
+It updates model parameters using one training sample at a time.
+
+**9. What is mini-batch gradient descent?**
+
+It divides the training dataset into smaller batches and updates model parameters after processing each batch.
+
+**10. Why is mini-batch gradient descent commonly used?**
+
+It provides a practical balance between computational efficiency, memory usage and update frequency.
+
+**11. What is a learning rate?**
+
+The learning rate controls the size of weight updates during optimisation.
+
+**12. What happens if the learning rate is too high?**
+
+The model may overshoot the minimum loss, resulting in unstable training or failure to converge.
+
+**13. What happens if the learning rate is too low?**
+
+Training becomes very slow and may require many iterations to converge.
+
+**14. What is the purpose of validation data?**
+
+Validation data monitors model performance on unseen samples during development and helps with hyperparameter tuning and model selection.
+
+**15. What is the purpose of test data?**
+
+Test data evaluates the final model's generalisation performance on unseen data.
+
+**16. What is the difference between training, validation and testing?**
+
+- Training: Learns model parameters.
+- Validation: Helps tune and select the model.
+- Testing: Provides final performance evaluation.
+
+**17. What is early stopping?**
+
+Early stopping stops training when validation performance stops improving, helping prevent overfitting.
+
+**18. What is a training loop?**
+
+A training loop repeatedly performs forward propagation, loss calculation, backpropagation and parameter updates over multiple batches and epochs.
+
+**19. Why do we use `optimizer.zero_grad()` in PyTorch?**
+
+PyTorch accumulates gradients by default. This method clears gradients from the previous iteration before calculating new ones.
+
+**20. What does `loss.backward()` do?**
+
+It calculates gradients of the loss with respect to trainable model parameters using automatic differentiation.
+
+**21. What does `optimizer.step()` do?**
+
+It updates model parameters using the calculated gradients and the optimiser's update rule.
+
+**22. What is the difference between `model.train()` and `model.eval()`?**
+
+- `model.train()` enables training behaviour for layers such as Dropout and BatchNorm.
+- `model.eval()` switches these layers to evaluation behaviour.
+
+**23. What is `torch.no_grad()`?**
+
+It disables gradient tracking, reducing memory consumption and computation during inference or validation.
+
+**24. Why is validation loss monitored during training?**
+
+It helps identify whether the model is improving its generalisation or starting to overfit.
+
+**25. What is a learning rate scheduler?**
+
+A learning rate scheduler adjusts the learning rate during training according to a predefined strategy or performance condition.
+
+---
+
+### Section 2: Overfitting and Underfitting
+
+**26. What is overfitting?**
+
+Overfitting occurs when a model learns the training data too closely, including noise, and performs poorly on unseen data.
+
+**27. What is underfitting?**
+
+Underfitting occurs when a model cannot learn the underlying patterns in the training data, resulting in poor performance on both training and unseen data.
+
+**28. What is the difference between overfitting and underfitting?**
+
+Overfitting produces good training performance but poor validation performance. Underfitting produces poor performance on both training and validation data.
+
+**29. What are the common causes of overfitting?**
+
+- Excessively complex models.
+- Insufficient training data.
+- Noisy training data.
+- Training for too many epochs.
+- Insufficient regularisation.
+
+**30. What are the common causes of underfitting?**
+
+- Model is too simple.
+- Insufficient training.
+- Poor feature representation.
+- Excessive regularisation.
+
+**31. How can you identify overfitting?**
+
+When training loss decreases but validation loss starts increasing, the model may be overfitting.
+
+**32. How can you prevent overfitting?**
+
+- L1 and L2 regularisation.
+- Dropout.
+- Early stopping.
+- Data augmentation.
+- More representative training data.
+- Reducing unnecessary model complexity.
+
+---
+
+### Section 3: Regularisation Techniques
+
+**33. What is regularisation?**
+
+Regularisation is a collection of techniques used to reduce overfitting and improve a model's generalisation performance.
+
+**34. What is L1 regularisation?**
+
+L1 regularisation adds the absolute values of model weights to the original loss function.
+
+It encourages sparsity by pushing some weights towards zero.
+
+**35. What is L2 regularisation?**
+
+L2 regularisation adds the squared values of model weights to the original loss function.
+
+It discourages excessively large weights.
+
+**36. What is the difference between L1 and L2 regularisation?**
+
+L1 encourages sparse weights and can make some weights exactly zero. L2 penalises large weights and generally distributes smaller weights across the model.
+
+**37. What is weight decay?**
+
+Weight decay is a regularisation technique that discourages large model weights. It is commonly implemented through an optimiser parameter such as `weight_decay`.
+
+**38. What is dropout?**
+
+Dropout randomly disables a proportion of neurons during training to prevent excessive dependence on particular neurons.
+
+**39. Is dropout active during inference?**
+
+No. Dropout is disabled during evaluation and inference when the model is in evaluation mode.
+
+**40. What is data augmentation?**
+
+Data augmentation creates modified versions of existing training samples to increase data variety and improve generalisation.
+
+**41. Give examples of data augmentation in image processing.**
+
+- Rotation.
+- Flipping.
+- Cropping.
+- Resizing.
+- Colour adjustment.
+
+**42. What is the difference between dropout and regularisation?**
+
+Regularisation is the broader concept of reducing overfitting. Dropout is one specific regularisation technique.
+
+**43. How does early stopping prevent overfitting?**
+
+It stops training when validation performance stops improving, preventing the model from continuing to fit training-specific patterns.
+
+**44. Can regularisation cause underfitting?**
+
+Yes. Excessive regularisation can restrict model learning and cause underfitting.
+
+---
+
+### Section 4: Scenario-Based Interview Questions
+
+**45. Your training loss decreases continuously, but validation loss starts increasing. What is happening?**
+
+The model is likely overfitting. I would consider early stopping, dropout, weight decay, data augmentation or reducing model complexity.
+
+**46. Your model has high training loss and high validation loss. What could be the problem?**
+
+The model may be underfitting. I would investigate model capacity, training duration, feature quality and learning rate.
+
+**47. Your model's loss is fluctuating heavily during training. What would you investigate?**
+
+I would first investigate whether the learning rate is too high. I would also check data quality, batch size and gradient stability.
+
+**48. Your model performs well on training data but poorly on test data. What would you investigate?**
+
+I would investigate overfitting, data leakage, distribution differences between training and test data, and whether the test data represents the intended real-world inputs.
+
+**49. Your model takes too long to train. What would you consider changing?**
+
+I would investigate batch size, model architecture, hardware utilisation, data-loading efficiency and learning rate scheduling.
+
+**50. How would you improve a neural network that is overfitting?**
+
+I would examine the training and validation curves, introduce suitable regularisation, apply data augmentation where appropriate, and use early stopping.
+
+---
+
+### Section 5: Important PyTorch Questions
+
+**51. What is the purpose of `model.train()`?**
+
+It sets the model to training mode, enabling training-specific behaviour in layers such as Dropout and BatchNorm.
+
+**52. What is the purpose of `model.eval()`?**
+
+It sets the model to evaluation mode, disabling training-specific behaviour such as Dropout.
+
+**53. What is the difference between `torch.no_grad()` and `model.eval()`?**
+
+`model.eval()` changes the behaviour of certain layers. `torch.no_grad()` disables gradient tracking. They serve different purposes and are often used together during evaluation.
+
+**54. What is `DataLoader` in PyTorch?**
+
+DataLoader provides batches of data and supports shuffling, parallel loading and efficient data iteration.
+
+**55. What is `shuffle=True` used for in DataLoader?**
+
+It randomises training sample order between epochs, helping reduce dependence on the original data ordering.
+
+**56. What is the purpose of `weight_decay` in an optimiser?**
+
+It applies weight regularisation to discourage excessively large weights and can help reduce overfitting.
+
+**57. What is gradient clipping?**
+
+Gradient clipping limits gradient magnitude to prevent excessively large gradients and improve training stability.
+
+**58. What is a checkpoint in deep learning?**
+
+A checkpoint is a saved model state, often including model weights and optimiser state, that allows training to resume or the model to be restored.
+
+**59. Why should we save the best model based on validation performance?**
+
+The final training epoch may not produce the best generalisation. Saving the best validation checkpoint helps retain the most suitable model.
+
+**60. What is the difference between training and inference?**
+
+Training learns model parameters using data and optimisation. Inference uses the learned parameters to generate predictions for new inputs.
+
+---
+
+## Final Revision Checklist
+
+- [ ] Explain epoch, iteration and batch size.
+- [ ] Explain training, validation and test datasets.
+- [ ] Explain learning rate and its effects.
+- [ ] Understand a PyTorch training loop.
+- [ ] Explain overfitting and underfitting.
+- [ ] Identify overfitting using loss curves.
+- [ ] Explain L1 and L2 regularisation.
+- [ ] Explain dropout and data augmentation.
+- [ ] Explain early stopping.
+- [ ] Understand `model.train()`, `model.eval()` and `torch.no_grad()`.
+
+**Interview priority:** Focus especially on Questions 3–6, 11–17, 19–23, 26–40, 45–50 and 53. These cover the core concepts and practical reasoning expected in entry-level deep learning interviews.
