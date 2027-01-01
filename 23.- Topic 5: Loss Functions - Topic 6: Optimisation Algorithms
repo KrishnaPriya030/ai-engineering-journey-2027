@@ -1,0 +1,244 @@
+
+
+# Phase 4 – Deep Learning Interview Preparation
+
+## Topic 5: Loss Functions
+
+### Basic Concepts
+
+**1. What is a loss function?**
+
+A loss function is a mathematical function that measures the difference between a model's predicted output and the actual target value.
+
+**2. Why are loss functions important in Deep Learning?**
+
+Loss functions measure prediction errors and provide an objective for training. They help backpropagation calculate gradients that an optimiser uses to update model parameters.
+
+**3. What is the difference between a loss function and a cost function?**
+
+A loss function commonly measures error for an individual example, while a cost function often represents the aggregated loss across a dataset. In practice, these terms are sometimes used interchangeably.
+
+**4. What are the main types of loss functions?**
+
+- Regression: MSE, MAE and Huber Loss.
+- Classification: Binary Cross-Entropy and Categorical Cross-Entropy.
+
+**5. What is Mean Squared Error (MSE)?**
+
+MSE calculates the average squared difference between actual and predicted values.
+
+Formula:
+
+MSE = (1/n) Σ(y − ŷ)²
+
+**6. Why does MSE penalise large errors more heavily?**
+
+Because errors are squared. A larger prediction error contributes disproportionately more to the total loss.
+
+**7. What is Mean Absolute Error (MAE)?**
+
+MAE calculates the average absolute difference between actual and predicted values.
+
+Formula:
+
+MAE = (1/n) Σ|y − ŷ|
+
+**8. What is the difference between MSE and MAE?**
+
+MSE squares errors and penalises large errors more heavily. MAE calculates absolute errors and is less sensitive to outliers.
+
+**9. What is Huber Loss?**
+
+Huber Loss combines characteristics of MSE and MAE. It behaves quadratically for small errors and linearly for large errors, making it less sensitive to outliers than MSE.
+
+**10. What is Binary Cross-Entropy?**
+
+Binary Cross-Entropy measures the difference between actual binary labels and predicted probabilities. It is commonly used for binary classification.
+
+**11. What is the formula for Binary Cross-Entropy?**
+
+BCE = −[y log(p) + (1 − y) log(1 − p)]
+
+Here, y is the actual binary label and p is the predicted probability of class 1.
+
+**12. What happens when a model confidently predicts the wrong binary class?**
+
+Binary Cross-Entropy produces a large loss because it heavily penalises assigning a very low probability to the correct class.
+
+**13. What is Categorical Cross-Entropy?**
+
+Categorical Cross-Entropy measures the difference between actual class distributions and predicted probability distributions in multiclass classification.
+
+**14. What is Sparse Categorical Cross-Entropy?**
+
+It is a multiclass classification loss similar to categorical cross-entropy, but it accepts integer class labels instead of one-hot encoded labels.
+
+**15. What is the difference between Binary and Categorical Cross-Entropy?**
+
+Binary Cross-Entropy is generally used for binary or independent multilabel predictions. Categorical Cross-Entropy is commonly used when exactly one class is correct among multiple mutually exclusive classes.
+
+**16. Which loss function would you use for house price prediction?**
+
+MSE or MAE can be used because house price prediction is a regression problem. The choice depends on how we want to penalise prediction errors and handle outliers.
+
+**17. Which loss function would you use for binary classification?**
+
+Binary Cross-Entropy is commonly used for binary classification.
+
+**18. Which loss function would you use for multiclass classification?**
+
+Categorical Cross-Entropy or Sparse Categorical Cross-Entropy, depending on the target-label format.
+
+**19. What is the difference between a loss function and an evaluation metric?**
+
+A loss function provides an objective for model training. An evaluation metric measures model performance. For example, Cross-Entropy can be the training loss while accuracy is an evaluation metric.
+
+**20. Can loss and accuracy improve in different directions?**
+
+Yes. A model's accuracy can remain unchanged while its loss decreases because predicted probabilities can become better even when the predicted class labels remain the same.
+
+---
+
+## Topic 6: Optimisation Algorithms
+
+### Basic Concepts
+
+**21. What is optimisation in Deep Learning?**
+
+Optimisation is the process of adjusting neural network parameters, such as weights and biases, to minimise the loss function.
+
+**22. What is Gradient Descent?**
+
+Gradient Descent is an optimisation algorithm that updates model parameters in the opposite direction of the loss gradient to reduce prediction error.
+
+**23. What is the Gradient Descent update formula?**
+
+w_new = w_old − η × ∂L/∂w
+
+Here, η is the learning rate and ∂L/∂w is the gradient of the loss with respect to the weight.
+
+**24. What is a gradient?**
+
+A gradient is a vector of partial derivatives that indicates how a function changes with respect to its parameters.
+
+**25. What is the learning rate?**
+
+The learning rate is a hyperparameter that controls the size of parameter updates during optimisation.
+
+**26. What happens if the learning rate is too high?**
+
+The model may overshoot the minimum, causing unstable updates or preventing convergence.
+
+**27. What happens if the learning rate is too low?**
+
+Training can become very slow and require many iterations to reach a good solution.
+
+### Types of Gradient Descent
+
+**28. What is Batch Gradient Descent?**
+
+Batch Gradient Descent calculates the gradient using the entire training dataset before each parameter update.
+
+**29. What is Stochastic Gradient Descent (SGD)?**
+
+SGD calculates the gradient using one training example for each parameter update.
+
+**30. What is Mini-Batch Gradient Descent?**
+
+Mini-Batch Gradient Descent calculates gradients using a small subset of training examples before each parameter update.
+
+**31. What is the difference between Batch, SGD and Mini-Batch Gradient Descent?**
+
+Batch uses the entire dataset, SGD uses one sample, and Mini-Batch uses a small group of samples for each update.
+
+**32. Why is Mini-Batch Gradient Descent commonly used?**
+
+It balances computational efficiency and gradient stability, and it works well with parallel hardware such as GPUs.
+
+### Optimisation Algorithms
+
+**33. What is Momentum Optimisation?**
+
+Momentum uses a moving accumulation of past gradients to accelerate updates in consistent directions and reduce oscillations.
+
+**34. What is RMSprop?**
+
+RMSprop is an adaptive optimisation algorithm that adjusts learning rates using a moving average of squared gradients.
+
+**35. What is Adam Optimiser?**
+
+Adam stands for Adaptive Moment Estimation. It combines ideas from Momentum and RMSprop by maintaining moving averages of gradients and squared gradients.
+
+**36. Why is Adam widely used in Deep Learning?**
+
+It provides adaptive learning rates, often converges efficiently and works well across many neural network training problems.
+
+**37. What is the difference between SGD and Adam?**
+
+SGD generally uses a global learning rate, while Adam maintains adaptive learning rates for individual parameters using estimates of gradient moments.
+
+**38. What is Learning Rate Scheduling?**
+
+Learning Rate Scheduling changes the learning rate during training to help achieve efficient and stable convergence.
+
+**39. What is Gradient Clipping?**
+
+Gradient Clipping limits the magnitude of gradients to prevent excessively large parameter updates. It is useful for handling exploding gradients.
+
+**40. What is the difference between Momentum and RMSprop?**
+
+Momentum uses accumulated gradients to build update direction. RMSprop uses a moving average of squared gradients to adapt learning rates.
+
+---
+
+## Scenario-Based Interview Questions
+
+**41. Your neural network's loss is not decreasing. What could be the reason?**
+
+Possible reasons include:
+- Learning rate is too high or too low.
+- Incorrect model architecture.
+- Poor weight initialisation.
+- Incorrect loss function.
+- Data preprocessing issues.
+- Vanishing or exploding gradients.
+
+**42. Your model is training very slowly. What would you investigate?**
+
+I would check the learning rate, batch size, hardware utilisation, data pipeline and model architecture. I would also consider an adaptive optimiser such as Adam.
+
+**43. Your training loss is decreasing, but validation performance is getting worse. What does this indicate?**
+
+It may indicate overfitting. The model is learning training-specific patterns that do not generalise well to unseen data.
+
+**44. Why is Adam not always the best optimiser?**
+
+Adam can converge quickly, but it does not guarantee the best generalisation performance. SGD with Momentum can sometimes produce better results. The appropriate choice depends on the problem.
+
+**45. How would you select a loss function and optimiser for a new neural network?**
+
+I would first identify whether the task is regression, binary classification or multiclass classification. Then I would select a suitable loss function, choose an initial optimiser such as Adam, and tune learning rate and other hyperparameters using validation performance.
+
+---
+
+## Important formula revision
+
+| Concept | Formula |
+|---|---|
+| MSE | (1/n) Σ(y − ŷ)² |
+| MAE | (1/n) Σ\|y − ŷ\| |
+| Binary Cross-Entropy | −[y log(p) + (1−y) log(1−p)] |
+| Gradient Descent | w − η × gradient |
+
+## Important comparisons
+
+| Comparison | Key difference |
+|---|---|
+| MSE vs MAE | Squared errors vs absolute errors |
+| BCE vs Categorical CE | Binary/independent labels vs mutually exclusive multiclass labels |
+| Batch vs SGD | Entire dataset vs one sample per update |
+| SGD vs Mini-Batch | One sample vs small group per update |
+| SGD vs Adam | Standard gradient updates vs adaptive moment-based updates |
+| Momentum vs RMSprop | Accumulated gradient direction vs adaptive squared-gradient scaling |
+| Backpropagation vs Optimiser | Calculates gradients vs updates parameters |
+
