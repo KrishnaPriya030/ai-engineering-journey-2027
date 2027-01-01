@@ -1,0 +1,496 @@
+# Statistics, Probability and Machine Learning Fundamentals
+## Complete Interview Preparation – Topics 5 and 6
+
+**Target roles:** AI Engineer, ML Engineer, GenAI Engineer and Python Developer (Fresher).
+
+---
+
+# PART 1: STATISTICS AND PROBABILITY
+
+## A. Basic Statistics
+
+**1. What is statistics?**
+
+Statistics is the process of collecting, organizing, analysing and interpreting data to understand patterns and make decisions.
+
+**2. What are the two main types of statistics?**
+
+- Descriptive statistics: Summarizes and describes collected data.
+- Inferential statistics: Uses sample data to draw conclusions about a larger population.
+
+**3. What is the difference between population and sample?**
+
+A population represents the entire group being studied, while a sample is a subset selected from that population.
+
+**4. What are mean, median and mode?**
+
+- Mean: Average of all observations.
+- Median: Middle value after sorting observations.
+- Mode: Most frequently occurring value.
+
+**5. When should you use median instead of mean?**
+
+Median is preferred when data contains extreme outliers or is highly skewed because it is less affected by extreme values.
+
+**6. What is variance?**
+
+Variance measures how far data values are spread from their mean by calculating the average squared deviation.
+
+**7. What is standard deviation?**
+
+Standard deviation is the square root of variance. It measures how spread out values are around the mean.
+
+**8. What is the difference between variance and standard deviation?**
+
+Variance is measured in squared units, whereas standard deviation is expressed in the original units of the data.
+
+**9. What is range?**
+
+Range is the difference between the maximum and minimum values in a dataset.
+
+Formula: Maximum − Minimum.
+
+**10. What is an outlier?**
+
+An outlier is an observation that differs significantly from the majority of observations in a dataset.
+
+## B. Probability
+
+**11. What is probability?**
+
+Probability measures the likelihood of an event occurring. Its value ranges from 0 to 1.
+
+**12. What is conditional probability?**
+
+Conditional probability is the probability of an event occurring given that another event has already occurred.
+
+Formula:
+
+P(A|B) = P(A ∩ B) / P(B), provided P(B) > 0.
+
+**13. What is independent probability?**
+
+Two events are independent if the occurrence of one does not change the probability of the other.
+
+For independent events:
+
+P(A ∩ B) = P(A) × P(B).
+
+**14. What is Bayes' theorem?**
+
+Bayes' theorem calculates the probability of an event using prior knowledge and new evidence.
+
+Formula:
+
+P(A|B) = [P(B|A) × P(A)] / P(B).
+
+**15. Where is Bayes' theorem used in machine learning?**
+
+It is used in Naive Bayes classification, where the model estimates the probability of a class based on observed features.
+
+**16. What is a normal distribution?**
+
+A normal distribution is a symmetric, bell-shaped probability distribution in which mean, median and mode are equal.
+
+**17. What is the 68-95-99.7 rule?**
+
+For a normal distribution:
+
+- Approximately 68% of observations fall within one standard deviation of the mean.
+- 95% fall within two standard deviations.
+- 99.7% fall within three standard deviations.
+
+**18. What is covariance?**
+
+Covariance measures how two variables change together. Positive covariance indicates they tend to move in the same direction, while negative covariance indicates opposite movement.
+
+**19. What is correlation?**
+
+Correlation measures the strength and direction of the relationship between two variables.
+
+**20. What is the range of Pearson correlation?**
+
+The range is -1 to +1.
+
+- +1: Perfect positive linear correlation.
+- -1: Perfect negative linear correlation.
+- 0: No linear correlation.
+
+**21. What is the difference between correlation and covariance?**
+
+Covariance indicates the direction of how variables change together, but its magnitude depends on their scales. Correlation is standardized and measures the strength and direction of a linear relationship.
+
+## C. Sampling and Hypothesis Testing
+
+**22. What is sampling?**
+
+Sampling is the process of selecting a subset of observations from a larger population for analysis.
+
+**23. What is random sampling?**
+
+Random sampling gives every population member an equal chance of being selected.
+
+**24. What is stratified sampling?**
+
+Stratified sampling divides a population into groups called strata and selects samples from each group.
+
+It is useful when we want to preserve important group proportions.
+
+**25. What is hypothesis testing?**
+
+Hypothesis testing is a statistical method used to evaluate a claim about a population using sample data.
+
+**26. What are null and alternative hypotheses?**
+
+- Null hypothesis (H0): Assumes no significant effect or difference.
+- Alternative hypothesis (H1): Suggests an effect or difference exists.
+
+**27. What is a p-value?**
+
+A p-value measures how extreme the observed result, or a more extreme result, would be if the null hypothesis were true.
+
+**28. What is the significance level?**
+
+The significance level, represented by alpha, is the threshold used to decide whether to reject the null hypothesis. A common value is 0.05.
+
+**29. What does a p-value less than 0.05 mean?**
+
+If the significance level is 0.05, a p-value below 0.05 provides sufficient statistical evidence to reject the null hypothesis.
+
+**30. What is Type I error?**
+
+Type I error occurs when we reject a true null hypothesis. It is also called a false positive.
+
+**31. What is Type II error?**
+
+Type II error occurs when we fail to reject a false null hypothesis. It is also called a false negative.
+
+**32. What is the difference between correlation and causation?**
+
+Correlation means two variables are associated. Causation means a change in one variable directly produces a change in another.
+
+**33. What is sampling bias?**
+
+Sampling bias occurs when the selected sample does not properly represent the target population.
+
+**34. What is a confidence interval?**
+
+A confidence interval is a range of values calculated from sample data using a method that, over repeated sampling, captures the true population parameter at the stated confidence level.
+
+**35. Why are statistics important in machine learning?**
+
+Statistics helps understand data distributions, detect outliers, analyse relationships, evaluate model results and make data-driven decisions.
+
+---
+
+# PART 2: MACHINE LEARNING FUNDAMENTALS
+
+## A. AI, ML and Deep Learning
+
+**36. What is Artificial Intelligence?**
+
+Artificial Intelligence is the broader field of developing systems capable of performing tasks that typically require human intelligence.
+
+**37. What is Machine Learning?**
+
+Machine Learning is a subset of AI where systems learn patterns from data to make predictions or decisions without explicitly programming every rule.
+
+**38. What is Deep Learning?**
+
+Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns from data.
+
+**39. What is the difference between AI, ML and Deep Learning?**
+
+AI is the broad field, ML is a subset of AI, and Deep Learning is a subset of ML.
+
+**40. What is the difference between traditional programming and machine learning?**
+
+Traditional programming uses explicitly written rules to process inputs. Machine learning learns patterns from examples and uses the learned model to make predictions.
+
+## B. ML Terminology
+
+**41. What is a dataset?**
+
+A dataset is a collection of related data records used for analysis or model training.
+
+**42. What are features?**
+
+Features are input variables used by a machine learning model to make predictions.
+
+**43. What is a target or label?**
+
+A target or label is the output variable that a supervised learning model is trained to predict.
+
+**44. What is a model?**
+
+A model is a mathematical representation that learns patterns from training data and uses them to make predictions.
+
+**45. What is model training?**
+
+Training is the process through which a model learns parameters from data by minimizing a defined loss or objective function.
+
+**46. What is prediction?**
+
+Prediction is the process of using a trained model to generate an output for new input data.
+
+**47. What are parameters?**
+
+Parameters are values learned by a model during training, such as coefficients in Linear Regression.
+
+**48. What are hyperparameters?**
+
+Hyperparameters are configuration settings selected before or during training, such as learning rate, tree depth and number of neighbours.
+
+## C. Types of Machine Learning
+
+**49. What are the main types of machine learning?**
+
+- Supervised learning.
+- Unsupervised learning.
+- Reinforcement learning.
+
+**50. What is supervised learning?**
+
+Supervised learning trains a model using labelled data, where input features and correct target outputs are available.
+
+**51. What is unsupervised learning?**
+
+Unsupervised learning finds patterns or structures in data without labelled target outputs.
+
+**52. What is reinforcement learning?**
+
+Reinforcement learning trains an agent through interactions with an environment using rewards and penalties.
+
+**53. Give examples of supervised learning.**
+
+Spam detection, house price prediction, customer churn prediction and fraud classification.
+
+**54. Give examples of unsupervised learning.**
+
+Customer segmentation, document clustering and grouping similar data points.
+
+**55. What is the difference between classification and regression?**
+
+Classification predicts discrete categories, while regression predicts continuous numerical values.
+
+**56. Is Logistic Regression a classification or regression algorithm?**
+
+It is primarily a classification algorithm despite its name.
+
+**57. What is the difference between supervised and unsupervised learning?**
+
+Supervised learning uses labelled data, while unsupervised learning uses unlabelled data to discover patterns.
+
+## D. Model Training and Evaluation Concepts
+
+**58. What is training data?**
+
+Training data is the subset used to teach a model and learn its parameters.
+
+**59. What is testing data?**
+
+Testing data is held-out data used to evaluate how well a trained model performs on unseen observations.
+
+**60. What is validation data?**
+
+Validation data is used during model development to compare models and tune hyperparameters.
+
+**61. Why do we split a dataset?**
+
+To train the model on one portion of data and evaluate its ability to generalize to unseen data.
+
+**62. What is overfitting?**
+
+Overfitting occurs when a model learns the training data too closely, including noise, resulting in poor performance on unseen data.
+
+**63. What is underfitting?**
+
+Underfitting occurs when a model is too simple to capture important patterns in the training data.
+
+**64. How can overfitting be reduced?**
+
+- Use regularization.
+- Reduce model complexity.
+- Increase training data when possible.
+- Use cross-validation.
+- Apply early stopping where appropriate.
+- Remove irrelevant features when justified.
+
+**65. How can underfitting be reduced?**
+
+- Use a more suitable or complex model.
+- Add relevant features.
+- Reduce excessive regularization.
+- Improve feature representation.
+- Train sufficiently.
+
+**66. What is generalization?**
+
+Generalization is a model's ability to perform well on previously unseen data.
+
+**67. What is bias in machine learning?**
+
+Bias is error caused by overly simplistic assumptions made by a learning algorithm.
+
+**68. What is variance in machine learning?**
+
+Variance measures how sensitive a model is to changes in its training data.
+
+**69. Explain the bias-variance tradeoff.**
+
+It is the balance between high bias, which can cause underfitting, and high variance, which can cause overfitting.
+
+**70. What is cross-validation?**
+
+Cross-validation evaluates model performance using multiple training and validation splits.
+
+**71. What is K-Fold Cross-Validation?**
+
+The dataset is divided into K folds. The model trains on K-1 folds and validates on the remaining fold. This process repeats K times.
+
+**72. What is hyperparameter tuning?**
+
+Hyperparameter tuning is the process of finding suitable model configuration settings to improve performance.
+
+**73. What is GridSearchCV?**
+
+GridSearchCV evaluates all specified hyperparameter combinations using cross-validation.
+
+**74. What is RandomizedSearchCV?**
+
+RandomizedSearchCV evaluates a specified number of sampled hyperparameter combinations instead of testing every combination.
+
+**75. What is data leakage?**
+
+Data leakage occurs when information that should not be available during training influences model development or evaluation, producing misleading results.
+
+## E. Practical and Scenario-Based Questions
+
+**76. What happens if you train and test a model on the same data?**
+
+The evaluation may be overly optimistic because the model has already seen the data. It does not reliably measure performance on unseen observations.
+
+**77. Why is a random_state used?**
+
+It makes randomized operations, such as data splitting, reproducible.
+
+**78. What is class imbalance?**
+
+Class imbalance occurs when some target classes have significantly more observations than others.
+
+**79. Why can accuracy be misleading for imbalanced datasets?**
+
+A model may predict only the majority class and still achieve high accuracy while failing to identify the minority class.
+
+**80. How can class imbalance be handled?**
+
+Using class weights, oversampling, undersampling or methods such as SMOTE, together with suitable evaluation metrics.
+
+**81. What is a machine learning pipeline?**
+
+A pipeline combines preprocessing and model training steps into a consistent workflow, helping ensure the same transformations are applied during training and prediction.
+
+**82. What is regularization?**
+
+Regularization adds a penalty to the model's objective function to discourage excessive complexity and help reduce overfitting.
+
+**83. What is the difference between L1 and L2 regularization?**
+
+L1 adds a penalty based on the absolute values of coefficients and can drive some coefficients to zero. L2 penalizes squared coefficients and generally shrinks them towards zero.
+
+**84. What is the difference between a parameter and a hyperparameter?**
+
+Parameters are learned from training data. Hyperparameters are configuration settings that control the learning process.
+
+**85. What is the complete machine learning workflow?**
+
+1. Define the problem.
+2. Collect the dataset.
+3. Perform exploratory data analysis.
+4. Clean and preprocess the data.
+5. Split the data.
+6. Select an appropriate algorithm.
+7. Train the model.
+8. Tune hyperparameters.
+9. Evaluate performance on held-out data.
+10. Deploy and monitor the model.
+
+---
+
+# PART 3: SCENARIO-BASED INTERVIEW QUESTIONS
+
+**86. Your dataset contains extreme salary values. Would you use mean or median to fill missing salary values?**
+
+I would generally consider the median because it is less sensitive to extreme salary values. I would also inspect the distribution before choosing an imputation strategy.
+
+**87. Your model achieves 99% training accuracy but only 65% testing accuracy. What is happening?**
+
+This indicates possible overfitting. I would investigate model complexity, data leakage, regularization and the difference between training and testing distributions.
+
+**88. Your dataset contains 95% non-churn customers and 5% churn customers. Is accuracy sufficient?**
+
+No. A model predicting every customer as non-churn would achieve 95% accuracy but fail to identify churn. I would also examine precision, recall, F1-score and the confusion matrix.
+
+**89. You have customer data without target labels. Which learning approach would you use?**
+
+Unsupervised learning, because the dataset does not contain labelled outputs. For example, I could use clustering for customer segmentation.
+
+**90. You need to predict house prices. Is it classification or regression?**
+
+Regression because the target is a continuous numerical value.
+
+**91. You need to identify fraudulent transactions. Is it classification or regression?**
+
+Classification because the objective is to predict a category, such as fraudulent or legitimate.
+
+**92. Your model performs differently with different training samples. Which concept explains this?**
+
+Variance. A model with high variance is sensitive to changes in training data.
+
+**93. Why should preprocessing be fitted only on training data?**
+
+To prevent data leakage. Statistics such as means and standard deviations must be learned from training data and then applied to validation and testing data.
+
+**94. You have a small dataset. How can you evaluate your model more reliably?**
+
+I would consider K-Fold Cross-Validation because it evaluates the model across multiple train-validation splits, making better use of limited data.
+
+**95. Your model is underfitting. What would you investigate?**
+
+I would investigate whether the model is too simple, whether important features are missing, whether regularization is too strong and whether the model has been trained sufficiently.
+
+---
+
+# PART 4: MOST IMPORTANT TOPICS TO REVISE
+
+Prioritize these 18 concepts before interviews:
+
+1. Mean, median, mode and standard deviation.
+2. Probability and conditional probability.
+3. Bayes' theorem.
+4. Normal distribution.
+5. Correlation vs covariance.
+6. P-value and hypothesis testing.
+7. AI vs ML vs Deep Learning.
+8. Supervised vs unsupervised learning.
+9. Classification vs regression.
+10. Features vs labels.
+11. Training vs validation vs testing.
+12. Overfitting vs underfitting.
+13. Bias-variance tradeoff.
+14. Cross-validation.
+15. Hyperparameter tuning.
+16. Data leakage.
+17. Class imbalance.
+18. Regularization.
+
+## Interview answering strategy
+
+For each question, prepare to:
+
+- Define the concept clearly.
+- Explain why it is used.
+- Give one practical example.
+- Explain a related difference or limitation when asked.
+
+**Preparation target:** Explain each foundational concept in 30–60 seconds and handle follow-up questions confidently.
