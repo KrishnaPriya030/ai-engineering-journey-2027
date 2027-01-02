@@ -1,0 +1,342 @@
+
+
+# Deep Learning Interview Preparation
+## Topics 9 & 10: CNN, RNN and LSTM
+
+### Section 1: Convolutional Neural Networks (CNN)
+
+**1. What is a Convolutional Neural Network (CNN)?**
+
+CNN is a deep learning architecture mainly used for processing image and spatial data. It automatically extracts features such as edges, shapes and patterns using convolutional filters.
+
+**2. Why are CNNs preferred for image processing?**
+
+CNNs use local connections and weight sharing to extract spatial features efficiently. They require fewer parameters than a fully connected network processing the same image directly.
+
+**3. What are the main layers in a CNN?**
+
+- Convolutional layer
+- Activation layer
+- Pooling layer
+- Flatten layer
+- Fully connected layer
+- Output layer
+
+**4. What is a convolutional layer?**
+
+A convolutional layer applies filters to input data to extract features and generate feature maps.
+
+**5. What is a filter or kernel in CNN?**
+
+A filter is a small matrix of learnable weights that moves across an input image to detect specific patterns such as edges or textures.
+
+**6. What is a feature map?**
+
+A feature map is the output generated when a filter is applied to an input through convolution.
+
+**7. What is stride in CNN?**
+
+Stride determines how many pixels the filter moves at each step during convolution.
+
+**8. What happens when stride increases?**
+
+The filter moves further at each step, generally producing a smaller output feature map.
+
+**9. What is padding in CNN?**
+
+Padding adds extra pixels around the input image, commonly zeros, to control output dimensions and preserve boundary information.
+
+**10. What is the difference between valid and same padding?**
+
+- Valid padding: No padding is added.
+- Same padding: Padding is selected to preserve spatial dimensions when stride is 1.
+
+**11. What is the formula for calculating convolution output size?**
+
+\[
+O=\frac{W-F+2P}{S}+1
+\]
+
+Where W is input size, F is filter size, P is padding and S is stride.
+
+**12. What is pooling in CNN?**
+
+Pooling reduces the spatial dimensions of feature maps, helping reduce computation and making representations less sensitive to small positional changes.
+
+**13. What is max pooling?**
+
+Max pooling selects the maximum value from each local region of a feature map.
+
+**14. What is average pooling?**
+
+Average pooling calculates the average value within each local region.
+
+**15. What is the difference between max pooling and average pooling?**
+
+Max pooling retains the strongest activation in a region, whereas average pooling calculates the average activation.
+
+**16. What is the purpose of the ReLU activation function in CNN?**
+
+ReLU introduces non-linearity by converting negative values to zero while retaining positive values.
+
+**17. What is a fully connected layer in CNN?**
+
+It combines extracted features to perform final classification or prediction.
+
+**18. What is the purpose of the flatten layer?**
+
+Flatten converts multi-dimensional feature maps into a one-dimensional vector before passing them to fully connected layers.
+
+**19. What is the difference between convolutional and fully connected layers?**
+
+Convolutional layers extract local spatial features using shared filters. Fully connected layers combine features to produce predictions.
+
+**20. What is weight sharing in CNN?**
+
+Weight sharing means the same filter weights are applied across different spatial locations of an input. This reduces the number of trainable parameters.
+
+**21. What is the role of pooling in reducing computational cost?**
+
+Pooling reduces feature-map dimensions, which decreases the amount of data passed to subsequent layers.
+
+**22. What types of data are CNNs suitable for?**
+
+CNNs are particularly suitable for image data, video frames and other data with spatial structure.
+
+**23. What are common applications of CNNs?**
+
+- Image classification
+- Object detection
+- Face recognition
+- Medical image analysis
+- Image segmentation
+
+**24. What is the difference between CNN and ANN?**
+
+A basic fully connected ANN connects neurons across adjacent layers. CNN uses convolutional filters and local connections to efficiently learn spatial patterns.
+
+**25. How does a CNN classify an image?**
+
+It extracts features through convolutional and activation layers, reduces spatial dimensions through pooling, and uses fully connected or other prediction layers to generate class scores.
+
+---
+
+### Section 2: Recurrent Neural Networks (RNN)
+
+**26. What is a Recurrent Neural Network?**
+
+RNN is a neural network architecture designed for sequential data. It maintains a hidden state that carries information from previous time steps.
+
+**27. Why are RNNs used for sequential data?**
+
+They process inputs in sequence and maintain information from earlier inputs, making them useful when order and context matter.
+
+**28. What is a hidden state in RNN?**
+
+The hidden state stores information from previous time steps and combines it with the current input to produce the next hidden state.
+
+**29. How does an RNN work?**
+
+At each time step, an RNN receives the current input and previous hidden state, calculates a new hidden state and optionally produces an output.
+
+**30. What is the basic RNN hidden-state equation?**
+
+\[
+h_t=\tanh(W_xx_t+W_hh_{t-1}+b)
+\]
+
+It represents the calculation of the current hidden state using the current input and previous hidden state.
+
+**31. What are the applications of RNN?**
+
+- Text processing
+- Speech recognition
+- Time-series analysis
+- Sequence prediction
+- Language modelling
+
+**32. What is the vanishing gradient problem?**
+
+It occurs when gradients become extremely small during backpropagation, making it difficult for earlier layers or time steps to learn effectively.
+
+**33. What is the exploding gradient problem?**
+
+It occurs when gradients become excessively large, resulting in unstable training and large parameter updates.
+
+**34. Why do traditional RNNs struggle with long-term dependencies?**
+
+Information from earlier time steps may gradually disappear during recurrent processing, and vanishing gradients make learning long-range relationships difficult.
+
+**35. What is Backpropagation Through Time (BPTT)?**
+
+BPTT is the training algorithm used for RNNs. It unrolls the network across time steps and applies backpropagation through the sequence.
+
+---
+
+### Section 3: Long Short-Term Memory (LSTM)
+
+**36. What is LSTM?**
+
+LSTM stands for Long Short-Term Memory. It is a special type of RNN designed to learn long-term dependencies more effectively using a memory cell and gates.
+
+**37. Why was LSTM introduced?**
+
+LSTM was introduced to address the difficulty traditional RNNs face in learning long-term dependencies, particularly due to vanishing gradients.
+
+**38. What are the main components of LSTM?**
+
+- Forget gate
+- Input gate
+- Output gate
+- Cell state
+- Hidden state
+
+**39. What is the forget gate?**
+
+The forget gate determines what information from the previous cell state should be retained or discarded.
+
+**40. What is the input gate?**
+
+The input gate controls what new information should be added to the cell state.
+
+**41. What is the output gate?**
+
+The output gate controls what information from the cell state is used to produce the current hidden state.
+
+**42. What is the cell state in LSTM?**
+
+The cell state carries information through the sequence and provides a pathway for maintaining longer-term information.
+
+**43. What is the hidden state in LSTM?**
+
+The hidden state represents the current output of the LSTM cell and is passed to the next time step.
+
+**44. What is the difference between cell state and hidden state?**
+
+The cell state carries longer-term information, while the hidden state represents the current output or short-term representation.
+
+**45. How does LSTM reduce the vanishing gradient problem?**
+
+Its gated architecture and cell-state pathway help gradients and useful information flow across longer sequences more effectively than in a basic RNN.
+
+**46. What is the difference between RNN and LSTM?**
+
+RNN uses a basic recurrent hidden state. LSTM introduces memory cells and gates to manage information and learn longer-term dependencies.
+
+**47. Is LSTM a type of RNN?**
+
+Yes. LSTM is a specialised recurrent neural network architecture.
+
+**48. What are the applications of LSTM?**
+
+- Language modelling
+- Speech processing
+- Sentiment analysis
+- Time-series forecasting
+- Sequence classification
+
+---
+
+### Section 4: PyTorch Interview Questions
+
+**49. What is `nn.Conv2d()` in PyTorch?**
+
+It creates a two-dimensional convolutional layer, commonly used for processing image data.
+
+**50. What does `in_channels` mean in `nn.Conv2d()`?**
+
+It specifies the number of input channels. For example, a grayscale image has one channel and an RGB image has three channels.
+
+**51. What does `out_channels` mean?**
+
+It specifies the number of convolutional filters and therefore the number of output feature maps.
+
+**52. What is `kernel_size`?**
+
+It specifies the spatial dimensions of the convolutional filter.
+
+**53. What is `nn.MaxPool2d()`?**
+
+It performs two-dimensional max pooling to reduce spatial dimensions of feature maps.
+
+**54. What is `nn.Flatten()`?**
+
+It converts multi-dimensional input features into a flattened representation.
+
+**55. What is `nn.LSTM()` in PyTorch?**
+
+It is a built-in module that implements an LSTM network for sequential data.
+
+**56. What does `batch_first=True` mean in PyTorch LSTM?**
+
+It specifies that the input tensor follows this shape:
+
+\[
+(batch\_size,\ sequence\_length,\ features)
+\]
+
+**57. What is the output of `nn.LSTM()`?**
+
+It returns:
+
+- Output for every sequence time step.
+- Final hidden state.
+- Final cell state.
+
+**58. Why is `output[:, -1, :]` used in an LSTM model?**
+
+It selects the output representation from the last time step for each sample in the batch. This is commonly used for sequence-level classification.
+
+---
+
+### Section 5: Scenario-Based Interview Questions
+
+**59. You need to build an image classification system. Which deep learning architecture would you choose and why?**
+
+I would consider a CNN because it learns spatial features such as edges, textures and shapes efficiently.
+
+**60. You need to predict future values from historical time-series data. Which architecture could you consider?**
+
+I could consider an RNN or LSTM because they process sequential data and maintain information across time steps.
+
+**61. Your traditional RNN performs poorly on long sequences. What could be the reason?**
+
+The model may struggle with long-term dependencies because of vanishing gradients. I would consider an LSTM or another architecture designed to handle longer dependencies.
+
+**62. Your CNN produces very large feature maps. How could you reduce their dimensions?**
+
+I could use pooling, increase the convolution stride or use suitable downsampling layers.
+
+**63. Your CNN is computationally expensive. What could you investigate?**
+
+I would investigate the number of filters, kernel sizes, input resolution, network depth and efficient architecture alternatives.
+
+**64. You want your CNN to preserve image spatial dimensions after convolution. What could you use?**
+
+I could use suitable padding, such as same padding with stride 1.
+
+**65. You are building a sentiment analysis model using sequential text. Which architecture could you use?**
+
+I could use an LSTM to process the sequence and capture contextual information from earlier words.
+
+---
+
+## Final Revision Checklist
+
+- [ ] CNN architecture and workflow.
+- [ ] Convolutional filters and feature maps.
+- [ ] Stride and padding.
+- [ ] Convolution output-size formula.
+- [ ] Max pooling and average pooling.
+- [ ] Flatten and fully connected layers.
+- [ ] CNN vs ANN.
+- [ ] RNN hidden states.
+- [ ] Vanishing and exploding gradients.
+- [ ] Backpropagation Through Time.
+- [ ] LSTM gates.
+- [ ] Cell state vs hidden state.
+- [ ] RNN vs LSTM.
+- [ ] PyTorch Conv2d and LSTM.
+- [ ] Architecture selection for practical scenarios.
+
+**Highest-priority interview questions:** 1, 4–12, 16–20, 26–34, 36–46, 49–58 and 59–65.
