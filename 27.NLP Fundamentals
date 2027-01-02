@@ -1,0 +1,236 @@
+
+
+# NLP Fundamentals – Interview Preparation
+
+## Section 1: NLP Basics
+
+**1. What is Natural Language Processing (NLP)?**
+
+NLP is a branch of Artificial Intelligence that enables computers to understand, process, interpret and generate human language.
+
+**2. Why is NLP important?**
+
+NLP allows computers to work with human language and supports applications such as chatbots, translation, sentiment analysis and text summarisation.
+
+**3. What are some real-world applications of NLP?**
+
+- Chatbots and virtual assistants.
+- Email spam detection.
+- Sentiment analysis.
+- Language translation.
+- Text summarisation.
+- Speech recognition.
+- Question-answering systems.
+
+**4. What is the NLP pipeline?**
+
+An NLP pipeline is a sequence of steps used to process text.
+
+Typical steps include:
+
+1. Text collection.
+2. Text preprocessing.
+3. Tokenisation.
+4. Text representation.
+5. Model processing.
+6. Output generation.
+
+**5. What is text preprocessing?**
+
+Text preprocessing is the process of cleaning and preparing raw text before passing it to an NLP model.
+
+Examples include lowercasing, removing unwanted characters, tokenisation and handling stop words.
+
+**6. What is tokenisation?**
+
+Tokenisation is the process of splitting text into smaller units called tokens. Tokens can be words, subwords or characters.
+
+**7. What is a token?**
+
+A token is an individual unit of text processed by an NLP model.
+
+For example, the sentence "I love Python" can be divided into three word-level tokens: "I", "love" and "Python".
+
+**8. What is text classification?**
+
+Text classification is an NLP task that assigns predefined categories or labels to text.
+
+Example: Classifying an email as spam or not spam.
+
+**9. What is sentiment analysis?**
+
+Sentiment analysis identifies the opinion or emotional tone expressed in text, commonly categorised as positive, negative or neutral.
+
+**10. What is Named Entity Recognition (NER)?**
+
+NER identifies and classifies named entities in text, such as people, organisations, locations and dates.
+
+**11. What is machine translation?**
+
+Machine translation is the automatic conversion of text from one language into another.
+
+Example: Translating English text into Malayalam.
+
+**12. What is text summarisation?**
+
+Text summarisation generates a shorter version of a document while preserving its important information.
+
+**13. What is question answering in NLP?**
+
+Question answering is an NLP task in which a system produces answers to questions using provided information or learned knowledge.
+
+**14. What is language modelling?**
+
+Language modelling involves learning patterns and relationships in language to estimate the probability of token sequences and predict likely next tokens.
+
+---
+
+## Section 2: Important NLP Concepts
+
+**15. What is the difference between NLP, NLU and NLG?**
+
+- NLP: Broad field of processing human language.
+- NLU: Focuses on understanding meaning and intent.
+- NLG: Focuses on generating human-readable language.
+
+**16. What is ambiguity in NLP?**
+
+Ambiguity occurs when a word or sentence has multiple possible meanings.
+
+Example: "I went to the bank." Bank may refer to a financial institution or a riverbank.
+
+**17. What is context understanding in NLP?**
+
+Context understanding means interpreting a word or sentence based on surrounding words and the broader conversation.
+
+**18. What is the difference between traditional NLP and modern NLP?**
+
+Traditional NLP often uses manually designed features and statistical methods such as Bag of Words and TF-IDF. Modern NLP commonly uses neural networks, embeddings and Transformer models.
+
+**19. What is Bag of Words?**
+
+Bag of Words represents text using word occurrence counts while ignoring grammar and word order.
+
+**20. What is TF-IDF?**
+
+TF-IDF stands for Term Frequency–Inverse Document Frequency. It assigns weights to words based on their frequency in a document and their rarity across a collection of documents.
+
+**21. What are word embeddings?**
+
+Word embeddings represent words as dense numerical vectors that can capture semantic and syntactic relationships.
+
+**22. What is the difference between traditional text representation and embeddings?**
+
+Traditional methods such as Bag of Words and TF-IDF generally produce sparse representations based on word occurrence. Embeddings produce dense vectors that can capture relationships between words.
+
+**23. What are some common challenges in NLP?**
+
+- Language ambiguity.
+- Context understanding.
+- Sarcasm and irony.
+- Different languages and dialects.
+- Spelling and grammatical errors.
+- Long-range dependencies.
+
+**24. What are stop words?**
+
+Stop words are commonly occurring words that may contribute relatively little to a particular NLP task.
+
+Examples include "the", "is", "a" and "and".
+
+---
+
+## Section 3: NLP Libraries and Tools
+
+**25. What is NLTK?**
+
+NLTK stands for Natural Language Toolkit. It is a Python library used for traditional NLP tasks such as tokenisation, stemming and text processing.
+
+**26. What is spaCy?**
+
+spaCy is a Python NLP library designed for efficient, production-oriented natural language processing.
+
+**27. What is Hugging Face?**
+
+Hugging Face is an AI platform and ecosystem providing pre-trained models, datasets and libraries for machine learning and NLP.
+
+**28. What is the Transformers library?**
+
+The Hugging Face Transformers library provides pre-trained Transformer models and tools for tasks such as text classification, text generation and question answering.
+
+**29. What is Gensim?**
+
+Gensim is a Python library used for topic modelling and word representation techniques such as Word2Vec.
+
+**30. What is the difference between NLTK and spaCy?**
+
+NLTK is commonly used for learning and experimenting with traditional NLP techniques. spaCy focuses on efficient NLP pipelines and practical applications.
+
+---
+
+## Section 4: Scenario-Based Questions
+
+**31. You receive customer reviews and need to identify whether customers are satisfied or dissatisfied. Which NLP task would you use?**
+
+I would use sentiment analysis to classify reviews as positive, negative or neutral.
+
+**32. You need to identify people's names and locations from a document. Which technique would you use?**
+
+I would use Named Entity Recognition to identify and classify entities such as people and locations.
+
+**33. You are developing an email spam detection system. Which NLP task would you use?**
+
+I would use text classification to categorise emails as spam or legitimate.
+
+**34. You need to build a system that translates English documents into Malayalam. Which NLP task would you use?**
+
+I would use machine translation, potentially using a pre-trained multilingual Transformer model.
+
+**35. You want to develop a chatbot that understands customer questions and generates responses. Which NLP components are involved?**
+
+It involves text processing, language understanding, intent identification, response generation and potentially retrieval from a knowledge source.
+
+**36. A word has different meanings depending on the sentence. How can an NLP model handle this?**
+
+Contextual language representations, such as those learned by Transformer models, can help interpret words based on surrounding text.
+
+**37. You have a large collection of documents and need to identify important information quickly. Which NLP task could help?**
+
+Text summarisation can generate shorter representations containing the main information.
+
+**38. Your text classification model performs poorly on informal social media text. What could be the reason?**
+
+The text may contain slang, abbreviations, spelling variations, emojis and domain-specific language that differ from the training data.
+
+I would investigate preprocessing and training-data coverage.
+
+**39. You need to develop an NLP system for multiple languages. What would you consider?**
+
+I would consider multilingual tokenisation, suitable multilingual pre-trained models, language-specific preprocessing and representative training data.
+
+**40. How is NLP relevant to Generative AI?**
+
+NLP provides the foundational techniques for processing and representing language. Modern Generative AI uses Transformer-based language models to understand context and generate text.
+
+---
+
+## Final Revision Checklist
+
+- [ ] Definition and applications of NLP.
+- [ ] NLP pipeline.
+- [ ] Text preprocessing and tokenisation.
+- [ ] Text classification.
+- [ ] Sentiment analysis.
+- [ ] Named Entity Recognition.
+- [ ] Machine translation.
+- [ ] Text summarisation.
+- [ ] Language modelling.
+- [ ] NLP vs NLU vs NLG.
+- [ ] Traditional NLP vs modern NLP.
+- [ ] Bag of Words and TF-IDF.
+- [ ] Word embeddings.
+- [ ] NLTK, spaCy and Hugging Face.
+- [ ] Practical NLP scenarios.
+
+**Interview priority:** Focus especially on Questions 1–18, 19–30 and 31–40.
+
