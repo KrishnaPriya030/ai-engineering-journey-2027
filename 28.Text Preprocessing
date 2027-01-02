@@ -1,0 +1,334 @@
+
+
+# NLP Interview Preparation
+## Topic 2: Text Preprocessing
+
+### Section 1: Text Preprocessing Fundamentals
+
+**1. What is text preprocessing?**
+
+Text preprocessing is the process of cleaning, normalising and transforming raw text into a suitable format for NLP models.
+
+**2. Why is text preprocessing important in NLP?**
+
+It improves text consistency, removes irrelevant information where appropriate and prepares data for further processing and modelling.
+
+**3. What are the common text preprocessing techniques?**
+
+- Lowercasing.
+- Removing punctuation.
+- Removing special characters.
+- Removing extra whitespace.
+- Tokenisation.
+- Stop-word removal.
+- Stemming.
+- Lemmatization.
+
+**4. What is lowercasing?**
+
+Lowercasing converts all uppercase characters into lowercase.
+
+Example: `HELLO WORLD` becomes `hello world`.
+
+**5. Why is lowercasing performed?**
+
+It helps treat words with different capitalisation as the same word in case-insensitive NLP tasks.
+
+**6. What is punctuation removal?**
+
+It is the process of removing punctuation marks such as commas, full stops and exclamation marks when they are not needed for the task.
+
+**7. What is the purpose of removing special characters?**
+
+It removes unnecessary symbols or characters that may not contribute to a particular NLP task.
+
+**8. What is whitespace normalisation?**
+
+It removes unnecessary spaces, tabs and line breaks and standardises spacing in text.
+
+**9. Should we always remove numbers during text preprocessing?**
+
+No. Numbers can contain important information in financial documents, dates, addresses and medical text. Their treatment depends on the task.
+
+**10. What is regular expression (Regex) in NLP?**
+
+Regex is a pattern-matching technique used to identify, extract, replace or remove specific text patterns.
+
+---
+
+### Section 2: Tokenisation
+
+**11. What is tokenisation?**
+
+Tokenisation is the process of dividing text into smaller units called tokens.
+
+**12. What is a token?**
+
+A token is an individual unit of text processed by an NLP system. It may be a word, subword or character.
+
+**13. What are the common types of tokenisation?**
+
+- Sentence tokenisation.
+- Word tokenisation.
+- Subword tokenisation.
+
+**14. What is sentence tokenisation?**
+
+It divides a paragraph into individual sentences.
+
+**15. What is word tokenisation?**
+
+It divides a sentence into individual word-level tokens.
+
+**16. What is subword tokenisation?**
+
+It divides words into smaller units called subwords. It helps represent rare and unfamiliar words without requiring every complete word in the vocabulary.
+
+**17. Why is subword tokenisation important in modern LLMs?**
+
+It allows models to represent unfamiliar words using known subword units and helps control vocabulary size.
+
+**18. What is the difference between word and subword tokenisation?**
+
+Word tokenisation treats complete words as tokens, whereas subword tokenisation can divide a word into smaller meaningful or frequently occurring units.
+
+**19. What are common subword tokenisation algorithms?**
+
+- Byte Pair Encoding (BPE).
+- WordPiece.
+- Unigram Language Model.
+
+**20. Is a token always equal to a word?**
+
+No. A token can represent a complete word, part of a word, punctuation or another text unit, depending on the tokenizer.
+
+---
+
+### Section 3: Stop Words
+
+**21. What are stop words?**
+
+Stop words are frequently occurring words that may contribute relatively little to a particular NLP task.
+
+Examples include "the", "is", "a" and "and".
+
+**22. Why are stop words removed?**
+
+They may be removed to reduce text size and unnecessary features in certain traditional NLP applications.
+
+**23. Should stop words always be removed?**
+
+No. Some stop words carry important meaning and should be preserved when necessary.
+
+**24. Why is removing the word "not" dangerous?**
+
+It changes sentence meaning.
+
+For example, "This product is not good" becomes "This product is good" if "not" is removed.
+
+**25. Does every NLP model require stop-word removal?**
+
+No. Transformer models can use contextual information from the complete input. Removing stop words unnecessarily may reduce useful information.
+
+---
+
+### Section 4: Stemming and Lemmatization
+
+**26. What is stemming?**
+
+Stemming reduces words to a root-like form by removing prefixes or suffixes using rule-based techniques.
+
+**27. What is lemmatization?**
+
+Lemmatization converts words into their meaningful dictionary base form, called a lemma.
+
+**28. What is the difference between stemming and lemmatization?**
+
+Stemming removes word endings using rules and may produce invalid words. Lemmatization identifies meaningful dictionary forms using vocabulary and grammatical information.
+
+**29. Give an example of stemming.**
+
+Playing → Play
+
+Studies → Studi
+
+Connected → Connect
+
+**30. Give an example of lemmatization.**
+
+Running → Run
+
+Better → Good
+
+Went → Go
+
+**31. Why can stemming produce invalid words?**
+
+Stemming applies rule-based suffix removal without necessarily checking whether the resulting word is a valid dictionary word.
+
+**32. Which is generally more computationally expensive: stemming or lemmatization?**
+
+Lemmatization is generally more computationally involved because it can require vocabulary and grammatical analysis.
+
+**33. What are common stemming algorithms?**
+
+- Porter Stemmer.
+- Snowball Stemmer.
+- Lancaster Stemmer.
+
+**34. Which Python library provides stemming and lemmatization tools?**
+
+NLTK provides tools such as PorterStemmer and WordNetLemmatizer.
+
+**35. What is the purpose of POS tagging in lemmatization?**
+
+POS tagging identifies the grammatical category of a word, such as noun, verb or adjective. This helps determine the correct lemma.
+
+---
+
+### Section 5: Python and Practical Questions
+
+**36. How do you convert text into lowercase in Python?**
+
+```python
+text = "HELLO WORLD"
+
+text = text.lower()
+
+print(text)
+```
+
+**37. How do you remove punctuation using Python?**
+
+```python
+import string
+
+text = "Hello, World!"
+
+cleaned = text.translate(
+    str.maketrans("", "", string.punctuation)
+)
+
+print(cleaned)
+```
+
+**38. How do you remove special characters using Regex?**
+
+```python
+import re
+
+text = "Hello!!! Welcome @2027"
+
+cleaned = re.sub(
+    r'[^a-zA-Z0-9\s]',
+    '',
+    text
+)
+
+print(cleaned)
+```
+
+**39. How do you remove extra whitespace?**
+
+```python
+text = "Hello     World"
+
+cleaned = " ".join(text.split())
+
+print(cleaned)
+```
+
+**40. How do you perform word tokenisation using NLTK?**
+
+```python
+import nltk
+
+from nltk.tokenize import word_tokenize
+
+nltk.download("punkt_tab")
+
+text = "I love Natural Language Processing"
+
+tokens = word_tokenize(text)
+
+print(tokens)
+```
+
+**41. How do you perform stemming using NLTK?**
+
+```python
+from nltk.stem import PorterStemmer
+
+stemmer = PorterStemmer()
+
+print(stemmer.stem("playing"))
+```
+
+**42. How do you perform lemmatization using NLTK?**
+
+```python
+import nltk
+
+from nltk.stem import WordNetLemmatizer
+
+nltk.download("wordnet")
+
+lemmatizer = WordNetLemmatizer()
+
+print(lemmatizer.lemmatize("cars"))
+```
+
+---
+
+### Section 6: Scenario-Based Interview Questions
+
+**43. You are building a sentiment analysis system. Would you remove all stop words?**
+
+No. I would preserve important words such as "not" because they can change the sentiment of a sentence.
+
+**44. Your NLP dataset contains many words with different capitalisation. What would you do?**
+
+I would consider lowercasing to improve consistency, provided capitalisation is not important for the task.
+
+**45. Your dataset contains spelling variations and unnecessary symbols. How would you preprocess it?**
+
+I would apply appropriate text normalisation, remove irrelevant symbols and handle spelling variations without removing meaningful information.
+
+**46. You are developing a Named Entity Recognition system. Would you lowercase all text?**
+
+Not necessarily. Capitalisation can provide useful information for identifying names and organisations, so I would preserve it unless the model or task requires otherwise.
+
+**47. You are developing an LLM application. Should you manually remove stop words and perform stemming?**
+
+Generally, no. I would preserve the original text and use the model's own tokenizer. Aggressive preprocessing can remove contextual information needed by the LLM.
+
+**48. Your model does not understand rare words. How can subword tokenisation help?**
+
+Subword tokenisation can divide unfamiliar words into smaller units that already exist in the model vocabulary.
+
+**49. You are processing financial documents. Should you remove all numbers and special symbols?**
+
+No. Numbers, currency symbols and punctuation may contain critical financial information. I would preserve and normalise them according to the task.
+
+**50. How would you design a basic text preprocessing pipeline?**
+
+I would first understand the NLP task, then apply suitable cleaning and normalisation, tokenise the text, handle stop words if appropriate, and generate the representation required by the model.
+
+---
+
+## Final Revision Checklist
+
+- [ ] Text preprocessing and its purpose.
+- [ ] Lowercasing and punctuation removal.
+- [ ] Regex and whitespace normalisation.
+- [ ] Sentence, word and subword tokenisation.
+- [ ] Stop words and their limitations.
+- [ ] Stemming and lemmatization.
+- [ ] Porter Stemmer and WordNetLemmatizer.
+- [ ] BPE, WordPiece and Unigram.
+- [ ] Python preprocessing methods.
+- [ ] Task-specific preprocessing decisions.
+- [ ] Traditional NLP vs LLM preprocessing.
+
+**Interview priority:** Focus especially on Questions 1–10, 11–20, 21–35 and 43–50.
+
