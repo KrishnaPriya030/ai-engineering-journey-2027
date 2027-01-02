@@ -1,0 +1,333 @@
+# Text Representation – Interview Questions and Answers
+## Bag of Words (BoW), TF-IDF and N-grams
+
+### Section 1: Basic Concepts
+
+**1. What is text representation in NLP?**
+
+Text representation is the process of converting textual data into numerical features so that machine learning algorithms can process and learn from it.
+
+**2. Why is text representation necessary?**
+
+Machine learning algorithms generally work with numerical data, not raw text. Text representation converts words and documents into numerical vectors.
+
+**3. What are the common text representation techniques?**
+
+- Bag of Words (BoW)
+- TF-IDF
+- N-grams
+- Word embeddings such as Word2Vec and GloVe
+
+**4. What is a vocabulary in text representation?**
+
+A vocabulary is the collection of unique words identified from the training documents.
+
+**5. What is a document-term matrix?**
+
+It is a matrix in which rows represent documents and columns represent vocabulary terms. Each cell contains a numerical value representing a term's occurrence or importance in that document.
+
+### Section 2: Bag of Words (BoW)
+
+**6. What is Bag of Words?**
+
+Bag of Words is a text representation technique that converts documents into numerical vectors based on word frequency. It considers word occurrence but ignores grammar and word order.
+
+**7. How does Bag of Words work?**
+
+1. Collect the documents.
+2. Tokenize the text.
+3. Create a vocabulary of unique words.
+4. Count the occurrences of each vocabulary word in every document.
+5. Represent each document as a numerical vector.
+
+**8. Give an example of Bag of Words.**
+
+Documents:
+
+- D1: "I love Python"
+- D2: "I love Java"
+
+Vocabulary: [I, love, Python, Java]
+
+Vectors:
+
+- D1: [1, 1, 1, 0]
+- D2: [1, 1, 0, 1]
+
+**9. Does Bag of Words preserve word order?**
+
+No. It only considers word occurrence or frequency, not the sequence of words.
+
+**10. What is the main limitation of Bag of Words?**
+
+It ignores semantic meaning and word order and can create high-dimensional, sparse vectors.
+
+**11. What is a sparse vector?**
+
+A sparse vector is a numerical vector containing many zero values and relatively few non-zero values.
+
+**12. What is a dense vector?**
+
+A dense vector contains relatively few zero values, with most dimensions having meaningful numerical values.
+
+**13. What is the difference between binary BoW and frequency-based BoW?**
+
+- Binary BoW: Records whether a word appears (1) or does not appear (0).
+- Frequency-based BoW: Records how many times a word appears.
+
+**14. What is the advantage of Bag of Words?**
+
+It is simple, easy to implement, computationally inexpensive and useful for basic text classification tasks.
+
+**15. What are the disadvantages of Bag of Words?**
+
+- Ignores word order.
+- Does not understand semantic meaning.
+- Produces high-dimensional vectors.
+- Often creates sparse representations.
+
+### Section 3: TF-IDF
+
+**16. What is TF-IDF?**
+
+TF-IDF stands for Term Frequency–Inverse Document Frequency. It is a statistical technique that measures how important a word is in a document relative to a collection of documents.
+
+**17. Why is TF-IDF used?**
+
+It gives higher importance to words that are frequent in a particular document but relatively uncommon across the document collection.
+
+**18. What is Term Frequency (TF)?**
+
+Term Frequency measures how frequently a term appears in a document.
+
+A basic formula is:
+
+TF(t,d) = Number of occurrences of term t in document d / Total number of terms in document d.
+
+**19. What is Inverse Document Frequency (IDF)?**
+
+IDF measures how rare or common a term is across the entire document collection. Rare terms receive higher IDF values.
+
+**20. What is the IDF formula?**
+
+A commonly used smoothed formula is:
+
+IDF(t) = log((1 + N) / (1 + DF(t))) + 1
+
+Where:
+- N = Total number of documents.
+- DF(t) = Number of documents containing term t.
+
+**21. What is the TF-IDF formula?**
+
+TF-IDF(t,d) = TF(t,d) × IDF(t)
+
+**22. What happens when a word appears in every document?**
+
+Its IDF becomes low because it provides little information for distinguishing one document from another.
+
+**23. What happens when a word appears in only a few documents?**
+
+Its IDF becomes higher, indicating that it may be more useful for identifying those documents.
+
+**24. Does TF-IDF understand semantic meaning?**
+
+No. It is a statistical representation technique and does not understand the actual meaning or context of words.
+
+**25. What is the difference between TF and IDF?**
+
+- TF measures the frequency of a term within one document.
+- IDF measures the rarity of a term across the document collection.
+
+**26. What are the advantages of TF-IDF?**
+
+- Reduces the importance of commonly occurring words.
+- Highlights informative terms.
+- Simple and computationally efficient.
+- Useful for information retrieval and text classification.
+
+**27. What are the limitations of TF-IDF?**
+
+- Does not capture semantic relationships.
+- Ignores word order in its basic form.
+- Produces sparse, high-dimensional vectors.
+- May not understand synonyms or contextual meanings.
+
+**28. Is TF-IDF better than Bag of Words?**
+
+TF-IDF is often more informative because it considers both term frequency and document frequency. However, the better choice depends on the task.
+
+**29. Can TF-IDF be used for document similarity?**
+
+Yes. TF-IDF vectors can be compared using cosine similarity to measure how similar documents are based on their term weights.
+
+**30. What is cosine similarity?**
+
+Cosine similarity measures the cosine of the angle between two vectors. It is commonly used to measure similarity between text vectors.
+
+### Section 4: N-grams
+
+**31. What are N-grams?**
+
+N-grams are continuous sequences of N items, usually words or tokens, extracted from text.
+
+**32. What is a unigram?**
+
+A unigram is a single word.
+
+Example: "I love Python" → I, love, Python.
+
+**33. What is a bigram?**
+
+A bigram is a sequence of two consecutive words.
+
+Example: "I love Python" → I love, love Python.
+
+**34. What is a trigram?**
+
+A trigram is a sequence of three consecutive words.
+
+Example: "I love learning Python" → I love learning, love learning Python.
+
+**35. Why are N-grams useful?**
+
+They capture some local word-order information and phrases that individual words may not represent.
+
+**36. What is the difference between unigram, bigram and trigram?**
+
+- Unigram: One word.
+- Bigram: Two consecutive words.
+- Trigram: Three consecutive words.
+
+**37. What is the main disadvantage of N-grams?**
+
+The number of possible features can grow rapidly, increasing memory and computational requirements. Many N-grams may also be rare.
+
+**38. Do N-grams capture long-range context?**
+
+No. They capture only local sequences of a fixed length and cannot effectively model relationships across long distances.
+
+### Section 5: Comparisons and Practical Questions
+
+**39. What is the difference between BoW and TF-IDF?**
+
+| Bag of Words | TF-IDF |
+|---|---|
+| Counts word occurrences | Weights words by importance |
+| Common words can receive high counts | Common words across documents are downweighted |
+| Simple frequency representation | Statistical weighting representation |
+| Does not consider document rarity | Considers document rarity |
+
+**40. What is the difference between TF-IDF and Word2Vec?**
+
+TF-IDF creates statistical, usually sparse vectors based on term importance. Word2Vec learns dense word vectors that capture semantic and syntactic relationships from context.
+
+**41. Which technique would you choose for basic spam classification?**
+
+TF-IDF with a machine learning classifier such as Logistic Regression or Naive Bayes is a reasonable baseline.
+
+**42. Can BoW and TF-IDF be used with Logistic Regression?**
+
+Yes. Both can convert text into numerical features that Logistic Regression can use for classification.
+
+**43. Which Python library provides BoW and TF-IDF implementations?**
+
+Scikit-learn provides:
+- `CountVectorizer` for Bag of Words.
+- `TfidfVectorizer` for TF-IDF.
+
+**44. What is CountVectorizer?**
+
+CountVectorizer is a Scikit-learn class that converts a collection of text documents into a matrix of token counts.
+
+**45. What is TfidfVectorizer?**
+
+TfidfVectorizer is a Scikit-learn class that converts text documents into TF-IDF feature vectors.
+
+**46. What is the difference between CountVectorizer and TfidfVectorizer?**
+
+CountVectorizer produces word-count features, whereas TfidfVectorizer produces features weighted by TF-IDF.
+
+**47. What does max_features do in CountVectorizer?**
+
+It limits the vocabulary to a specified maximum number of features, typically selecting terms based on corpus frequency.
+
+**48. What is the role of stop_words in CountVectorizer?**
+
+It removes specified common words, such as "the", "is" and "a", during feature extraction.
+
+**49. Can N-grams be used with TF-IDF?**
+
+Yes. TfidfVectorizer supports N-grams through the `ngram_range` parameter.
+
+**50. What is the difference between traditional text representation and word embeddings?**
+
+Traditional methods such as BoW and TF-IDF represent text using word occurrence and statistical importance. Word embeddings represent words as dense numerical vectors that can capture semantic relationships.
+
+### Section 6: Practical Python Questions
+
+**51. How do you implement Bag of Words in Python?**
+
+```python
+from sklearn.feature_extraction.text import CountVectorizer
+
+documents = [
+    "I love Python",
+    "I love Java"
+]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(documents)
+
+print(vectorizer.get_feature_names_out())
+print(X.toarray())
+```
+
+**52. How do you implement TF-IDF in Python?**
+
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+documents = [
+    "I love Python",
+    "I love Java"
+]
+
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(documents)
+
+print(vectorizer.get_feature_names_out())
+print(X.toarray())
+```
+
+**53. What is the purpose of fit_transform()?**
+
+It learns the vocabulary and any required statistics from the training documents and transforms the documents into numerical features.
+
+**54. What is the purpose of transform()?**
+
+It converts new documents using the vocabulary and statistics already learned during fitting.
+
+**55. Why should we not fit TF-IDF separately on training and test data?**
+
+It causes inconsistent feature representations and can introduce data leakage. Fit the vectorizer on training data and use the same fitted vectorizer to transform test data.
+
+**56. What is the purpose of ngram_range=(1,2)?**
+
+It extracts both unigrams and bigrams.
+
+**57. What is the purpose of min_df?**
+
+It ignores terms that appear in fewer than the specified number or proportion of documents.
+
+**58. What is the purpose of max_df?**
+
+It ignores terms that appear in more than the specified number or proportion of documents.
+
+**59. Why is TF-IDF often used before a traditional machine learning classifier?**
+
+It converts text into numerical features that classifiers such as Logistic Regression, Linear SVM and Naive Bayes can process.
+
+**60. What is the key takeaway from text representation?**
+
+Text representation converts raw text into numerical features. BoW counts words, TF-IDF measures their relative importance, and N-grams capture local word sequences. These methods are useful foundations for understanding modern word embeddings and language models.
