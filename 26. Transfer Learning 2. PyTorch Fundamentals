@@ -1,0 +1,323 @@
+
+
+# Deep Learning Interview Preparation
+## Topics 11 & 12: Transfer Learning and PyTorch Fundamentals
+
+### Section 1: Transfer Learning
+
+**1. What is Transfer Learning?**
+
+Transfer Learning is a machine learning technique in which knowledge learned by a model on one task is reused to solve another related task.
+
+**2. What is a pre-trained model?**
+
+A pre-trained model is a model that has already been trained on a large dataset and has learned useful patterns that can be reused for another task.
+
+**3. Why is Transfer Learning used?**
+
+- Reduces training time.
+- Requires less task-specific data in many cases.
+- Reduces computational requirements.
+- Can improve model performance.
+
+**4. Give examples of pre-trained models.**
+
+ResNet, VGG, MobileNet, EfficientNet, BERT and GPT.
+
+**5. What are the main steps in Transfer Learning?**
+
+1. Select a pre-trained model.
+2. Load its weights.
+3. Replace the task-specific output layer if required.
+4. Freeze or unfreeze selected layers.
+5. Train the adapted model.
+6. Evaluate its performance.
+
+**6. What is feature extraction in Transfer Learning?**
+
+Feature extraction uses a pre-trained model to extract useful representations from input data while keeping its pre-trained weights frozen. A new task-specific layer is trained.
+
+**7. What is fine-tuning?**
+
+Fine-tuning involves training some or all layers of a pre-trained model on a new dataset to adapt its learned representations to the target task.
+
+**8. What is the difference between feature extraction and fine-tuning?**
+
+Feature extraction keeps the pre-trained backbone frozen and trains new layers. Fine-tuning updates some or all of the pre-trained model's weights.
+
+**9. What does freezing a layer mean?**
+
+Freezing a layer means preventing its parameters from being updated during training.
+
+**10. How do you freeze model parameters in PyTorch?**
+
+```python
+for param in model.parameters():
+    param.requires_grad = False
+```
+
+**11. How do you unfreeze a layer in PyTorch?**
+
+```python
+for param in model.layer4.parameters():
+    param.requires_grad = True
+```
+
+This enables gradient computation for the selected layer's parameters.
+
+**12. Why is a pre-trained model useful when the dataset is small?**
+
+The model already contains learned representations from its original training. Reusing them can reduce the amount of new data and training needed.
+
+**13. What is ResNet?**
+
+ResNet stands for Residual Network. It is a CNN architecture that uses residual or skip connections to help train deeper neural networks.
+
+**14. What are residual connections?**
+
+Residual connections allow information to bypass one or more layers and be added to a later layer's output. They help information and gradients flow through deep networks.
+
+**15. What is BERT?**
+
+BERT stands for Bidirectional Encoder Representations from Transformers. It is a pre-trained language model that learns contextual representations by considering both left and right context.
+
+**16. What is the difference between ResNet and BERT?**
+
+ResNet is primarily a CNN architecture used for image-related tasks. BERT is a Transformer-based language model used for NLP tasks.
+
+**17. Can Transfer Learning be used in NLP?**
+
+Yes. Pre-trained language models such as BERT can be adapted for text classification, sentiment analysis, question answering and other NLP tasks.
+
+**18. What are the limitations of Transfer Learning?**
+
+- The source and target tasks may be too different.
+- Fine-tuning can still require considerable computing resources.
+- A pre-trained model may contain biases.
+- It may not perform well on a very different target domain.
+
+**19. What is negative transfer?**
+
+Negative transfer occurs when knowledge transferred from the source task negatively affects performance on the target task.
+
+**20. When would you choose feature extraction over fine-tuning?**
+
+I would consider feature extraction when the dataset is small, the pre-trained features are already suitable and computational resources are limited.
+
+---
+
+### Section 2: PyTorch Fundamentals
+
+**21. What is PyTorch?**
+
+PyTorch is an open-source deep learning framework used to build, train and deploy neural networks. It supports tensor operations, automatic differentiation and GPU acceleration.
+
+**22. What is a tensor?**
+
+A tensor is a multi-dimensional numerical data structure. It can represent scalars, vectors, matrices and higher-dimensional data.
+
+**23. What is the difference between a NumPy array and a PyTorch tensor?**
+
+Both support numerical operations. PyTorch tensors additionally support automatic differentiation and integration with GPU computation.
+
+**24. What is Autograd in PyTorch?**
+
+Autograd is PyTorch's automatic differentiation engine. It calculates gradients of tensor operations required for neural network training.
+
+**25. What is `requires_grad=True`?**
+
+It tells PyTorch to track operations involving a tensor so that gradients can be calculated for it.
+
+**26. What does `backward()` do?**
+
+The `backward()` method calculates gradients of a computed value, such as loss, with respect to tensors requiring gradients.
+
+**27. Where are gradients stored in PyTorch?**
+
+Gradients are stored in the `.grad` attribute of tensors.
+
+**28. What is `nn.Module`?**
+
+`nn.Module` is the base class for creating neural network models in PyTorch. Custom models inherit from it.
+
+**29. What is the purpose of `__init__()` in a PyTorch model?**
+
+It initialises the model and defines its layers and other components.
+
+**30. What is the purpose of `forward()`?**
+
+It defines how input data passes through the model to produce an output.
+
+**31. What is `nn.Linear()`?**
+
+It implements a fully connected linear transformation:
+
+\[
+y=xW^T+b
+\]
+
+**32. What is `nn.Conv2d()`?**
+
+It implements a two-dimensional convolutional layer, commonly used in CNNs.
+
+**33. What is the purpose of an activation layer?**
+
+An activation layer introduces non-linearity, allowing a neural network to learn complex relationships.
+
+**34. What is a loss function?**
+
+A loss function measures the difference between a model's predictions and the actual target values.
+
+**35. What is an optimiser?**
+
+An optimiser updates trainable model parameters using gradients calculated during backpropagation.
+
+**36. What is the difference between a loss function and an optimiser?**
+
+A loss function measures prediction error. An optimiser uses gradients of that error to update model parameters.
+
+**37. What is `DataLoader` in PyTorch?**
+
+DataLoader loads data from a Dataset in batches and supports shuffling and parallel data loading.
+
+**38. What is a Dataset in PyTorch?**
+
+A Dataset represents a collection of data samples and labels. A custom Dataset generally implements `__len__()` and `__getitem__()`.
+
+**39. What is the purpose of `shuffle=True` in DataLoader?**
+
+It randomises the order of training samples, helping prevent the model from depending on a fixed sample order.
+
+**40. What is the purpose of `optimizer.zero_grad()`?**
+
+It clears previously accumulated gradients before calculating gradients for the current training iteration.
+
+**41. What is the purpose of `optimizer.step()`?**
+
+It updates the model parameters using the gradients calculated during backpropagation.
+
+**42. What is the difference between `model.train()` and `model.eval()`?**
+
+`model.train()` activates training behaviour for layers such as Dropout and BatchNorm. `model.eval()` switches them to evaluation behaviour.
+
+**43. What is `torch.no_grad()`?**
+
+It temporarily disables gradient tracking, reducing memory and computation during inference and evaluation.
+
+**44. What is CUDA in PyTorch?**
+
+CUDA is NVIDIA's parallel computing platform. PyTorch uses it to execute supported tensor operations on compatible NVIDIA GPUs.
+
+**45. How do you check whether a GPU is available in PyTorch?**
+
+```python
+import torch
+
+print(torch.cuda.is_available())
+```
+
+**46. How do you move a model to a GPU?**
+
+```python
+device = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+model = model.to(device)
+```
+
+Input tensors must also be moved to the same device.
+
+**47. How do you save model weights in PyTorch?**
+
+```python
+torch.save(model.state_dict(), "model.pth")
+```
+
+**48. How do you load saved model weights?**
+
+```python
+model.load_state_dict(
+    torch.load(
+        "model.pth",
+        map_location=device,
+        weights_only=True
+    )
+)
+
+model.eval()
+```
+
+**49. What is a state dictionary?**
+
+A state dictionary contains a model's registered parameters and buffers. It is commonly used to save and restore model weights.
+
+**50. What is the difference between training and inference?**
+
+Training updates model parameters using data and optimisation. Inference uses the trained model to generate predictions without updating its parameters.
+
+---
+
+### Section 3: Scenario-Based Questions
+
+**51. You have a small image dataset. Would you train a CNN from scratch or use Transfer Learning?**
+
+I would initially consider Transfer Learning because a suitable pre-trained CNN can provide useful features and reduce training requirements.
+
+**52. Your pre-trained model performs poorly on a specialised dataset. What would you try?**
+
+I would check whether the source and target domains differ significantly, then consider fine-tuning selected layers using a suitable learning rate.
+
+**53. You want to train only the final classification layer. How would you do it?**
+
+I would freeze the pre-trained backbone, replace its classification layer and train only the new layer.
+
+**54. Your PyTorch training loss is not decreasing. What would you investigate?**
+
+I would check the learning rate, loss function, labels, input data, gradient flow and whether the optimiser is updating the correct parameters.
+
+**55. You receive a CUDA device mismatch error. What could be the reason?**
+
+The model and input tensors may be on different devices. I would move both to the same device.
+
+**56. Your training consumes too much GPU memory. What would you consider changing?**
+
+I would consider reducing batch size, reducing input resolution, using a smaller model, or using mixed-precision training where appropriate.
+
+**57. Why might you use `torch.no_grad()` during inference?**
+
+It prevents unnecessary gradient tracking, reducing memory usage and computation.
+
+**58. Your model performs differently during training and evaluation. Why?**
+
+Layers such as Dropout and BatchNorm behave differently in training and evaluation modes. I would check whether `model.train()` and `model.eval()` are being used correctly.
+
+**59. You want to resume training from a saved checkpoint. What should you save?**
+
+I would save the model state dictionary, optimiser state dictionary and relevant training information such as the current epoch.
+
+**60. How would you decide between feature extraction and fine-tuning?**
+
+I would first evaluate feature extraction. If performance is insufficient and the dataset supports further adaptation, I would fine-tune selected layers and compare validation performance.
+
+---
+
+## Final Revision Checklist
+
+- [ ] Transfer Learning and its advantages.
+- [ ] Pre-trained models.
+- [ ] Feature extraction vs fine-tuning.
+- [ ] Freezing and unfreezing layers.
+- [ ] ResNet and residual connections.
+- [ ] BERT fundamentals.
+- [ ] PyTorch tensors and tensor operations.
+- [ ] Autograd and gradient calculation.
+- [ ] `nn.Module` and `forward()`.
+- [ ] Dataset and DataLoader.
+- [ ] Loss functions and optimisers.
+- [ ] Training and evaluation modes.
+- [ ] GPU and CUDA.
+- [ ] Saving and loading model weights.
+- [ ] Practical debugging scenarios.
+
+**Interview priority:** Focus especially on Questions 1–12, 13–20, 21–28, 34–50 and 51–60.
